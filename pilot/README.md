@@ -18,9 +18,9 @@ Repo setup and commit verification are in [SETUP.md](../SETUP.md). The test file
 
 ### Status
 
-| # | Repo | Test runner | Package manager | Pilot function | Lines | Exported? | Status |
-|---|---|---|---|---|---|---|---|
-| 1 | node-restify | Mocha 7 | npm | `pauseStream` | 13–48 | No (via `pause()`) | Not started |
+| # | Repo | Test runner | Package manager | Pilot function | Lines | Exported? | Status      |
+|---|---|---|---|---|---|---|-------------|
+| 1 | node-restify | Mocha 7 | npm | `pauseStream` | 13–48 | No (via `pause()`) | Pass|
 | 2 | prettier | Jest 30 | yarn 4 | `clearCache` | 57–59 | Yes | Not started |
 | 3 | parcel | Mocha 8 | yarn 4 | `findAncestorFile` | 34–66 | Yes | Not started |
 | 4 | svelte | Vitest 2 | pnpm 10 | `await_block` | 412–423 | Yes | Not started |
@@ -208,7 +208,7 @@ cd ../..
 | Function | `pauseStream`, `lib/plugins/pre/pause.js:13-48` |
 | Weakest dimensions | Encapsulation (hidden state); Event-driven complexity |
 | Things to watch for | `pauseStream` is private: the test must call the exported `pause()` handler, e.g. `pause()(stream, {}, next)`, using a `PassThrough` stream. |
-| Notes | |
+| Notes | Pass. 21 mutants, all in pause.js; 3 tests ran; score 76.19%; 1.98 s. Stryker installed with --no-save was removed by a later npm install and had to be reinstalled. zsh's `time` prints "total" instead of "real".|
 
 ### 2. prettier (Jest)
 
