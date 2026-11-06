@@ -1,0 +1,13 @@
+{
+  "testRunner": "mocha",
+  "mutate": ["packages/core/fs/src/find.js:34-66"],
+  "mochaOptions": {
+    "no-config": true,
+    "spec": ["tgtg-tests/findAncestorFile.test.js"],
+    "require": ["@parcel/babel-register"]
+  },
+  "coverageAnalysis": "perTest",
+  "reporters": ["clear-text", "json"],
+  "jsonReporter": { "fileName": "reports/tgtg/findAncestorFile.json" },
+  "tempDirName": ".stryker-tmp"
+}

@@ -1,3 +1,4 @@
 repo,function,group,mutants,killed,timeout,survived,no_coverage,errors,mutation_score,runtime_s
 node-restify,pauseStream,low,21,16,0,4,1,0,76.19,2.0
 prettier,clearCache,low,1,1,0,0,0,0,100.0,4.3
+parcel,findAncestorFile,low,22,20,2,0,0,0,100.0,4.2
