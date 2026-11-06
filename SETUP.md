@@ -146,6 +146,6 @@ The StrykerJS pilot runs, results and process are tracked separately in [`pilot/
 
 ## Findings
 
-- **All 8 reconstructed commits are correct.** Every repo matches above 98% of the paper's functions. The lowest is parcel at 98.5%, and the small gaps are functions that shifted by a line or two.
+- **All 6 reconstructed commits are correct.** Every repo matches above 98% of the paper's functions. The lowest is parcel at 98.5%, and the small gaps are functions that shifted by a line or two.
 - **All 96 sampled functions match exactly (96/96).** The sample and the commits are consistent with the original analysis, so no functions need to be swapped.
 - **Method:** last commit before the 3 March 2026 analysis timestamp, verified by file:line matching against `functions.csv`.
