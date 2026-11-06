@@ -1,0 +1,20 @@
+{
+  "testRunner": "jest",
+  "mutate": ["src/main/plugins/load-plugin.js:57-59"],
+  "jest": {
+    "configFile": "jest.config.js",
+    "config": {
+      "testMatch": ["<rootDir>/tgtg-tests/**/*.test.js"],
+      "runner": "jest-runner",
+      "testEnvironment": "@stryker-mutator/jest-runner/jest-env/node",
+      "setupFiles": [],
+      "snapshotSerializers": []
+    }
+  },
+  "testRunnerNodeArgs": ["--experimental-vm-modules"],
+  "disableTypeChecks": false,
+  "coverageAnalysis": "perTest",
+  "reporters": ["clear-text", "json"],
+  "jsonReporter": { "fileName": "reports/tgtg/clearCache.json" },
+  "tempDirName": ".stryker-tmp"
+}
