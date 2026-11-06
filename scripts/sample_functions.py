@@ -16,15 +16,16 @@ How it works:
        - not in test, fixture, benchmark, example, script or build folders
        - not anonymous and not a constructor
        - between 3 and 100 lines long, and not machine-generated
+       - not in tooling, CLI, setup, playground/demo or bundled-helper folders
   3. For each chosen project, randomly draw N low-CTS and N high-CTS functions
      with a fixed seed, so anyone can rerun this and get the same sample.
   4. For each sampled function, record its two weakest CTS dimensions. These
      drive the hint in the guided prompt.
 
 Usage:
-  python3 sample_functions.py --data data/outputs \
-      --projects webpack parcel prettier eslint node-restify fastify \
-      --n-low 6 --n-high 6 --seed 479 --out sample.csv
+  python3 sample_functions.py --data path/to/outputs/outputs_v4 \
+      --projects prettier parcel svelte webpack node-restify preact \
+      --n-low 8 --n-high 8 --seed 479 --out data/tgtg_sample.csv
 """
 
 import argparse
@@ -67,6 +68,20 @@ def function_length(row):
     except (ValueError, IndexError):
         return None
 
+# Whole folders that hold tooling, CLIs, demos or bundled/generated code rather
+# than the library itself. Matched against each folder name in the path (not
+# as a substring), so e.g. "devtools/" is NOT excluded by "tools".
+EXCLUDED_DIRS = {
+    "tools", "tooling", "bin", "setup", "playground", "repl",
+    "compiled", "bundles",          # vendored, pre-compiled dependencies
+    "e2e", "cypress", "test-utils", # end-to-end specs and test helpers
+}
+
+# Bundled runtime helpers (e.g. babel-runtime-corejs3/helpers/esm) are
+# generated from other source files; *.cy.js are Cypress test specs;
+# *.config.* files are build/tool configuration.
+EXCLUDED_PATH_PARTS_GENERATED = ("babel-runtime", "/helpers/esm/", ".cy.", ".config.")
+
 EXCLUDED_NAMES = {"<anonymous>", "constructor"}
 
 
@@ -105,6 +120,10 @@ def is_eligible(row, js_only, min_lines, max_lines):
     if js_only and not path.endswith(JS_EXTENSIONS):
         return False
     if any(part in path for part in EXCLUDED_PATH_PARTS):
+        return False
+    if any(part in path for part in EXCLUDED_PATH_PARTS_GENERATED):
+        return False
+    if any(folder in EXCLUDED_DIRS for folder in path.split("/")[:-1]):
         return False
     if row["function"] in EXCLUDED_NAMES:
         return False

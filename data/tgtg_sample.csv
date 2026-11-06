@@ -7,30 +7,30 @@ prettier,low,src/language-js/print/mapped-type.js,71,printTypeScriptMappedType,s
 prettier,low,src/main/plugins/load-plugin.js,57,clearCache,src/main/plugins/load-plugin.js:57:0-59:1:clearCache,3,0.6567,Observability; Side effects,0.6556,0,1,1,1,0.9412,0
 prettier,low,src/utilities/get-string-width.js,18,getStringWidth,src/utilities/get-string-width.js:18:0-59:1:getStringWidth,42,0.7234,Branching complexity; Controllability,0.3222,1,0.0357,1,1,0.7059,1
 prettier,low,src/language-js/print/union-type.js,97,shouldIndentUnionType,src/language-js/print/union-type.js:97:0-125:1:shouldIndentUnionType,29,0.7283,Branching complexity; Controllability,0.3333,1,0,1,1,0.7647,1
-prettier,high,src/main/front-matter/print.js,1,printFrontMatter,src/main/front-matter/print.js:1:0-3:1:printFrontMatter,3,0.9683,Controllability,0.7778,1,1,1,1,1,1
-prettier,high,src/language-html/utilities/index.js,443,isLastChildTrailingSpaceSensitiveCssDisplay,src/language-html/utilities/index.js:443:0-445:1:isLastChildTrailingSpaceSensitiveCssDisplay,3,0.9481,Controllability; Branching complexity,0.7667,1,0.9286,1,1,0.9412,1
-prettier,high,src/utilities/infer-parser.js,38,getLanguageByLanguageName,src/utilities/infer-parser.js:38:0-48:1:getLanguageByLanguageName,11,0.9535,Branching complexity; Controllability,0.8889,1,0.7857,1,1,1,1
-prettier,high,src/language-markdown/utilities.js,317,hasPrettierIgnore,src/language-markdown/utilities.js:317:0-319:1:hasPrettierIgnore,3,0.9481,Controllability; Branching complexity,0.7667,1,0.9286,1,1,0.9412,1
-prettier,high,src/language-json/utilities.js,1,getRaw,src/language-json/utilities.js:1:0-3:1:getRaw,3,0.9683,Controllability,0.7778,1,1,1,1,1,1
-prettier,high,src/language-markdown/print/heading.js,12,printSetextHeading,src/language-markdown/print/heading.js:12:0-21:1:printSetextHeading,10,0.9514,Controllability; Encapsulation (hidden state),0.7778,1,1,1,1,0.8824,1
-prettier,high,src/language-js/print/template-literal.js,270,printTemplateExpressions,src/language-js/print/template-literal.js:270:0-275:1:printTemplateExpressions,6,0.9798,Branching complexity; Encapsulation (hidden state),0.9889,1,0.9286,1,1,0.9412,1
-prettier,high,src/language-yaml/utilities.js,126,hasMiddleComments,src/language-yaml/utilities.js:126:0-128:1:hasMiddleComments,3,0.944,Controllability; Encapsulation (hidden state),0.6667,1,1,1,1,0.9412,1
-parcel,low,packages/transformers/sass/src/legacy.js,69,resolvePathImporter,packages/transformers/sass/src/legacy.js:69:0-159:1:resolvePathImporter,91,0.5904,Async complexity; Branching complexity,0.5444,1,0,0,1,0.5882,1
-parcel,low,packages/transformers/babel/src/config.js,380,getCodeHighlights,packages/transformers/babel/src/config.js:380:0-413:1:getCodeHighlights,34,0.6057,Side effects; Branching complexity,0.6667,1,0.25,0.5,1,0.8235,0
+prettier,high,src/main/parser-and-printer.js,183,normalizePrinterFrontMatterSupport,src/main/parser-and-printer.js:183:0-188:1:normalizePrinterFrontMatterSupport,6,0.9583,Controllability; Encapsulation (hidden state),0.7667,1,1,1,1,0.9412,1
+prettier,high,src/language-html/utilities/index.js,447,isPrevTrailingSpaceSensitiveCssDisplay,src/language-html/utilities/index.js:447:0-449:1:isPrevTrailingSpaceSensitiveCssDisplay,3,0.9583,Controllability; Encapsulation (hidden state),0.7667,1,1,1,1,0.9412,1
+prettier,high,src/utilities/is-non-empty-array.js,5,isNonEmptyArray,src/utilities/is-non-empty-array.js:5:0-7:1:isNonEmptyArray,3,0.958,Controllability; Branching complexity,0.7778,1,0.9286,1,1,1,1
+prettier,high,src/language-markdown/utilities.js,321,isSetextHeading,src/language-markdown/utilities.js:321:0-324:1:isSetextHeading,4,0.9683,Controllability,0.7778,1,1,1,1,1,1
+prettier,high,src/language-markdown/parse/unified-plugins/liquid.js,6,liquid,src/language-markdown/parse/unified-plugins/liquid.js:6:15-25:1:liquid,20,0.9422,Controllability; Branching complexity,0.6667,1,0.9286,1,1,1,1
+prettier,high,src/language-markdown/print/heading.js,5,printAtxHeading,src/language-markdown/print/heading.js:5:0-10:1:printAtxHeading,6,0.9757,Controllability; Encapsulation (hidden state),0.8889,1,1,1,1,0.9412,1
+prettier,high,src/language-js/print/template-literal.js,289,uncookTemplateElementValue,src/language-js/print/template-literal.js:289:0-291:1:uncookTemplateElementValue,3,0.9683,Controllability,0.7778,1,1,1,1,1,1
+prettier,high,src/language-yaml/utilities.js,130,hasIndicatorComment,src/language-yaml/utilities.js:130:0-132:1:hasIndicatorComment,3,0.9683,Controllability,0.7778,1,1,1,1,1,1
 parcel,low,packages/core/core/src/requests/ParcelConfigRequest.js,678,mergeMaps,packages/core/core/src/requests/ParcelConfigRequest.js:678:7-710:1:mergeMaps,33,0.7266,Controllability; Branching complexity,0,1,0.3214,1,1,0.7647,1
-parcel,low,packages/dev/repl/src/components/helper.js,293,usePromise,packages/dev/repl/src/components/helper.js:293:7-313:1:usePromise,21,0.7079,Async complexity; Controllability,0.3333,1,0.8571,0,1,0.7647,1
-parcel,low,packages/core/utils/src/config.js,103,readConfig,packages/core/utils/src/config.js:103:7-171:1:readConfig,69,0.5861,Branching complexity; Side effects,0.7,1,0.1429,0.5,1,0.4118,0.3478
+parcel,low,packages/runtimes/hmr/src/loaders/hmr-runtime.js,538,hmrApply,packages/runtimes/hmr/src/loaders/hmr-runtime.js:538:0-581:1:hmrApply,44,0.585,Branching complexity; Observability,0.3889,0,0,1,1,0.7059,1
+parcel,low,packages/core/utils/src/import-map.js,7,getImportMap,packages/core/utils/src/import-map.js:7:7-43:1:getImportMap,37,0.667,Side effects; Branching complexity,0.7111,1,0.4286,1,1,0.5294,0
 parcel,low,packages/core/fs/src/find.js,34,findAncestorFile,packages/core/fs/src/find.js:34:7-66:1:findAncestorFile,33,0.7032,Side effects; Branching complexity,1,1,0.3929,1,1,0.5294,0
-parcel,low,packages/core/test-utils/src/utils.js,1318,requestRaw,packages/core/test-utils/src/utils.js:1318:7-1350:1:requestRaw,33,0.7224,Event-driven complexity; Async complexity,0.9222,1,0.9286,0.5,0,0.7059,1
-parcel,low,packages/transformers/babel/src/flow.js,13,getFlowOptions,packages/transformers/babel/src/flow.js:13:15-74:1:getFlowOptions,62,0.656,Async complexity; Branching complexity,0.6111,1,0.3929,0,1,0.5882,1
-parcel,high,packages/core/core/src/utils.js,128,hashFromOption,packages/core/core/src/utils.js:128:7-134:1:hashFromOption,7,0.9394,Controllability; Branching complexity,0.7778,1,0.8571,1,1,0.9412,1
-parcel,high,packages/core/core/src/utils.js,157,createInvalidations,packages/core/core/src/utils.js:157:7-166:1:createInvalidations,10,0.9583,Controllability; Encapsulation (hidden state),0.7667,1,1,1,1,0.9412,1
-parcel,high,packages/dev/repl/src/parcel/index.js,60,bundle,packages/dev/repl/src/parcel/index.js:60:7-66:1:bundle,7,0.9516,Encapsulation (hidden state); Controllability,0.9556,1,1,1,1,0.7059,1
+parcel,low,packages/core/utils/src/config.js,57,loadConfig,packages/core/utils/src/config.js:57:7-96:1:loadConfig,40,0.7149,Encapsulation (hidden state); Branching complexity,0.8889,1,0.3214,0.5,1,0.2941,1
+parcel,low,packages/core/utils/src/config.js,103,readConfig,packages/core/utils/src/config.js:103:7-171:1:readConfig,69,0.5861,Branching complexity; Side effects,0.7,1,0.1429,0.5,1,0.4118,0.3478
+parcel,low,packages/utils/error-overlay/src/effects/unhandledError.js,29,registerUnhandledError,packages/utils/error-overlay/src/effects/unhandledError.js:29:0-35:1:registerUnhandledError,7,0.6622,Observability; Event-driven complexity,0.6333,0,0.9286,1,0.25,0.8235,1
+parcel,low,packages/core/utils/src/hash.js,9,hashStream,packages/core/utils/src/hash.js:9:7-26:1:hashStream,18,0.7197,Event-driven complexity; Async complexity,0.6556,1,1,0.5,0,0.8824,1
+parcel,high,packages/packagers/js/src/utils.js,51,getSpecifier,packages/packagers/js/src/utils.js:51:7-57:1:getSpecifier,7,0.9639,Controllability; Branching complexity,0.8778,1,0.9286,1,1,0.9412,1
+parcel,high,packages/packagers/js/src/utils.js,68,makeValidIdentifier,packages/packagers/js/src/utils.js:68:7-74:1:makeValidIdentifier,7,0.9539,Controllability; Encapsulation (hidden state),0.8667,1,0.9286,1,1,0.8824,1
+parcel,high,packages/core/core/src/requests/ParcelConfigRequest.js,205,create,packages/core/core/src/requests/ParcelConfigRequest.js:205:7-210:1:create,6,0.96,Encapsulation (hidden state); Controllability,0.9556,1,1,1,1,0.7647,1
+parcel,high,packages/core/utils/src/path.js,8,isAbsolute,packages/core/utils/src/path.js:8:7-10:1:isAbsolute,3,0.9741,Controllability; Encapsulation (hidden state),0.8778,1,1,1,1,0.9412,1
+parcel,high,packages/core/core/src/serializer.js,247,deserializeToCache,packages/core/core/src/serializer.js:247:7-251:1:deserializeToCache,5,0.9483,Controllability; Encapsulation (hidden state),0.7556,1,1,1,1,0.8824,1
 parcel,high,packages/dev/parcel-link/src/utils.js,83,mapNamespacePackageAliases,packages/dev/parcel-link/src/utils.js:83:7-102:1:mapNamespacePackageAliases,20,0.9541,Branching complexity,1,1,0.6786,1,1,1,1
-parcel,high,packages/core/core/src/worker.js,62,loadOptions,packages/core/core/src/worker.js:62:0-69:1:loadOptions,8,0.9499,Controllability; Encapsulation (hidden state),0.7667,1,1,1,1,0.8824,1
-parcel,high,packages/reporters/dev-server-sw/src/HMRServer.js,185,getSourceURL,packages/reporters/dev-server-sw/src/HMRServer.js:185:0-187:1:getSourceURL,3,0.9741,Controllability; Encapsulation (hidden state),0.8778,1,1,1,1,0.9412,1
-parcel,high,packages/dev/query/src/cli.js,53,hasBundleGraph,packages/dev/query/src/cli.js:53:2-59:3:hasBundleGraph,7,0.9481,Controllability; Branching complexity,0.7667,1,0.9286,1,1,0.9412,1
-parcel,high,packages/dev/query/src/cli.js,69,hasBundleInfo,packages/dev/query/src/cli.js:69:2-75:3:hasBundleInfo,7,0.9481,Controllability; Branching complexity,0.7667,1,0.9286,1,1,0.9412,1
+parcel,high,packages/core/diagnostic/src/diagnostic.js,307,convertSourceLocationToHighlight,packages/core/diagnostic/src/diagnostic.js:307:7-323:1:convertSourceLocationToHighlight,17,0.9741,Controllability; Encapsulation (hidden state),0.8778,1,1,1,1,0.9412,1
+parcel,high,packages/core/package-manager/src/validateModuleSpecifier.js,5,validateModuleSpecifier,packages/core/package-manager/src/validateModuleSpecifier.js:5:15-12:1:validateModuleSpecifier,8,0.9639,Controllability; Branching complexity,0.8778,1,0.9286,1,1,0.9412,1
 svelte,low,packages/svelte/src/motion/spring.js,68,spring,packages/svelte/src/motion/spring.js:68:7-153:1:spring,86,0.6667,Async complexity; Branching complexity,0.7111,1,0.25,0,1,0.7059,1
 svelte,low,packages/svelte/src/internal/client/runtime.js,200,schedule_possible_effect_self_invalidation,packages/svelte/src/internal/client/runtime.js:200:0-222:1:schedule_possible_effect_self_invalidation,23,0.5202,Observability; Controllability,0.1333,0,0.2143,1,1,0.2941,1
 svelte,low,packages/svelte/src/internal/client/runtime.js,429,update_effect,packages/svelte/src/internal/client/runtime.js:429:7-483:1:update_effect,55,0.4337,Controllability; Encapsulation (hidden state),0,0,0.0357,1,1,0,1
@@ -47,14 +47,14 @@ svelte,high,packages/svelte/src/compiler/phases/1-parse/utils/html.js,12,reg_exp
 svelte,high,packages/svelte/src/internal/server/context.js,51,setContext,packages/svelte/src/internal/server/context.js:51:7-54:1:setContext,4,0.99,Encapsulation (hidden state); Controllability,0.9889,1,1,1,1,0.9412,1
 svelte,high,packages/svelte/src/compiler/phases/1-parse/remove_typescript_nodes.js,178,remove_typescript_nodes,packages/svelte/src/compiler/phases/1-parse/remove_typescript_nodes.js:178:7-180:1:remove_typescript_nodes,3,0.9499,Controllability; Encapsulation (hidden state),0.7667,1,1,1,1,0.8824,1
 svelte,high,packages/svelte/src/compiler/utils/builders.js,279,private_id,packages/svelte/src/compiler/utils/builders.js:279:7-281:1:private_id,3,0.9841,Controllability,0.8889,1,1,1,1,1,1
-webpack,low,hot/signal.js,12,checkForUpdate,hot/signal.js:12:22-50:2:checkForUpdate,39,0.4932,Async complexity; Side effects,0.2444,1,0.6786,0,1,0.5294,0
 webpack,low,lib/buildChunkGraph.js,1059,processOutdatedChunkGroupInfo,lib/buildChunkGraph.js:1059:39-1139:2:processOutdatedChunkGroupInfo,81,0.4968,Branching complexity; Encapsulation (hidden state),0.4778,0,0,1,1,0,1
-webpack,low,lib/buildChunkGraph.js,296,getBlockModules,lib/buildChunkGraph.js:296:25-332:2:getBlockModules,37,0.4709,Encapsulation (hidden state); Observability,0.6889,0,0.6071,1,1,0,0
-webpack,low,setup/setup.js,120,execGetOutput,setup/setup.js:120:0-143:1:execGetOutput,24,0.702,Event-driven complexity; Async complexity,0.5444,1,0.9286,0.5,0,0.9412,1
+webpack,low,lib/webpack.js,155,webpack,lib/webpack.js:155:16-225:1:webpack,71,0.6957,Branching complexity; Side effects,0.6889,1,0.2857,1,1,0.5294,0.3662
+webpack,low,lib/buildChunkGraph.js,1199,process,lib/buildChunkGraph.js:1199:19-1223:4:process,25,0.5321,Observability; Side effects,0.8111,0,0.6786,1,1,0.2353,0
 webpack,low,lib/buildChunkGraph.js,943,processConnectQueue,lib/buildChunkGraph.js:943:29-976:2:processConnectQueue,34,0.6884,Observability; Branching complexity,0.6,0,0.5714,1,1,0.6471,1
-webpack,low,lib/buildChunkGraph.js,978,processChunkGroupsForMerging,lib/buildChunkGraph.js:978:38-1028:2:processChunkGroupsForMerging,51,0.6375,Observability; Branching complexity,0.5889,0,0.2857,1,1,0.5882,1
-webpack,low,lib/buildChunkGraph.js,833,processQueue,lib/buildChunkGraph.js:833:22-918:2:processQueue,86,0.4546,Encapsulation (hidden state); Observability,0.1111,0,0.0714,1,1,0,1
-webpack,low,lib/util/extractSourceMap.js,221,extractSourceMap,lib/util/extractSourceMap.js:221:0-315:1:extractSourceMap,95,0.6847,Async complexity; Branching complexity,0.9444,1,0.1429,0,1,0.7059,1
+webpack,low,lib/buildChunkGraph.js,296,getBlockModules,lib/buildChunkGraph.js:296:25-332:2:getBlockModules,37,0.4709,Encapsulation (hidden state); Observability,0.6889,0,0.6071,1,1,0,0
+webpack,low,lib/buildChunkGraph.js,705,processBlock,lib/buildChunkGraph.js:705:22-791:2:processBlock,87,0.4825,Branching complexity; Encapsulation (hidden state),0.3778,0,0,1,1,0,1
+webpack,low,lib/util/extractSourceMap.js,147,fetchFromURL,lib/util/extractSourceMap.js:147:0-212:1:fetchFromURL,66,0.6489,Async complexity; Branching complexity,1,1,0.0714,0,1,0.4706,1
+webpack,low,lib/buildChunkGraph.js,797,processEntryBlock,lib/buildChunkGraph.js:797:27-831:2:processEntryBlock,35,0.6224,Observability; Encapsulation (hidden state),0.6444,0,0.5357,1,1,0.1765,1
 webpack,high,lib/css/CssModulesPlugin.js,109,getSchema,lib/css/CssModulesPlugin.js:109:18-116:1:getSchema,8,0.9524,Controllability,0.6667,1,1,1,1,1,1
 webpack,high,lib/asset/AssetModulesPlugin.js,36,getSchema,lib/asset/AssetModulesPlugin.js:36:18-43:1:getSchema,8,0.9524,Controllability,0.6667,1,1,1,1,1,1
 webpack,high,lib/util/comparators.js,53,createCachedParameterizedComparator,lib/util/comparators.js:53:44-68:1:createCachedParameterizedComparator,16,0.958,Controllability; Branching complexity,0.7778,1,0.9286,1,1,1,1
@@ -80,12 +80,12 @@ node-restify,high,lib/response.js,900,formatterError,lib/response.js:900:0-921:1
 node-restify,high,lib/plugins/utils/hrTimeDurationInMs.js,14,hrTimeDurationInMs,lib/plugins/utils/hrTimeDurationInMs.js:14:0-24:1:hrTimeDurationInMs,11,0.9437,Branching complexity; Controllability,0.8667,1,0.8571,1,1,0.8824,1
 node-restify,high,lib/formatters/json.js,20,formatJSON,lib/formatters/json.js:20:0-38:1:formatJSON,19,0.9435,Branching complexity; Controllability,0.8778,1,0.7857,1,1,0.9412,1
 preact,low,src/component.js,207,enqueueRender,src/component.js:207:7-218:1:enqueueRender,12,0.59,Observability; Encapsulation (hidden state),0.5,0,0.5714,1,1,0.0588,1
-preact,low,src/diff/children.js,341,insert,src/diff/children.js:341:0-372:1:insert,32,0.722,Branching complexity; Encapsulation (hidden state),0.8778,1,0,1,1,0.1765,1
-preact,low,hooks/src/index.js,185,useReducer,hooks/src/index.js:185:7-271:1:useReducer,87,0.6952,Branching complexity; Encapsulation (hidden state),0.8667,1,0,1,1,0,1
-preact,low,src/diff/index.js,396,markAsForce,src/diff/index.js:396:0-399:1:markAsForce,4,0.6663,Observability; Encapsulation (hidden state),0.6556,0,0.7143,1,1,0.2941,1
+preact,low,hooks/src/index.js,278,useEffect,hooks/src/index.js:278:7-287:1:useEffect,10,0.6859,Encapsulation (hidden state); Observability,0.9444,0,0.8571,1,1,0,1
+preact,low,devtools/src/devtools.js,3,initDevTools,devtools/src/devtools.js:3:7-21:1:initDevTools,19,0.6044,Controllability; Observability,0,0,0.6429,1,1,0.5882,1
+preact,low,hooks/src/index.js,294,useLayoutEffect,hooks/src/index.js:294:7-303:1:useLayoutEffect,10,0.6859,Encapsulation (hidden state); Observability,0.9444,0,0.8571,1,1,0,1
 preact,low,jsx-runtime/src/index.js,110,jsxAttr,jsx-runtime/src/index.js:110:0-146:1:jsxAttr,37,0.7107,Branching complexity; Encapsulation (hidden state),0.6222,1,0,1,1,0.3529,1
-preact,low,src/diff/index.js,686,unmount,src/diff/index.js:686:7-727:1:unmount,42,0.5365,Branching complexity; Encapsulation (hidden state),0.7556,0,0,1,1,0,1
-preact,low,test-utils/src/index.js,117,teardown,test-utils/src/index.js:117:7-130:1:teardown,14,0.6463,Encapsulation (hidden state); Observability,0.6667,0,0.8571,1,1,0,1
+preact,low,src/diff/index.js,396,markAsForce,src/diff/index.js:396:0-399:1:markAsForce,4,0.6663,Observability; Encapsulation (hidden state),0.6556,0,0.7143,1,1,0.2941,1
+preact,low,hooks/src/index.js,185,useReducer,hooks/src/index.js:185:7-271:1:useReducer,87,0.6952,Branching complexity; Encapsulation (hidden state),0.8667,1,0,1,1,0,1
 preact,low,src/diff/catch-error.js,19,_catchError,src/diff/catch-error.js:19:7-61:1:_catchError,43,0.5437,Encapsulation (hidden state); Observability,0.5556,0,0.25,1,1,0,1
 preact,high,hooks/src/index.js,549,invokeOrReturn,hooks/src/index.js:549:0-551:1:invokeOrReturn,3,0.9739,Controllability; Branching complexity,0.8889,1,0.9286,1,1,1,1
 preact,high,compat/scheduler.mjs,19,unstable_runWithPriority,compat/scheduler.mjs:19:7-21:1:unstable_runWithPriority,3,1.0,,1,1,1,1,1,1,1
