@@ -19,7 +19,9 @@ Mirzaei & Alimadadi, *Characterizing Structural Testability in JavaScript: An Em
 - The paper explicitly says CTS is not validated as a predictor of testing effectiveness, and names test generation as future work. **That gap is our project.**
 
 ## Research Questions
-1. **RQ1 (primary)**: Does testability context improve the fault-detection ability of LLM-generated tests? Measured by mutation score. Also: is the improvement larger for low-CTS than high-CTS functions?
+1. **RQ1 (primary)**: Does testability context improve the fault-detection ability of LLM-generated tests? Measured by mutation score, comparing a plain prompt with a prompt that adds CTS-derived hints. Two follow-ups:
+    - Is the improvement larger for low-CTS than high-CTS functions?
+    - Does the improvement come from the CTS-specific information, or just from a longer, testing-focused prompt? A third **generic-advice** prompt of similar length separates the two.
 2. **RQ2**: Does testability context increase the proportion of generated tests that execute successfully, meaning they reach and evaluate their assertions without setup errors, unresolved dependencies or unexpected runtime exceptions?
 
 **Possible outcomes, all reportable:** (1) mutation scores rise = stronger tests; (2) execution success rises but mutation scores stay flat = easier to run but not better at catching bugs; (3) neither improves = limited benefit
