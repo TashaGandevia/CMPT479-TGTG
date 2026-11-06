@@ -1,0 +1,311 @@
+# StrykerJS Pilot
+
+This folder tracks the pilot runs that check the evaluation step works in every repository before the main experiment.
+
+**Goal:** for each of the 6 repositories (reduced from 8; see *Sample v2* under Findings in `SETUP.md`), confirm that StrykerJS can:
+1. mutate **only one sampled function** (its line range), and
+2. run **only one test file** (ours, not the project's own tests),
+
+and record how long a run takes.
+
+The pilot uses **one low-CTS function per repository** with a **hand-written** test. Low-CTS functions are used because they are the hardest case for setup (private functions, async code, events). LLM-generated tests come after all 6 pilots pass.
+
+Repo setup and commit verification are in [SETUP.md](../SETUP.md). The test files, configs and reports are saved here because `repos/` is not tracked by git.
+
+---
+
+## Tracking
+
+### Status
+
+| # | Repo | Test runner | Package manager | Pilot function | Lines | Exported? | Status |
+|---|---|---|---|---|---|---|---|
+| 1 | node-restify | Mocha 7 | npm | `pauseStream` | 13–48 | No (via `pause()`) | Not started |
+| 2 | prettier | Jest 30 | yarn 4 | `clearCache` | 57–59 | Yes | Not started |
+| 3 | parcel | Mocha 8 | yarn 4 | `findAncestorFile` | 34–66 | Yes | Not started |
+| 4 | svelte | Vitest 2 | pnpm 10 | `await_block` | 412–423 | Yes | Not started |
+| 5 | webpack | Jest 30 | yarn 1 | `webpack` | 155–225 | Yes | Not started |
+| 6 | preact | Vitest 3 | npm | `enqueueRender` | 207–218 | Yes | Not started |
+
+**Status values:** Not started · In progress · Pass · Fail (write the reason in the repo's notes below).
+**Pass** means Stryker mutated only the target function, ran only our test file, and produced a mutation score.
+
+The pilot functions are all low-CTS rows from `data/tgtg_sample.csv`. Start with node-restify (simplest setup), then work down the list.
+
+### Results
+
+Numbers are recorded in `pilot/results.csv`, one row per run, by `summarize_report.py` (see step 6). Columns:
+
+```
+repo,function,group,mutants,killed,timeout,survived,no_coverage,errors,mutation_score,runtime_s
+```
+
+Mutation score is a percentage (0–100), calculated the same way Stryker does: (killed + timeout) ÷ (killed + timeout + survived + no coverage) × 100.
+
+---
+
+## Folder layout
+
+```
+pilot/
+├── README.md                    ← this file
+├── summarize_report.py          ← turns a Stryker report into a results.csv row
+├── results.csv                  ← one row per pilot run (created on the first run)
+└── <repo>/
+    ├── <function>.test.js       ← hand-written test
+    ├── stryker.<function>.config.json
+    └── <function>.json          ← Stryker mutation report
+```
+
+---
+
+## Process (same for every repo)
+
+All commands start from `TGTG/`. Replace `<repo>`, `<function>`, `<file>`, `<start>` and `<end>` with the values from the status table.
+
+### 1. Confirm the repo is on its verified commit
+
+```bash
+git -C repos/<repo> log -1 --format=%H
+```
+
+The hash should match the commit table in `SETUP.md`.
+
+### 2. Install dependencies and StrykerJS
+
+See the repo's block below for the exact commands. Each repo uses its own package manager and Stryker test-runner plugin. Installing Stryker changes that repo's `package.json`, which is fine because `repos/` is local only.
+
+### 3. Write the test
+
+```bash
+mkdir -p repos/<repo>/tgtg-tests
+```
+
+Create `repos/<repo>/tgtg-tests/<function>.test.js`.
+
+- The folder sits inside the repo, because tests load the code with relative paths.
+- **If the function isn't exported**, test it through the public function that reaches it (`ER = 1` means reachable, not exported).
+- Run it once with the repo's test runner and check that it passes before running Stryker (commands in each repo's block).
+
+### 4. Write the scoped Stryker config
+
+Create `repos/<repo>/stryker.<function>.config.json`, using the template for the repo's test runner (below). The `mutate` line range comes from the function's `uid` in `data/tgtg_sample.csv`:
+
+```
+lib/plugins/pre/pause.js:13:0-48:1:pauseStream
+                         └─ start line 13, end line 48  →  "lib/plugins/pre/pause.js:13-48"
+```
+
+### 5. Run and time it
+
+```bash
+cd repos/<repo>
+time npx stryker run stryker.<function>.config.json
+cd ../..
+```
+
+Check the output for:
+- `Found 1 of … file(s) to be mutated`, meaning only the target file was mutated
+- `Ran N tests`, where N is the number of tests in **our** file only
+
+### 6. Save the files and record the result
+
+```bash
+mkdir -p pilot/<repo>
+cp repos/<repo>/tgtg-tests/<function>.test.js repos/<repo>/stryker.<function>.config.json pilot/<repo>/
+cp repos/<repo>/reports/tgtg/<function>.json pilot/<repo>/
+
+python3 pilot/summarize_report.py pilot/<repo>/<function>.json \
+  --repo <repo> --function <function> --group low --runtime <seconds>
+```
+
+`<seconds>` is the `real` time printed by `time` in step 5. Then update the repo's **Status** in the table above and fill in its notes below.
+
+---
+
+## Stryker config templates
+
+### Mocha (node-restify, parcel)
+
+```json
+{
+  "testRunner": "mocha",
+  "mutate": ["<file>:<start>-<end>"],
+  "mochaOptions": { "spec": ["tgtg-tests/<function>.test.js"] },
+  "coverageAnalysis": "perTest",
+  "reporters": ["clear-text", "json"],
+  "jsonReporter": { "fileName": "reports/tgtg/<function>.json" },
+  "tempDirName": ".stryker-tmp"
+}
+```
+
+`mochaOptions.spec` runs only our test file.
+
+### Jest (prettier, webpack)
+
+```json
+{
+  "testRunner": "jest",
+  "mutate": ["<file>:<start>-<end>"],
+  "jest": {
+    "configFile": "jest.config.js",
+    "config": { "testMatch": ["<rootDir>/tgtg-tests/<function>.test.js"] }
+  },
+  "coverageAnalysis": "perTest",
+  "reporters": ["clear-text", "json"],
+  "jsonReporter": { "fileName": "reports/tgtg/<function>.json" },
+  "tempDirName": ".stryker-tmp"
+}
+```
+
+`jest.config.testMatch` overrides the project's test pattern so only our file runs.
+
+### Vitest (svelte, preact)
+
+Vitest is limited through a small separate config. Create `vitest.tgtg.config.mjs` in the repo root:
+
+```js
+// Minimal Vitest config for the pilot: runs only the TGTG test files.
+export default {
+  test: {
+    include: ["tgtg-tests/**/*.test.js"],
+  },
+};
+```
+
+Then the Stryker config:
+
+```json
+{
+  "testRunner": "vitest",
+  "mutate": ["<file>:<start>-<end>"],
+  "vitest": { "configFile": "vitest.tgtg.config.mjs" },
+  "coverageAnalysis": "perTest",
+  "reporters": ["clear-text", "json"],
+  "jsonReporter": { "fileName": "reports/tgtg/<function>.json" },
+  "tempDirName": ".stryker-tmp"
+}
+```
+
+---
+
+## Per-repo setup
+
+Each block lists the install commands, how to check the test passes, and things to watch for. **Things to watch for** are expected risks, not confirmed problems. Write what actually happens in **Notes**.
+
+### 1. node-restify (Mocha)
+
+```bash
+cd repos/node-restify
+npm install
+npm install --no-save @stryker-mutator/core@8 @stryker-mutator/mocha-runner@8
+npx mocha tgtg-tests/pauseStream.test.js
+cd ../..
+```
+
+| | |
+|---|---|
+| Function | `pauseStream`, `lib/plugins/pre/pause.js:13-48` |
+| Weakest dimensions | Encapsulation (hidden state); Event-driven complexity |
+| Things to watch for | `pauseStream` is private: the test must call the exported `pause()` handler, e.g. `pause()(stream, {}, next)`, using a `PassThrough` stream. |
+| Notes | |
+
+### 2. prettier (Jest)
+
+```bash
+cd repos/prettier
+corepack enable
+yarn install
+yarn add -D @stryker-mutator/core@8 @stryker-mutator/jest-runner@8
+yarn jest tgtg-tests/clearCache.test.js
+cd ../..
+```
+
+| | |
+|---|---|
+| Function | `clearCache`, `src/main/plugins/load-plugin.js:57-59` |
+| Weakest dimensions | Observability; Side effects |
+| Things to watch for | prettier is ES modules (`"type": "module"`), so the test uses `import`, not `require`. Its Jest config may need extra flags for ESM. The function is only 3 lines, so expect very few mutants; that's fine for checking the setup. Needs Node 20+. |
+| Notes | |
+
+### 3. parcel (Mocha)
+
+```bash
+cd repos/parcel
+corepack enable
+yarn install
+yarn add -D @stryker-mutator/core@8 @stryker-mutator/mocha-runner@8
+npx mocha --require @parcel/babel-register tgtg-tests/findAncestorFile.test.js
+cd ../..
+```
+
+| | |
+|---|---|
+| Function | `findAncestorFile`, `packages/core/fs/src/find.js:34-66` |
+| Weakest dimensions | Side effects; Branching complexity |
+| Things to watch for | parcel's source uses Flow types, so tests need `@parcel/babel-register`. Add `"require": ["@parcel/babel-register"]` to `mochaOptions` in the Stryker config. Check that Stryker can parse the Flow syntax. `yarn install` may try to build native (Rust) parts; if it fails, note the error. The function reads the file system, so the test should create a temporary folder structure. |
+| Notes | |
+
+### 4. svelte (Vitest)
+
+```bash
+cd repos/svelte
+corepack enable
+pnpm install
+pnpm add -D -w @stryker-mutator/core@8 @stryker-mutator/vitest-runner@8
+npx vitest run --config vitest.tgtg.config.mjs
+cd ../..
+```
+
+| | |
+|---|---|
+| Function | `await_block`, `packages/svelte/src/internal/server/index.js:412-423` |
+| Weakest dimensions | Async complexity; Observability |
+| Things to watch for | The source lives in `packages/svelte/`, and internal imports may rely on that package's import aliases. If imports fail from the repo root, try placing `tgtg-tests/` and the configs inside `packages/svelte/` and running from there. |
+| Notes | |
+
+### 5. webpack (Jest)
+
+```bash
+cd repos/webpack
+corepack enable
+yarn install
+yarn add -D @stryker-mutator/core@8 @stryker-mutator/jest-runner@8
+yarn jest tgtg-tests/webpack.test.js
+cd ../..
+```
+
+| | |
+|---|---|
+| Function | `webpack`, `lib/webpack.js:155-225` |
+| Weakest dimensions | Branching complexity; Side effects |
+| Things to watch for | This is webpack's main entry function. The test should check it creates a compiler (and rejects invalid options) **without** running a full build, to keep runs fast. webpack's own Jest setup uses extra Node flags (`--experimental-vm-modules`); if tests fail to start, check `package.json`'s `test:base` script. |
+| Notes | |
+
+### 6. preact (Vitest)
+
+```bash
+cd repos/preact
+npm install
+npm install --no-save @stryker-mutator/core@8 @stryker-mutator/vitest-runner@8
+npx vitest run --config vitest.tgtg.config.mjs
+cd ../..
+```
+
+| | |
+|---|---|
+| Function | `enqueueRender`, `src/component.js:207-218` |
+| Weakest dimensions | Observability; Encapsulation (hidden state) |
+| Things to watch for | preact's own Vitest setup runs tests in a browser (Playwright). Our minimal config runs in Node instead. If the test needs a DOM, add `environment: "jsdom"` to `vitest.tgtg.config.mjs` and install `jsdom`. `enqueueRender` schedules a re-render, so the test needs to wait for it (async). |
+| Notes | |
+
+---
+
+## Overall findings
+
+*(PLACEHOLDER - Fill in after all 6 pilots.)*
+
+- Scoped mutation (one function's line range):
+- Only our test file runs, per runner (Mocha / Jest / Vitest):
+- Typical run time:
+- Setup problems and how they were solved:
