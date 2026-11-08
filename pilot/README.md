@@ -23,7 +23,7 @@ Repo setup and commit verification are in [SETUP.md](../SETUP.md). The test file
 | 1 | node-restify | Mocha 7 | npm | `pauseStream` | 13–48 | No (via `pause()`) | Pass        |
 | 2 | prettier | Jest 30 | yarn 4 | `clearCache` | 57–59 | Yes | Pass        |
 | 3 | parcel | Mocha 8 | yarn 4 | `findAncestorFile` | 34–66 | Yes | Pass        |
-| 4 | svelte | Vitest 2 | pnpm 10 | `await_block` | 412–423 | Yes | Not started |
+| 4 | svelte | Vitest 2 | pnpm 10 | `await_block` | 412–423 | Yes | Pass        |
 | 5 | webpack | Jest 30 | yarn 1 | `webpack` | 155–225 | Yes | Not started |
 | 6 | preact | Vitest 3 | npm | `enqueueRender` | 207–218 | Yes | Not started |
 
@@ -259,12 +259,12 @@ npx vitest run --config vitest.tgtg.config.mjs
 cd ../..
 ```
 
-| | |
-|---|---|
-| Function | `await_block`, `packages/svelte/src/internal/server/index.js:412-423` |
-| Weakest dimensions | Async complexity; Observability |
-| Things to watch for | The source lives in `packages/svelte/`, and internal imports may rely on that package's import aliases. If imports fail from the repo root, try placing `tgtg-tests/` and the configs inside `packages/svelte/` and running from there. |
-| Notes | |
+| |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+|---|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Function | `await_block`, `packages/svelte/src/internal/server/index.js:412-423`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Weakest dimensions | Async complexity; Observability                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Things to watch for | The source lives in `packages/svelte/`, and internal imports may rely on that package's import aliases. If imports fail from the repo root, try placing `tgtg-tests/` and the configs inside `packages/svelte/` and running from there.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Notes | Pass. 12 mutants, all killed; 5 tests ran; score 100%; 4.46 s.  \- pnpm isn't installed and svelte doesn't ship it; ran the pinned version through npx: `npx pnpm@10.4.0 …` (nothing installed globally).  \- npm warns about "playwright_skip_browser_download" in svelte's .npmrc; harmless (it's a pnpm setting).  \- pnpm's isolated node_modules stops Stryker finding its plugins; fixed with "plugins": ["@stryker-mutator/vitest-runner"] in the Stryker config.  \- The README's minimal Vitest config was enough; the root config's svelte alias wasn't needed.  \- await_block is exported as `await`, so the test imports the module as `$` and calls `$.await`. The renderer is a fake with a push() method. |
 
 ### 5. webpack (Jest)
 

@@ -1,0 +1,11 @@
+{
+	"testRunner": "vitest",
+	"plugins": ["@stryker-mutator/vitest-runner"],
+	"mutate": ["packages/svelte/src/internal/server/index.js:412-423"],
+	"vitest": { "configFile": "vitest.tgtg.config.mjs" },
+	"disableTypeChecks": false,
+	"coverageAnalysis": "perTest",
+	"reporters": ["clear-text", "json"],
+	"jsonReporter": { "fileName": "reports/tgtg/await_block.json" },
+	"tempDirName": ".stryker-tmp"
+}
