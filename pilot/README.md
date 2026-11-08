@@ -305,9 +305,29 @@ cd ../..
 
 ## Overall findings
 
-*(PLACEHOLDER - Fill in after all 6 pilots.)*
+*PARTIAL: 3 of 6 pilots done (node-restify, prettier, parcel). To be finished after svelte, webpack and preact.*
 
-- Scoped mutation (one function's line range):
-- Only our test file runs, per runner (Mocha / Jest / Vitest):
-- Typical run time:
-- Setup problems and how they were solved:
+| Repo | Runner | Function | Mutants | Score | Runtime | Config changes from template |
+|---|---|---|---|---|---|---|
+| node-restify | Mocha 7 | `pauseStream` | 21 | 76.19% | 2.0 s | None |
+| prettier | Jest 30 | `clearCache` | 1 | 100% | 4.3 s | Several (see below) |
+| parcel | Mocha 8 | `findAncestorFile` | 22 | 100% | 4.2 s | `no-config`, `require` babel-register |
+
+- **Scoped mutation:** works in all three. Stryker reported `Found 1 of N file(s)` every time (N up to 9,173 in prettier), and every mutant fell inside the target function's line range.
+- **Only our test file runs:** confirmed for Mocha (node-restify, parcel) and Jest (prettier). The Stryker test count always matched the number of tests in our file. Vitest is not tested yet.
+- **Typical run time:** 2–5 s per run. That gives a rough budget for the main experiment: 96 functions × 3 conditions × 3 generations = 864 Stryker runs ≈ 1–1.5 h total. Bigger functions and timeouts will push this up.
+- **Setup problems and how they were solved:**
+    - **Node 26 has no corepack.** The repos ship their own yarn (`.yarn/releases/yarn-*.cjs`), which we run directly with `node`.
+    - **`npm install` removes packages added with `--no-save`.** This happened to Stryker in node-restify. Reinstall Stryker after any `npm install`, or add it with `-D`.
+    - **prettier's Jest setup doesn't work with Stryker as-is.** `jest-light-runner` skips Jest's test environments, so Stryker gets no coverage. We overrode the runner, test environment, setup files and snapshot serializers in the Stryker config, and turned on `--experimental-vm-modules`.
+    - **Mocha 8's CLI breaks on Node 26** (parcel, because of yargs 16). Stryker uses Mocha's library API rather than the CLI, so it's unaffected.
+    - **Type-check preprocessing warnings** on fixture files (prettier, parcel). These are noise. `"disableTypeChecks": false` silences them.
+    - **Shell mistake:** pasting terminal output containing `>` back into zsh emptied `jest-cli/bin/jest.js` in prettier. Copy only the commands themselves.
+
+### What this means for the main experiment
+- **Each repo needs its own Stryker config.** The README templates are a starting point, not a drop-in config.
+- **Generated tests must match each repo's setup:** ESM `import` and globals for prettier, Flow compiled by babel-register for parcel, CommonJS `require` for node-restify. The prompt's project context should say this.
+- **Tiny functions give coarse scores.** `clearCache` has 1 mutant, so its score can only be 0% or 100%. Results should report the mutant count next to every score.
+- **Timeouts count as detected.** That's Stryker's rule, but infinite-loop mutants make runs slower.
+- **Suggestion: functions with few mutants stay in the sample.** Every score is reported with its mutant count. As a secondary robustness check, the paired test is repeated with each function weighted by its mutant count. The sample is not re-drawn.
+- **Decision: `runtime_s` stays at one decimal place** for the pilot. Revisit if run time ends up reported in the paper.

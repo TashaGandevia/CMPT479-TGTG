@@ -67,4 +67,4 @@ The sample is drawn by `scripts/sample_functions.py` with a fixed seed (479), so
 | **No backup repositories** | If a repo can't be set up, there's no ready replacement | Pilots run in Week 1 to catch setup problems early. If one fails, its functions are redistributed across the others |
 | **TypeScript excluded** | We may miss newer, TypeScript-heavy code | We've asked the instructor whether `.ts` files are in scope. If yes, more repos can be added |
 | **Filter choices are judgment calls** | Changing filters could, in principle, shape the results | All filters are written in the sampler script, documented, and fixed **before** any tests are generated or results are seen |
-
+| **Functions with very few mutants** | Short functions (e.g. a 3-line function with 1 mutant) can only score 0% or 100%, which adds noise to paired tests | Kept in the sample (it stays frozen). Mutant counts are reported with every score, and the paired test is repeated with functions weighted by mutant count as a robustness check |
