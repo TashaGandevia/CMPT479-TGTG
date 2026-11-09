@@ -1,0 +1,220 @@
+# Decisions
+
+This file tracks the methodology decisions for TGTG. The goal is to lock everything in **before** we generate any tests, so the results can't influence our choices (and so we can point to this file if anyone asks).
+
+Everything here is **tentative** for now, until we freeze it before generation (planned for **Sun Nov 15**). After that, nothing changes.
+
+**How to use this file:**
+1. Read the options and pros/cons for each decision.
+2. Fill in your preference and a quick reason under your name.
+3. We go through them together on a call and fill in the agreed choice.
+
+**Status key:**
+
+| Status | Meaning |
+|---|---|
+| **Tentative** | We've agreed for now, but it can still change before the freeze |
+| **Proposed** | A suggestion that hasn't been agreed yet |
+| **Waiting** | Depends on someone outside the team (e.g. the instructor) |
+| **Final** | Frozen. Nothing is Final yet |
+
+## Tentative decisions so far
+
+These came out of the proposal and the pilot. Flag it here if you disagree with any of them.
+
+| Decision | Current choice | Status | Date |
+|---|---|---|---|
+| Repositories | 6 (prettier, parcel, svelte, webpack, node-restify, preact) | Tentative | Nov 6 |
+| Sample | 96 functions, 8 low + 8 high per repo, seed 479 | Tentative | Nov 6 |
+| Few-mutant functions | Keep them in the sample; report mutant counts; weighted robustness check | Tentative | Nov 6 |
+| Stryker configs | One per repo, based on the pilot configs | Tentative | Nov 8 |
+| Mutation scope | Only the target function's line range, only the generated test file | Tentative | Proposal |
+| Comparison rule | Primary: functions where both conditions pass. Secondary: failed = 0 | Tentative | Proposal |
+
+**Any objections?**
+- **Colin:**
+- **Tasha:**
+- **Gurleen:**
+
+## 1. Which LLM(s)?
+### Status: Proposed
+
+| Option | Pros | Cons |
+|---|---|---|
+| **A. One commercial model** | Simple and strong; reflects what people actually use | Results are tied to one model; costs money |
+| **B. One commercial + one open-weight model** | Stronger findings if both agree; anyone can rerun the open model | Double the runs and more setup |
+| **C. Open-weight only** | Free and fully reproducible | Probably weaker tests; less like real-world use |
+
+| Name | Preference | Why |
+|---|---|---|
+| Colin | | |
+| Tasha | A with B as a stretch | Two models would be better for comparisons but it's also a lot more work with such a tight timeline |
+| Gurleen | | |
+
+**Agreed choice:**
+**Model ID + date:**
+
+## 2. Generation settings
+### Status: Proposed
+
+| Setting | What it controls | Options | Trade-off |
+|---|---|---|---|
+| **Repeats** | How many tests we generate per function per condition | 1 · 3 · 5 | 3 is what's in the proposal. 5 is more reliable but costs ~1.7× |
+| **Max tokens** | The longest response the model can give | A fixed number (e.g. 4,000) | Has to be big enough that tests don't get cut off |
+
+**Why there's no randomness (temperature) setting:** we'll most likely use Claude, and the newer Claude models don't let you set temperature (requests that include it get an error). So every condition just uses the model's default. That's fine for the study, because all three conditions are run the same way, and the default still gives some variety between the 3 repeats. We'll note in the paper that sampling parameters couldn't be set. If we end up picking a different model, we'll revisit this.
+
+| Name | Preference | Why |
+|---|---|---|
+| Colin | | |
+| Tasha | 3 repeats, fixed token limit, same for every condition | Allows for us to see any outliers and rerun as needed with three tests |
+| Gurleen | | |
+
+**Agreed choice:**
+
+## 3. What code does the LLM see?
+### Status: Proposed
+
+| Option | Pros | Cons |
+|---|---|---|
+| **A. Just the function** | Short and cheap; the same for every function | No imports or helpers, so more tests will fail to run |
+| **B. The whole file** | Includes imports and nearby helpers | Long files get expensive; the amount of context varies a lot |
+| **C. The function + the file's imports/exports + the entry point** | Enough to write a runnable test; consistent | We need a small script to pull this out |
+
+| Name | Preference | Why |
+|---|---|---|
+| Colin | | |
+| Tasha | C, with a per-repo setup line from the pilot (module system, test framework, how-to import | Identical for all three conditions and doesn't bias anything |
+| Gurleen | | |
+
+**Agreed choice:**
+
+## 4. Private functions: how does the LLM reach them?
+### Status: Proposed
+
+Some sampled functions aren't exported (e.g. `pauseStream` is only reachable through `pause()`).
+
+| Option | Pros | Cons |
+|---|---|---|
+| **A. Name the entry point in the prompt** | Realistic and fair; the same in all conditions | We need to find the entry point for each private function |
+| **B. Let the LLM figure it out** | No extra work for us | Lots of failures, so we'd mostly be measuring how good it is at guessing |
+| **C. Drop private functions** | Simplest | Changes the sample and loses a lot of low-CTS functions |
+
+| Name | Preference | Why |
+|---|---|---|
+| Colin | | |
+| Tasha | A. Shared context and not a hint.| Prevent bias or favouring for the guided condition. |
+| Gurleen | | |
+
+**Agreed choice:**
+
+## 5. Which CTS dimensions go into the hint?
+### Status: Proposed
+
+| Option | Pros | Cons |
+|---|---|---|
+| **A. The two weakest, ties broken alphabetically** (what the script does now) | Already implemented | Pretty arbitrary: it dropped Observability for `pauseStream` |
+| **B. Every dimension below a threshold** (e.g. < 0.5), max 3 | More principled; doesn't drop anything important | Hints vary in length, so matching the generic prompt's length is harder |
+| **C. The two weakest, ties broken by a fixed priority order** | Hints are always the same length | We'd have to justify the priority order |
+
+| Name | Preference | Why |
+|---|---|---|
+| Colin | | |
+| Tasha | B, threshold < 0.5, max 3 dimensions | Doesn't arbitrarily drop important dimensions (like Observability for `pauseStream`). We can match the generic prompt to the average hint length |
+| Gurleen | | |
+
+**Agreed choice:**
+**Threshold (if B):**
+
+## 6. Generic-advice condition: all functions or just some?
+### Status: Proposed
+
+| Option | Pros | Cons |
+|---|---|---|
+| **A. All 96 functions** | Clean three-way comparison | +288 extra generations and Stryker runs |
+| **B. Only the 48 low-CTS functions** | Half the cost, and that's where the effect matters most | Can't separate "longer prompt" from "CTS info" for high-CTS functions |
+
+| Name | Preference | Why |
+|---|---|---|
+| Colin | | |
+| Tasha | A, all 96 functions | Gives a clean three-way comparison, and Stryker time (~2 h) makes the extra runs manageable |
+| Gurleen | | |
+
+**Agreed choice:**
+
+## 7. One shot, or let the LLM fix its own errors?
+### Status: Proposed
+
+| Option | Pros | Cons |
+|---|---|---|
+| **A. One shot** | Simple; measures the prompt on its own | More tests will fail to run |
+| **B. One repair round** (send the error back once, like TestPilot) | More runnable tests; closer to how people actually use LLMs | More complex, and RQ2 would then measure "after repair" |
+
+| Name | Preference | Why |
+|---|---|---|
+| Colin | | |
+| Tasha | A, one shot | Keeps RQ2 clean, since execution success reflects the prompt alone and not a repair step |
+| Gurleen | | |
+
+**Agreed choice:**
+
+## 8. How do we combine the 3 repeats?
+### Status: Proposed
+
+| Option | Pros | Cons |
+|---|---|---|
+| **A. Average over the passing runs** (per function, per condition) | Uses all the data; matches the proposal | A function counts even if only 1 of its 3 runs passes |
+| **B. Take the best run** | Shows what the model *can* do | Too optimistic and noisier |
+| **C. Treat every run separately** | The most data points | The runs aren't independent, which messes up the stats |
+
+| Name | Preference | Why |
+|---|---|---|
+| Colin | | |
+| Tasha | A, average over passing runs, and report how many of the 3 passed | Uses all the data and matches the proposal, without the stats problems of treating runs separately |
+| Gurleen | | |
+
+**Agreed choice:**
+
+## 9. Node version
+### Status: Proposed
+
+| Option | Pros | Cons |
+|---|---|---|
+| **A. Stay on Node 26** (what was used for the pilot) | All 6 pilots already pass on it | Newer than every repo's CI, so some errors might come from the environment, not the test |
+| **B. Switch to Node 22 or 20** (via nvm) | Closer to what the repos actually test on | We'd have to re-check every pilot |
+
+| Name | Preference | Why |
+|---|---|---|
+| Colin | | |
+| Tasha | A, stay on Node 26 | All 6 pilots already pass on it. We'll record the version and tag environment-caused errors |
+| Gurleen | | |
+
+**Agreed choice:**
+**Node version:**
+
+## 10. Is TypeScript in scope?
+### Status: Waiting (on the instructor)
+
+| Option | Pros | Cons |
+|---|---|---|
+| **A. JavaScript only** (what we have now) | Already sampled and verified | Only 6 repos |
+| **B. Add TypeScript repos** | More repos | Re-sampling and new pilots, with the deadline coming up fast |
+
+
+| Name | Preference | Why |
+|---|---|---|
+| Colin | | |
+| Tasha | A, JavaScript only | Already sampled and verified, and adding TypeScript repos this close to the deadline is too risky. We can mention it as future work |
+| Gurleen | | |
+
+**Agreed choice:**
+
+## Priority for the call
+
+**#1 (model), #3 (context), #4 (entry points) and #5 (hint dimensions)** block building the pipeline, so let's sort those out first.
+
+## Change log
+
+| Date | Decision | Change | Who |
+|---|---|---|---|
+| | | | |
