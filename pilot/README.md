@@ -299,8 +299,14 @@ cd ../..
 | Function | `enqueueRender`, `src/component.js:207-218` |
 | Weakest dimensions | Observability; Encapsulation (hidden state) |
 | Things to watch for | preact's own Vitest setup runs tests in a browser (Playwright). Our minimal config runs in Node instead. If the test needs a DOM, add `environment: "jsdom"` to `vitest.tgtg.config.mjs` and install `jsdom`. `enqueueRender` schedules a re-render, so the test needs to wait for it (async). |
-| Notes | |
-
+| Notes | npm ci hangs in preact's prepare script (playwright install chromium) on Node 26; used `npm ci --ignore-scripts` — the browser, husky and the dist build aren't needed for the pilot.|
+Pass. 20 mutants (19 killed, 1 survived); 6 tests ran; score 95%; ~2.6 s.
+- package.json pins Node 20.19.1; npm warns EBADENGINE on Node 26, but it's only a warning.
+- npm ci hangs in preact's prepare script (playwright install chromium) on Node 26; used `npm ci --ignore-scripts`. The browser, husky and the dist build aren't needed.
+- Stryker installed with -D (not --no-save) so a later npm install can't remove it.
+- Stryker 8.7.1 works with Vitest 3.2.4. Minimal Vitest config with environment "node"; no DOM needed.
+- enqueueRender keeps its queue, counter and prevDebounce in module state, so the test drains every scheduled flush and calls resetRenderCount() after each test. Fake components have _parentDom = null, so flushes never render.
+- The survivor (rerenderCount++ → rerenderCount--) is an equivalent mutant.
 ---
 
 ## Overall findings
