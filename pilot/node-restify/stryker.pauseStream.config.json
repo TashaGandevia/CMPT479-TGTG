@@ -1,0 +1,9 @@
+{
+  "testRunner": "mocha",
+  "mutate": ["lib/plugins/pre/pause.js:13-48"],
+  "mochaOptions": { "spec": ["tgtg-tests/pauseStream.test.js"] },
+  "coverageAnalysis": "perTest",
+  "reporters": ["clear-text", "json"],
+  "jsonReporter": { "fileName": "reports/tgtg/pauseStream.json" },
+  "tempDirName": ".stryker-tmp"
+}

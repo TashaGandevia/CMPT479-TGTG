@@ -2,3 +2,6 @@
 
 # these don't need to be added to our repo
 repos/
+
+# personal notes and reminders that aren't needed to be shared
+notes/

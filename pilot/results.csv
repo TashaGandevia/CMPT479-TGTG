@@ -1,0 +1,7 @@
+repo,function,group,mutants,killed,timeout,survived,no_coverage,errors,mutation_score,runtime_s
+node-restify,pauseStream,low,21,16,0,4,1,0,76.19,2.0
+prettier,clearCache,low,1,1,0,0,0,0,100.0,4.3
+parcel,findAncestorFile,low,22,20,2,0,0,0,100.0,4.2
+svelte,await_block,low,12,12,0,0,0,0,100.0,4.5
+webpack,webpack,low,45,35,0,8,2,0,77.78,26.0
+preact,enqueueRender,low,20,19,0,1,0,0,95.0,2.6

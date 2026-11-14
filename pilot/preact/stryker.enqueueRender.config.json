@@ -1,0 +1,10 @@
+{
+  "testRunner": "vitest",
+  "mutate": ["src/component.js:207-218"],
+  "vitest": { "configFile": "vitest.tgtg.config.mjs" },
+  "disableTypeChecks": false,
+  "coverageAnalysis": "perTest",
+  "reporters": ["clear-text", "json"],
+  "jsonReporter": { "fileName": "reports/tgtg/enqueueRender.json" },
+  "tempDirName": ".stryker-tmp"
+}
