@@ -47,7 +47,7 @@ These came out of the proposal and the pilot. Flag it here if you disagree with 
 
 | Name | Preference | Why |
 |---|---|---|
-| Colin | | |
+| Colin | A | Within the timeframe given, commercial models are not only easier to test, but significantly more accessible and relatable for the audience of the paper |
 | Tasha | A with B as a stretch | Two models would be better for comparisons but it's also a lot more work with such a tight timeline |
 | Gurleen | | |
 
@@ -66,7 +66,7 @@ These came out of the proposal and the pilot. Flag it here if you disagree with 
 
 | Name | Preference | Why |
 |---|---|---|
-| Colin | | |
+| Colin | 3 repeats, fixed token limit, same for every condition | The proposal is realistic and is a solid enough consistent benchmark to get what we want |
 | Tasha | 3 repeats, fixed token limit, same for every condition | Allows for us to see any outliers and rerun as needed with three tests |
 | Gurleen | | |
 
@@ -83,7 +83,7 @@ These came out of the proposal and the pilot. Flag it here if you disagree with 
 
 | Name | Preference | Why |
 |---|---|---|
-| Colin | | |
+| Colin | Whatever is necessary for the context to be processable/compilable | While this may introduce bias, many instances of code assistance does NOT require full repository access, and this is especially an issue for models that cost and scale for code viewing such as Claude. Tradeoff is of course that this introduces bias. But we also have to take into account that if we are to use commercial models, that this is an inherent limitation |
 | Tasha | C, with a per-repo setup line from the pilot (module system, test framework, how-to import | Identical for all three conditions and doesn't bias anything |
 | Gurleen | | |
 
@@ -102,7 +102,7 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 
 | Name | Preference | Why |
 |---|---|---|
-| Colin | | |
+| Colin | A (default), B (fallback) | When possible, this should be assumed by default. The developer has a responsibility to provide some level of context to the LLM, and this encompasses the earlier question of viewability of the LLM |
 | Tasha | A. Shared context and not a hint.| Prevent bias or favouring for the guided condition. |
 | Gurleen | | |
 
@@ -119,7 +119,7 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 
 | Name | Preference | Why |
 |---|---|---|
-| Colin | | |
+| Colin | B | We want predictability. The purpose of the hint is to identify meaningful areas of improvement, so we want to keep dimensions which are important |
 | Tasha | B, threshold < 0.5, max 3 dimensions | Doesn't arbitrarily drop important dimensions (like Observability for `pauseStream`). We can match the generic prompt to the average hint length |
 | Gurleen | | |
 
@@ -136,7 +136,7 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 
 | Name | Preference | Why |
 |---|---|---|
-| Colin | | |
+| Colin | A | If we can do this, probably should for the sake of the project's scope |
 | Tasha | A, all 96 functions | Gives a clean three-way comparison, and Stryker time (~2 h) makes the extra runs manageable |
 | Gurleen | | |
 
@@ -152,7 +152,7 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 
 | Name | Preference | Why |
 |---|---|---|
-| Colin | | |
+| Colin | A | It's simpler to implement and also assumes less for RQ2 because each experiment only gets one attempt. Less variables to consider for bias, and prompts are often most important first time |
 | Tasha | A, one shot | Keeps RQ2 clean, since execution success reflects the prompt alone and not a repair step |
 | Gurleen | | |
 
@@ -169,7 +169,7 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 
 | Name | Preference | Why |
 |---|---|---|
-| Colin | | |
+| Colin | A | Most realistic estimate here that assumes the least bias and also is still easy to implement. B is cherry-picking, and C can end up being potentially misleading |
 | Tasha | A, average over passing runs, and report how many of the 3 passed | Uses all the data and matches the proposal, without the stats problems of treating runs separately |
 | Gurleen | | |
 
@@ -185,7 +185,7 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 
 | Name | Preference | Why |
 |---|---|---|
-| Colin | | |
+| Colin | A | We don't have the luxury to switch to a more universal version especially if it adds extra time for something that already passes on every pilot |
 | Tasha | A, stay on Node 26 | All 6 pilots already pass on it. We'll record the version and tag environment-caused errors |
 | Gurleen | | |
 
@@ -203,7 +203,7 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 
 | Name | Preference | Why |
 |---|---|---|
-| Colin | | |
+| Colin | A | Typescript applications compile to JS code regardless. Still, this may be worth considering later down in the line, but we are strapped for time |
 | Tasha | A, JavaScript only | Already sampled and verified, and adding TypeScript repos this close to the deadline is too risky. We can mention it as future work |
 | Gurleen | | |
 
