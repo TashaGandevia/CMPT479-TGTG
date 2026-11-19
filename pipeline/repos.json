@@ -1,0 +1,17 @@
+{
+  "node-restify": { "runner": "mocha", "imports": "require", "mock_lib": "sinon",
+    "mocha_require": [], "mocha_no_config": false },
+  "parcel":       { "runner": "mocha", "imports": "import", "mock_lib": "sinon",
+    "mocha_require": ["@parcel/babel-register"], "mocha_no_config": true },
+  "prettier":     { "runner": "jest", "imports": "import", "mock_lib": "jest",
+    "jest_overrides": {
+      "runner": "jest-runner",
+      "testEnvironment": "@stryker-mutator/jest-runner/jest-env/node",
+      "setupFiles": [], "snapshotSerializers": [] },
+    "node_args": ["--experimental-vm-modules"] },
+  "webpack":      { "runner": "jest", "imports": "require", "mock_lib": "jest",
+    "concurrency": 2 },
+  "svelte":       { "runner": "vitest", "imports": "import", "mock_lib": "vi",
+    "stryker_plugins": ["@stryker-mutator/vitest-runner"] },
+  "preact":       { "runner": "vitest", "imports": "import", "mock_lib": "vi" }
+}

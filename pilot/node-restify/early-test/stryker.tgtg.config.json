@@ -1,0 +1,9 @@
+{
+  "testRunner": "mocha",
+  "mutate": ["lib/plugins/utils/hrTimeDurationInMs.js:14-25"],
+  "mochaOptions": { "spec": ["tgtg-tests/hrTimeDurationInMs.test.js"] },
+  "coverageAnalysis": "perTest",
+  "reporters": ["clear-text", "json"],
+  "jsonReporter": { "fileName": "reports/tgtg/hrTimeDurationInMs.json" },
+  "tempDirName": ".stryker-tmp"
+}
