@@ -51,12 +51,12 @@ def build_command(cfg, rel_test, raw_out):
     raise ValueError(f"unknown runner {cfg['runner']!r}")
 
 
-def run_with_timeout(cmd, cwd):
+def run_with_timeout(cmd, cwd, timeout=TIMEOUT_S):
     """Run cmd; on timeout kill its whole process group (Jest/Vitest start workers)."""
     proc = subprocess.Popen(cmd, cwd=cwd, env=ENV, stdout=subprocess.PIPE,
                             stderr=subprocess.STDOUT, text=True, start_new_session=True)
     try:
-        log, _ = proc.communicate(timeout=TIMEOUT_S)
+        log, _ = proc.communicate(timeout=timeout)
         return proc.returncode, log, False
     except subprocess.TimeoutExpired:
         os.killpg(proc.pid, signal.SIGKILL)
