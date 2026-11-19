@@ -84,13 +84,36 @@ def from_jest_like(data):
                 suite_error = msg     # tests passed but the file still failed (e.g. afterAll)
     return tests, load_error, suite_error
 
+# RQ2: a failed test either reached its assertion (and the assertion failed),
+# or broke before getting there. Only the error's first line is checked, so
+# stack frames can't cause false matches.
+ASSERTION_MARKERS = ("AssertionError", "ERR_ASSERTION", "AssertError", "expect(")
+# Vitest 3 replaces its "Test timed out" message with "Error: STACK_TRACE_ERROR"
+# in the JSON report; it only appears for timeouts, so it's safe to match on
+TIMEOUT_MARKERS = ("Timeout of", "Exceeded timeout", "timed out in", "STACK_TRACE_ERROR")
+FAILURE_FIELDS = {"assertion": "assertion_failures", "runtime": "runtime_errors",
+                  "test_timeout": "test_timeouts", "hook": "hook_failures"}
+
+
+def classify_failure(test):
+    """Why a failed test failed: assertion, test_timeout, hook or runtime."""
+    if test.get("hook"):
+        return "hook"
+    text = " ".join(filter(None, [test.get("errorName"), test.get("message")]))
+    head = text.splitlines()[0] if text else ""
+    if any(m in head for m in TIMEOUT_MARKERS):
+        return "test_timeout"
+    if any(m in head for m in ASSERTION_MARKERS):
+        return "assertion"
+    return "runtime"
 
 def summarize(runner, raw_path, timed_out):
     """Turn the runner's raw JSON into our fields and one status."""
     # timeout/crashed have no results file, but still need zero counts
     # so every exec.json has the same fields
-    base = {"tests": [], "passed": 0, "failed": 0, "pending": 0,
-                "load_error": None, "suite_error": None}
+    zero_kinds = {field: 0 for field in FAILURE_FIELDS.values()}
+    base = {"tests": [], "passed": 0, "failed": 0, "pending": 0, **zero_kinds,
+            "load_error": None, "suite_error": None}
     if timed_out:
         return {**base, "status": "timeout"}
     if not raw_path.exists():
@@ -102,6 +125,12 @@ def summarize(runner, raw_path, timed_out):
         tests, load_error, suite_error = from_jest_like(data)
 
     counts = {s: sum(t["status"] == s for t in tests) for s in ("passed", "failed", "pending")}
+    kinds = dict(zero_kinds)
+    for t in tests:
+        if t["status"] == "failed":
+            t["failure_kind"] = classify_failure(t)
+            kinds[FAILURE_FIELDS[t["failure_kind"]]] += 1
+
     if load_error and not counts["passed"] and not counts["failed"]:
         status = "load_error"
     elif counts["failed"] or suite_error:
@@ -110,9 +139,8 @@ def summarize(runner, raw_path, timed_out):
         status = "no_tests"
     else:
         status = "all_pass"
-    return {"status": status, **counts, "tests": tests,
+    return {"status": status, **counts, **kinds, "tests": tests,
             "load_error": load_error, "suite_error": suite_error}
-
 
 def run_one(fid, test_src, out_path, rows_by_id, configs):
     """Run one test file for function fid and write out_path (exec.json)."""
@@ -149,6 +177,34 @@ def pilot_check(rows_by_id, configs):
         print(f"{fid:<18} {res['status']:<10} passed={res['passed']:<3} "
               f"failed={res['failed']:<3} {res['runtime_s']} s")
 
+SELFTEST = Path(__file__).resolve().parent / "selftest"
+# (fixture, id that picks the repo/runner, expected status,
+#  expected (passed, assertion, runtime, test_timeout))
+SELFTEST_CASES = [
+    ("mocha_mixed.test.js",      "node-restify-L2", "some_fail",  (1, 1, 1, 1)),
+    ("mocha_badimport.test.js",  "node-restify-L2", "load_error", (0, 0, 0, 0)),
+    ("jest_mixed.test.js",       "webpack-L2",      "some_fail",  (1, 1, 1, 1)),
+    ("jest_badimport.test.js",   "webpack-L2",      "load_error", (0, 0, 0, 0)),
+    ("vitest_mixed.test.js",     "preact-L1",       "some_fail",  (1, 1, 1, 1)),
+    ("vitest_badimport.test.js", "preact-L1",       "load_error", (0, 0, 0, 0)),
+    ("vitest_mixed.test.js",     "svelte-L6",       "some_fail",  (1, 1, 1, 1)),
+]
+
+
+def self_check(rows_by_id, configs):
+    """Run deliberately broken tests and check each lands in the right category."""
+    all_ok = True
+    for fixture, fid, want_status, want_counts in SELFTEST_CASES:
+        # include the repo, since one fixture can run in more than one repo
+        name = f"{fixture.removesuffix('.test.js')}-{rows_by_id[fid]['project']}"
+        res = run_one(fid, SELFTEST / fixture, RESULTS / "selftest" / name / "exec.json",
+                      rows_by_id, configs)
+        got = (res["passed"], res["assertion_failures"], res["runtime_errors"], res["test_timeouts"])
+        ok = res["status"] == want_status and got == want_counts
+        all_ok &= ok
+        print(f"{name:<30} {res['status']:<10} pass/assert/runtime/timeout={got}  "
+              f"{'OK' if ok else 'MISMATCH, expected ' + want_status + ' ' + str(want_counts)}")
+    print("self-test passed" if all_ok else "self-test FAILED")
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
@@ -157,11 +213,14 @@ def main():
     ap.add_argument("--id")
     ap.add_argument("--test")
     ap.add_argument("--out")
+    ap.add_argument("--selftest", action="store_true")
     args = ap.parse_args()
 
     rows_by_id = {r["id"]: r for r in load_sample()}
     configs = load_repo_config()
-    if args.pilot:
+    if args.selftest:
+        self_check(rows_by_id, configs)
+    elif args.pilot:
         pilot_check(rows_by_id, configs)
     elif args.id and args.test and args.out:
         res = run_one(args.id, args.test, args.out, rows_by_id, configs)
