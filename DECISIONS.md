@@ -51,11 +51,11 @@ These came out of the proposal and the pilot. Flag it here if you disagree with 
 | Tasha | A with B as a stretch | Two models would be better for comparisons but it's also a lot more work with such a tight timeline |
 | Gurleen | | |
 
-**Agreed choice:**
-**Model ID + date:**
+**Agreed choice:** A
+**Model ID + date:** TBD
 
 ## 2. Generation settings
-### Status: Proposed
+### Status: FINAL
 
 | Setting | What it controls | Options | Trade-off |
 |---|---|---|---|
@@ -70,7 +70,7 @@ These came out of the proposal and the pilot. Flag it here if you disagree with 
 | Tasha | 3 repeats, fixed token limit, same for every condition | Allows for us to see any outliers and rerun as needed with three tests |
 | Gurleen | | |
 
-**Agreed choice:**
+**Agreed choice:** 3 repeats, fixed token limit, same for every condition
 
 ## 3. What code does the LLM see?
 ### Status: Proposed
@@ -87,10 +87,10 @@ These came out of the proposal and the pilot. Flag it here if you disagree with 
 | Tasha | C, with a per-repo setup line from the pilot (module system, test framework, how-to import | Identical for all three conditions and doesn't bias anything |
 | Gurleen | | |
 
-**Agreed choice:**
+**Agreed choice:** TBD
 
 ## 4. Private functions: how does the LLM reach them?
-### Status: Proposed
+### Status: FINAL
 
 Some sampled functions aren't exported (e.g. `pauseStream` is only reachable through `pause()`).
 
@@ -106,10 +106,10 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 | Tasha | A. Shared context and not a hint.| Prevent bias or favouring for the guided condition. |
 | Gurleen | | |
 
-**Agreed choice:**
+**Agreed choice:** A: Name the entry point in the prompt.
 
 ## 5. Which CTS dimensions go into the hint?
-### Status: Proposed
+### Status: FINAL
 
 | Option | Pros | Cons |
 |---|---|---|
@@ -123,11 +123,11 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 | Tasha | B, threshold < 0.5, max 3 dimensions | Doesn't arbitrarily drop important dimensions (like Observability for `pauseStream`). We can match the generic prompt to the average hint length |
 | Gurleen | | |
 
-**Agreed choice:**
-**Threshold (if B):**
+**Agreed choice:** B
+**Threshold (if B):** With a floor of (1), at most (3).
 
 ## 6. Generic-advice condition: all functions or just some?
-### Status: Proposed
+### Status: FINAL
 
 | Option | Pros | Cons |
 |---|---|---|
@@ -140,10 +140,10 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 | Tasha | A, all 96 functions | Gives a clean three-way comparison, and Stryker time (~2 h) makes the extra runs manageable |
 | Gurleen | | |
 
-**Agreed choice:**
+**Agreed choice:** A
 
 ## 7. One shot, or let the LLM fix its own errors?
-### Status: Proposed
+### Status: FINAL
 
 | Option | Pros | Cons |
 |---|---|---|
@@ -156,10 +156,10 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 | Tasha | A, one shot | Keeps RQ2 clean, since execution success reflects the prompt alone and not a repair step |
 | Gurleen | | |
 
-**Agreed choice:**
+**Agreed choice:** A
 
 ## 8. How do we combine the 3 repeats?
-### Status: Proposed
+### Status: FINAL
 
 | Option | Pros | Cons |
 |---|---|---|
@@ -173,10 +173,10 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 | Tasha | A, average over passing runs, and report how many of the 3 passed | Uses all the data and matches the proposal, without the stats problems of treating runs separately |
 | Gurleen | | |
 
-**Agreed choice:**
+**Agreed choice:** A
 
 ## 9. Node version
-### Status: Proposed
+### Status: FINAL
 
 | Option | Pros | Cons |
 |---|---|---|
@@ -189,11 +189,11 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 | Tasha | A, stay on Node 26 | All 6 pilots already pass on it. We'll record the version and tag environment-caused errors |
 | Gurleen | | |
 
-**Agreed choice:**
-**Node version:**
+**Agreed choice:** A
+**Node version:** Node 26
 
 ## 10. Is TypeScript in scope?
-### Status: Waiting (on the instructor)
+### Status: FINAL
 
 | Option | Pros | Cons |
 |---|---|---|
@@ -207,14 +207,11 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 | Tasha | A, JavaScript only | Already sampled and verified, and adding TypeScript repos this close to the deadline is too risky. We can mention it as future work |
 | Gurleen | | |
 
-**Agreed choice:**
+**Agreed choice:** A, JavaScript only
 
-## Priority for the call
-
-**#1 (model), #3 (context), #4 (entry points) and #5 (hint dimensions)** block building the pipeline, so let's sort those out first.
 
 ## Change log
 
-| Date | Decision | Change | Who |
-|---|---|---|---|
-| | | | |
+| Date          | Decision                | Change            | Who          |
+|---------------|-------------------------|-------------------|--------------|
+| November 20th | 2, 4, 5, 6, 7, 8, 9, 10 | Finalized answers | Colin, Tasha |
