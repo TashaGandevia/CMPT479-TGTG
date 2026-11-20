@@ -7,3 +7,9 @@ repos/
 notes/
 results/
 pilot_check/
+
+# pipeline runs: commit the generated tests and small result files,
+# but not the large Stryker reports, logs or raw runner output
+runs/**/stryker_report.json
+runs/**/*.log
+runs/**/exec_raw.json
