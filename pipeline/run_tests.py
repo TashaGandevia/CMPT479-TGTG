@@ -18,7 +18,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from common import REPOS, RESULTS, ROOT, load_repo_config, load_sample
+from common import CONDITIONS, REPEATS, REPOS, RESULTS, ROOT, load_repo_config, load_sample, run_dir
 
 TEST_DIR = "tgtg-tests"
 TIMEOUT_S = 180
@@ -164,6 +164,36 @@ def run_one(fid, test_src, out_path, rows_by_id, configs):
     (out_path.parent / "exec.log").write_text(log or "", encoding="utf-8")
     return result
 
+def empty_result(fid, row, cfg, status):
+    """The same fields as a real exec.json, with zero counts, for suites we don't run."""
+    zero_kinds = {field: 0 for field in FAILURE_FIELDS.values()}
+    return {"id": fid, "repo": row["project"], "function": row["function"],
+            "runner": cfg["runner"], "exit_code": None, "runtime_s": 0.0, "status": status,
+            "tests": [], "passed": 0, "failed": 0, "pending": 0, **zero_kinds,
+            "load_error": None, "suite_error": None}
+
+
+def run_all(rows_by_id, configs):
+    """Run every generated test that doesn't have an exec.json yet."""
+    counts = {}
+    for fid, row in rows_by_id.items():
+        cfg = configs[row["project"]]
+        for cond in CONDITIONS:
+            for rep in range(1, REPEATS + 1):
+                d = run_dir(fid, cond, rep)
+                test, out = d / "test.js", d / "exec.json"
+                if out.exists() or not test.exists():
+                    continue   # already done, or not generated yet
+                gen = d / "generation.json"
+                if gen.exists() and json.loads(gen.read_text(encoding="utf-8")).get("truncated"):
+                    # DECISIONS #2: a cut-off response counts as a failed suite and isn't run
+                    res = empty_result(fid, row, cfg, "truncated")
+                    out.write_text(json.dumps(res, indent=2), encoding="utf-8")
+                else:
+                    res = run_one(fid, test, out, rows_by_id, configs)
+                counts[res["status"]] = counts.get(res["status"], 0) + 1
+                print(f"{fid:<18} {cond}-r{rep}  {res['status']}")
+    print("summary:", counts or "nothing to run")
 
 def pilot_check(rows_by_id, configs):
     """Re-run the 6 hand-written pilot tests; all should come out all_pass."""
@@ -214,6 +244,7 @@ def main():
     ap.add_argument("--test")
     ap.add_argument("--out")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--all", action="store_true", help="run every generated test in runs/")
     args = ap.parse_args()
 
     rows_by_id = {r["id"]: r for r in load_sample()}
@@ -222,12 +253,13 @@ def main():
         self_check(rows_by_id, configs)
     elif args.pilot:
         pilot_check(rows_by_id, configs)
+    elif args.all:
+        run_all(rows_by_id, configs)
     elif args.id and args.test and args.out:
         res = run_one(args.id, args.test, args.out, rows_by_id, configs)
         print(f"{args.id}: {res['status']} (passed={res['passed']}, failed={res['failed']})")
     else:
-        ap.error("use --pilot, or all of --id, --test and --out")
-
+        ap.error("use --pilot, --selftest, --all, or all of --id, --test and --out")
 
 if __name__ == "__main__":
     main()
