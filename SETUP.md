@@ -11,13 +11,26 @@ CMPT479/
 ├── TS/      ← reference repository (the paper's analyzer + released CTS data)
 └── TGTG/    ← this repo
     ├── repos/     ← the 6 project repos (local only, in .gitignore)
-    ├── scripts/
-    └── data/
+    ├── scripts/   ← sampler and commit check
+    ├── data/      ← tgtg_sample.csv (the 96 functions) and hints.csv
+    ├── pilot/     ← StrykerJS pilot files and results
+    ├── pipeline/  ← the scripts that produce the results
+    ├── runs/      ← one folder per generated suite (created by the pipeline)
+    └── results/   ← pilot checks and self-tests (local only, in .gitignore)
 ```
 
 All commands below are run from inside `TGTG/` unless stated otherwise.
 
----
+## Requirements
+
+- **Node v26.8.2**, the version every pilot passed on (`DECISIONS.md` #9). Check with:
+  ```bash
+  node --version
+  ```
+- **Python 3** for the scripts. Only `pipeline/analyze.py` needs an extra package:
+  ```bash
+  python3 -m pip install scipy
+  ```
 
 ## 1. Clone the 6 project repos
 
@@ -136,13 +149,14 @@ node-restify  16/16 functions found (100.0%)
 preact        16/16 functions found (100.0%)
 ```
 
----
 
 ## 5. StrykerJS pilot
 
 The StrykerJS pilot runs, results and process are tracked separately in [`pilot/README.md`](pilot/README.md).
 
----
+## 6. Pipeline
+
+Once the pilot passes, the rest of the work runs through `pipeline/`. See [`pipeline/README.md`](pipeline/README.md) for the stages and the checks to run after any change.
 
 ## Findings
 
