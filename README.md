@@ -65,6 +65,27 @@ The sample is drawn by `scripts/sample_functions.py` with a fixed seed (479), so
 | **Small candidate pools** | webpack, node-restify and preact have only 11–19 eligible functions per group, so our 8 are a large share of what's available | Selection is still random with a fixed seed. We report pool sizes alongside results |
 | **Functions clustered in one file** | 6 of webpack's 8 low-CTS functions come from `lib/buildChunkGraph.js` | We note it as a limitation and check whether webpack drives the results (leave-one-repo-out) |
 | **No backup repositories** | If a repo can't be set up, there's no ready replacement | Pilots run in Week 1 to catch setup problems early. If one fails, its functions are redistributed across the others |
-| **TypeScript excluded** | We may miss newer, TypeScript-heavy code | We've asked the instructor whether `.ts` files are in scope. If yes, more repos can be added |
+| **TypeScript excluded** | We may miss newer, TypeScript-heavy code | Decided by the team (JavaScript only) given the deadline; listed as future work |
 | **Filter choices are judgment calls** | Changing filters could, in principle, shape the results | All filters are written in the sampler script, documented, and fixed **before** any tests are generated or results are seen |
 | **Functions with very few mutants** | Short functions (e.g. a 3-line function with 1 mutant) can only score 0% or 100%, which adds noise to paired tests | Kept in the sample (it stays frozen). Mutant counts are reported with every score, and the paired test is repeated with functions weighted by mutant count as a robustness check |
+
+## Project files
+
+| File | What's in it |
+|---|---|
+| [`DECISIONS.md`](DECISIONS.md) | Every methodology decision, its options and who chose what |
+| [`SETUP.md`](SETUP.md) | Cloning the repos, checking out the verified commits, checking the sample |
+| [`pilot/README.md`](pilot/README.md) | The StrykerJS pilot: configs, per-repo setup, findings |
+| [`pipeline/README.md`](pipeline/README.md) | The scripts that turn the sample into results, and how to run them |
+
+## Current blockers
+
+[`DECISIONS.md`](DECISIONS.md) needs answers for the following in order to continue:
+
+| # | Decision | Blocking |
+|---|---|---| 
+| 1 | Exact model and date | `generate.py` |
+| 3 | What code the LLM sees | `build_prompts.py` |
+| 11 | Which suites get mutation-tested | Mapped around using, but needs confirmation |
+| 12 | Generic prompt length, guided vs. generic comparison, multiple-test correction | Prompt length blocks `build_prompts.py`; the rest only affects analysis |
+

@@ -18,23 +18,19 @@ Everything here is **tentative** for now, until we freeze it before generation (
 | **Waiting** | Depends on someone outside the team (e.g. the instructor) |
 | **Final** | Frozen. Nothing is Final yet |
 
-## Tentative decisions so far
+## Earlier decisions (from the proposal and pilot)
 
-These came out of the proposal and the pilot. Flag it here if you disagree with any of them.
+These came out of the proposal and the pilot. Nobody objected, so they're Final.
 
-| Decision | Current choice | Status | Date |
-|---|---|---|---|
-| Repositories | 6 (prettier, parcel, svelte, webpack, node-restify, preact) | Tentative | Nov 6 |
-| Sample | 96 functions, 8 low + 8 high per repo, seed 479 | Tentative | Nov 6 |
-| Few-mutant functions | Keep them in the sample; report mutant counts; weighted robustness check | Tentative | Nov 6 |
-| Stryker configs | One per repo, based on the pilot configs | Tentative | Nov 8 |
-| Mutation scope | Only the target function's line range, only the generated test file | Tentative | Proposal |
-| Comparison rule | Primary: functions where both conditions pass. Secondary: failed = 0 | Tentative | Proposal |
+| Decision | Current choice | Status    | Date |
+|---|---|-----------|---|
+| Repositories | 6 (prettier, parcel, svelte, webpack, node-restify, preact) | Final     | Nov 6 |
+| Sample | 96 functions, 8 low + 8 high per repo, seed 479 | Final | Nov 6 |
+| Few-mutant functions | Keep them in the sample; report mutant counts; weighted robustness check | Final | Nov 6 |
+| Stryker configs | One per repo, based on the pilot configs | Final | Nov 8 |
+| Mutation scope | Only the target function's line range, only the generated test file | Final | Proposal |
+| Comparison rule | Primary: functions where both conditions pass. Secondary: failed = 0 | Final | Proposal |
 
-**Any objections?**
-- **Colin:**
-- **Tasha:**
-- **Gurleen:**
 
 ## 1. Which LLM(s)?
 ### Status: Proposed
@@ -190,7 +186,10 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 | Tasha | A, average over passing runs, and report how many of the 3 passed | Uses all the data and matches the proposal, without the stats problems of treating runs separately |
 | Gurleen | | |
 
-**Agreed choice:** A
+**Agreed choice:** A: mean mutation score over the passing runs, plus how many of the 3 runs passed.
+
+- If 0 of 3 runs pass, the function is left out of the primary comparison and counts as 0 in the secondary.
+- A run "passes" only if every test passed (`all_pass`) **and** Stryker scored it inside the function's lines.
 
 ## 9. Node version
 ### Status: FINAL
@@ -229,10 +228,47 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 
 **Agreed choice:** A, JavaScript only. Decided by the team without the instructor's input, given the deadline. TypeScript repos are mentioned as future work.
 
+## 11. Which suites get mutation-tested?
+### Status: Proposed
+
+Stryker only runs if every test passes on the original code first, so a suite with a failing test can't get a mutation score as it is. Every suite still counts for RQ2, whatever happens here.
+
+| Option | Pros | Cons |
+|---|---|---|
+| **A. Only `all_pass` suites** | Simple; matches "passing suite" in the comparison rule; already how `run_stryker.py --all` works | A suite with 9 good tests and 1 bad one gets no score |
+| **B. Remove the failing tests and score the rest** | More suites get a score | Needs code that skips individual tests for each of the 3 runners; harder to explain |
+
+A suite that passed stage 4 but fails Stryker's first run (`dry_run_failed`, usually a flaky test) counts as failed.
+
+| Name | Preference | Why |
+|---|---|---|
+| Colin | | |
+| Tasha | | |
+| Gurleen | | |
+
+**Agreed choice:**
+
+## 12. Prompt and analysis details
+### Status: Proposed
+
+| Question | Options | Suggested |
+|---|---|---|
+| **Generic prompt length** | One generic prompt (~44 words, the average hint) · one per CTS group | One per group, since each group is analyzed on its own (high hints average ~25–30 words, low ~50–80) |
+| **Also compare guided vs. generic?** | Only guided − plain · also guided − generic | Also guided − generic; that's what the generic condition is for (RQ1 follow-up 2) |
+| **Correct for multiple tests?** | None · Holm | Holm within each RQ (RQ1 runs 8 Wilcoxon tests) |
+
+| Name | Preference | Why |
+|---|---|---|
+| Colin | | |
+| Tasha | | |
+| Gurleen | | |
+
+**Agreed choice:**
 
 ## Change log
 
 | Date          | Decision            | Change            | Who          |
 |---------------|---------------------|-------------------|--------------|
 | November 20th | 2, 4, 5, 6, 7, 8, 9, 10 | Finalized answers | Colin, Tasha |
-| November 20th | 2, 4, 5, 9 | Added the details: max tokens, entry-point fallback, the full hint rule, exact Node version | Tasha        |
+| November 20th | 2, 4, 5, 9, 10 | Added the details: max tokens, entry-point fallback, the full hint rule, exact Node version, TypeScript decided by the team | Tasha        |
+| November 20th | 8, 11, 12 | Clarified #8; proposed #11 (which suites get mutation-tested) and #12 (prompt and analysis details); earlier decisions marked Final | Tasha        |
