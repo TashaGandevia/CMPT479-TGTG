@@ -1,0 +1,257 @@
+id,project,function,group,n_dims,dimensions,scores,hint
+prettier-L1,prettier,printChildren,low,3,Branching complexity; Encapsulation (hidden state); Controllability,0.0000; 0.0000; 0.0111,"This function may be hard to test because:
+- Branching complexity: it has many branches, loops or nested conditions, so reaching every path takes several different inputs.
+- Encapsulation (hidden state): it reads or writes hidden state (closure variables, module-level singletons or private fields), so earlier calls can affect later ones.
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+prettier-L2,prettier,print,low,3,Branching complexity; Encapsulation (hidden state); Controllability,0.2143; 0.2941; 0.3000,"This function may be hard to test because:
+- Branching complexity: it has many branches, loops or nested conditions, so reaching every path takes several different inputs.
+- Encapsulation (hidden state): it reads or writes hidden state (closure variables, module-level singletons or private fields), so earlier calls can affect later ones.
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+prettier-L3,prettier,recurse,low,3,Observability; Encapsulation (hidden state); Branching complexity,0.0000; 0.1765; 0.3214,"This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.
+- Encapsulation (hidden state): it reads or writes hidden state (closure variables, module-level singletons or private fields), so earlier calls can affect later ones.
+- Branching complexity: it has many branches, loops or nested conditions, so reaching every path takes several different inputs."
+prettier-L4,prettier,expressionNeedsAsiProtection,low,2,Branching complexity; Controllability,0.0000; 0.3222,"This function may be hard to test because:
+- Branching complexity: it has many branches, loops or nested conditions, so reaching every path takes several different inputs.
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+prettier-L5,prettier,printTypeScriptMappedType,low,3,Controllability; Encapsulation (hidden state); Branching complexity,0.0000; 0.0000; 0.1071,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+- Encapsulation (hidden state): it reads or writes hidden state (closure variables, module-level singletons or private fields), so earlier calls can affect later ones.
+- Branching complexity: it has many branches, loops or nested conditions, so reaching every path takes several different inputs."
+prettier-L6,prettier,clearCache,low,2,Observability; Side effects,0.0000; 0.0000,"This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.
+- Side effects: it has side effects (such as the file system, network, DOM, timers or randomness) that a test may need to isolate."
+prettier-L7,prettier,getStringWidth,low,2,Branching complexity; Controllability,0.0357; 0.3222,"This function may be hard to test because:
+- Branching complexity: it has many branches, loops or nested conditions, so reaching every path takes several different inputs.
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+prettier-L8,prettier,shouldIndentUnionType,low,2,Branching complexity; Controllability,0.0000; 0.3333,"This function may be hard to test because:
+- Branching complexity: it has many branches, loops or nested conditions, so reaching every path takes several different inputs.
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+prettier-H1,prettier,normalizePrinterFrontMatterSupport,high,1,Controllability,0.7667,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+prettier-H2,prettier,isPrevTrailingSpaceSensitiveCssDisplay,high,1,Controllability,0.7667,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+prettier-H3,prettier,isNonEmptyArray,high,1,Controllability,0.7778,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+prettier-H4,prettier,isSetextHeading,high,1,Controllability,0.7778,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+prettier-H5,prettier,liquid,high,1,Controllability,0.6667,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+prettier-H6,prettier,printAtxHeading,high,1,Controllability,0.8889,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+prettier-H7,prettier,uncookTemplateElementValue,high,1,Controllability,0.7778,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+prettier-H8,prettier,hasIndicatorComment,high,1,Controllability,0.7778,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+parcel-L1,parcel,mergeMaps,low,2,Controllability; Branching complexity,0.0000; 0.3214,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+- Branching complexity: it has many branches, loops or nested conditions, so reaching every path takes several different inputs."
+parcel-L2,parcel,hmrApply,low,3,Branching complexity; Observability; Controllability,0.0000; 0.0000; 0.3889,"This function may be hard to test because:
+- Branching complexity: it has many branches, loops or nested conditions, so reaching every path takes several different inputs.
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+parcel-L3,parcel,getImportMap,low,2,Side effects; Branching complexity,0.0000; 0.4286,"This function may be hard to test because:
+- Side effects: it has side effects (such as the file system, network, DOM, timers or randomness) that a test may need to isolate.
+- Branching complexity: it has many branches, loops or nested conditions, so reaching every path takes several different inputs."
+parcel-L4,parcel,findAncestorFile,low,2,Side effects; Branching complexity,0.0000; 0.3929,"This function may be hard to test because:
+- Side effects: it has side effects (such as the file system, network, DOM, timers or randomness) that a test may need to isolate.
+- Branching complexity: it has many branches, loops or nested conditions, so reaching every path takes several different inputs."
+parcel-L5,parcel,loadConfig,low,2,Encapsulation (hidden state); Branching complexity,0.2941; 0.3214,"This function may be hard to test because:
+- Encapsulation (hidden state): it reads or writes hidden state (closure variables, module-level singletons or private fields), so earlier calls can affect later ones.
+- Branching complexity: it has many branches, loops or nested conditions, so reaching every path takes several different inputs."
+parcel-L6,parcel,readConfig,low,3,Branching complexity; Side effects; Encapsulation (hidden state),0.1429; 0.3478; 0.4118,"This function may be hard to test because:
+- Branching complexity: it has many branches, loops or nested conditions, so reaching every path takes several different inputs.
+- Side effects: it has side effects (such as the file system, network, DOM, timers or randomness) that a test may need to isolate.
+- Encapsulation (hidden state): it reads or writes hidden state (closure variables, module-level singletons or private fields), so earlier calls can affect later ones."
+parcel-L7,parcel,registerUnhandledError,low,2,Observability; Event-driven complexity,0.0000; 0.2500,"This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.
+- Event-driven complexity: it relies on events or listeners, so a test has to trigger those events and check what happens after them."
+parcel-L8,parcel,hashStream,low,1,Event-driven complexity,0.0000,"This function may be hard to test because:
+- Event-driven complexity: it relies on events or listeners, so a test has to trigger those events and check what happens after them."
+parcel-H1,parcel,getSpecifier,high,1,Controllability,0.8778,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+parcel-H2,parcel,makeValidIdentifier,high,1,Controllability,0.8667,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+parcel-H3,parcel,create,high,1,Encapsulation (hidden state),0.7647,"This function may be hard to test because:
+- Encapsulation (hidden state): it reads or writes hidden state (closure variables, module-level singletons or private fields), so earlier calls can affect later ones."
+parcel-H4,parcel,isAbsolute,high,1,Controllability,0.8778,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+parcel-H5,parcel,deserializeToCache,high,1,Controllability,0.7556,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+parcel-H6,parcel,mapNamespacePackageAliases,high,1,Branching complexity,0.6786,"This function may be hard to test because:
+- Branching complexity: it has many branches, loops or nested conditions, so reaching every path takes several different inputs."
+parcel-H7,parcel,convertSourceLocationToHighlight,high,1,Controllability,0.8778,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+parcel-H8,parcel,validateModuleSpecifier,high,1,Controllability,0.8778,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+svelte-L1,svelte,spring,low,2,Async complexity; Branching complexity,0.0000; 0.2500,"This function may be hard to test because:
+- Async complexity: it uses asynchronous code (promises, await, callbacks or timers), so a test has to wait for or control when that work finishes.
+- Branching complexity: it has many branches, loops or nested conditions, so reaching every path takes several different inputs."
+svelte-L2,svelte,schedule_possible_effect_self_invalidation,low,3,Observability; Controllability; Branching complexity,0.0000; 0.1333; 0.2143,"This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+- Branching complexity: it has many branches, loops or nested conditions, so reaching every path takes several different inputs."
+svelte-L3,svelte,update_effect,low,3,Controllability; Encapsulation (hidden state); Observability,0.0000; 0.0000; 0.0000,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+- Encapsulation (hidden state): it reads or writes hidden state (closure variables, module-level singletons or private fields), so earlier calls can affect later ones.
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly."
+svelte-L4,svelte,append,low,2,Observability; Controllability,0.0000; 0.4444,"This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+svelte-L5,svelte,init_render_context,low,2,Async complexity; Observability,0.0000; 0.0000,"This function may be hard to test because:
+- Async complexity: it uses asynchronous code (promises, await, callbacks or timers), so a test has to wait for or control when that work finishes.
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly."
+svelte-L6,svelte,await_block,low,2,Async complexity; Observability,0.0000; 0.0000,"This function may be hard to test because:
+- Async complexity: it uses asynchronous code (promises, await, callbacks or timers), so a test has to wait for or control when that work finishes.
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly."
+svelte-L7,svelte,listen_to_event_and_reset_event,low,2,Observability; Event-driven complexity,0.0000; 0.2500,"This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.
+- Event-driven complexity: it relies on events or listeners, so a test has to trigger those events and check what happens after them."
+svelte-L8,svelte,pause_children,low,2,Observability; Branching complexity,0.0000; 0.2143,"This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.
+- Branching complexity: it has many branches, loops or nested conditions, so reaching every path takes several different inputs."
+svelte-H1,svelte,is_event_attribute,high,1,Controllability,0.8778,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+svelte-H2,svelte,get_attribute_name,high,1,Branching complexity,0.8571,"This function may be hard to test because:
+- Branching complexity: it has many branches, loops or nested conditions, so reaching every path takes several different inputs."
+svelte-H3,svelte,get_value,high,1,Controllability,0.7778,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+svelte-H4,svelte,arrow,high,0,,,No major testing barriers were found.
+svelte-H5,svelte,reg_exp_entity,high,1,Branching complexity,0.8571,"This function may be hard to test because:
+- Branching complexity: it has many branches, loops or nested conditions, so reaching every path takes several different inputs."
+svelte-H6,svelte,setContext,high,1,Encapsulation (hidden state),0.9412,"This function may be hard to test because:
+- Encapsulation (hidden state): it reads or writes hidden state (closure variables, module-level singletons or private fields), so earlier calls can affect later ones."
+svelte-H7,svelte,remove_typescript_nodes,high,1,Controllability,0.7667,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+svelte-H8,svelte,private_id,high,1,Controllability,0.8889,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+webpack-L1,webpack,processOutdatedChunkGroupInfo,low,3,Branching complexity; Encapsulation (hidden state); Observability,0.0000; 0.0000; 0.0000,"This function may be hard to test because:
+- Branching complexity: it has many branches, loops or nested conditions, so reaching every path takes several different inputs.
+- Encapsulation (hidden state): it reads or writes hidden state (closure variables, module-level singletons or private fields), so earlier calls can affect later ones.
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly."
+webpack-L2,webpack,webpack,low,2,Branching complexity; Side effects,0.2857; 0.3662,"This function may be hard to test because:
+- Branching complexity: it has many branches, loops or nested conditions, so reaching every path takes several different inputs.
+- Side effects: it has side effects (such as the file system, network, DOM, timers or randomness) that a test may need to isolate."
+webpack-L3,webpack,process,low,3,Observability; Side effects; Encapsulation (hidden state),0.0000; 0.0000; 0.2353,"This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.
+- Side effects: it has side effects (such as the file system, network, DOM, timers or randomness) that a test may need to isolate.
+- Encapsulation (hidden state): it reads or writes hidden state (closure variables, module-level singletons or private fields), so earlier calls can affect later ones."
+webpack-L4,webpack,processConnectQueue,low,1,Observability,0.0000,"This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly."
+webpack-L5,webpack,getBlockModules,low,3,Encapsulation (hidden state); Observability; Side effects,0.0000; 0.0000; 0.0000,"This function may be hard to test because:
+- Encapsulation (hidden state): it reads or writes hidden state (closure variables, module-level singletons or private fields), so earlier calls can affect later ones.
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.
+- Side effects: it has side effects (such as the file system, network, DOM, timers or randomness) that a test may need to isolate."
+webpack-L6,webpack,processBlock,low,3,Branching complexity; Encapsulation (hidden state); Observability,0.0000; 0.0000; 0.0000,"This function may be hard to test because:
+- Branching complexity: it has many branches, loops or nested conditions, so reaching every path takes several different inputs.
+- Encapsulation (hidden state): it reads or writes hidden state (closure variables, module-level singletons or private fields), so earlier calls can affect later ones.
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly."
+webpack-L7,webpack,fetchFromURL,low,3,Async complexity; Branching complexity; Encapsulation (hidden state),0.0000; 0.0714; 0.4706,"This function may be hard to test because:
+- Async complexity: it uses asynchronous code (promises, await, callbacks or timers), so a test has to wait for or control when that work finishes.
+- Branching complexity: it has many branches, loops or nested conditions, so reaching every path takes several different inputs.
+- Encapsulation (hidden state): it reads or writes hidden state (closure variables, module-level singletons or private fields), so earlier calls can affect later ones."
+webpack-L8,webpack,processEntryBlock,low,2,Observability; Encapsulation (hidden state),0.0000; 0.1765,"This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.
+- Encapsulation (hidden state): it reads or writes hidden state (closure variables, module-level singletons or private fields), so earlier calls can affect later ones."
+webpack-H1,webpack,getSchema,high,1,Controllability,0.6667,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+webpack-H2,webpack,getSchema,high,1,Controllability,0.6667,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+webpack-H3,webpack,createCachedParameterizedComparator,high,1,Controllability,0.7778,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+webpack-H4,webpack,createMultiCompiler,high,1,Branching complexity,0.8214,"This function may be hard to test because:
+- Branching complexity: it has many branches, loops or nested conditions, so reaching every path takes several different inputs."
+webpack-H5,webpack,isURL,high,1,Controllability,0.7556,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+webpack-H6,webpack,areModulesAvailable,high,1,Branching complexity,0.8214,"This function may be hard to test because:
+- Branching complexity: it has many branches, loops or nested conditions, so reaching every path takes several different inputs."
+webpack-H7,webpack,arraySum,high,1,Controllability,0.7778,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+webpack-H8,webpack,logGroup,high,1,Controllability,0.7667,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+node-restify-L1,node-restify,serveStaticFiles,low,3,Event-driven complexity; Encapsulation (hidden state); Branching complexity,0.0000; 0.3529; 0.3571,"This function may be hard to test because:
+- Event-driven complexity: it relies on events or listeners, so a test has to trigger those events and check what happens after them.
+- Encapsulation (hidden state): it reads or writes hidden state (closure variables, module-level singletons or private fields), so earlier calls can affect later ones.
+- Branching complexity: it has many branches, loops or nested conditions, so reaching every path takes several different inputs."
+node-restify-L2,node-restify,pauseStream,low,3,Encapsulation (hidden state); Event-driven complexity; Observability,0.0000; 0.0000; 0.0000,"This function may be hard to test because:
+- Encapsulation (hidden state): it reads or writes hidden state (closure variables, module-level singletons or private fields), so earlier calls can affect later ones.
+- Event-driven complexity: it relies on events or listeners, so a test has to trigger those events and check what happens after them.
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly."
+node-restify-L3,node-restify,bodyParser,low,2,Branching complexity; Encapsulation (hidden state),0.0000; 0.2941,"This function may be hard to test because:
+- Branching complexity: it has many branches, loops or nested conditions, so reaching every path takes several different inputs.
+- Encapsulation (hidden state): it reads or writes hidden state (closure variables, module-level singletons or private fields), so earlier calls can affect later ones."
+node-restify-L4,node-restify,setHeaders,low,3,Side effects; Branching complexity; Encapsulation (hidden state),0.0000; 0.1429; 0.4706,"This function may be hard to test because:
+- Side effects: it has side effects (such as the file system, network, DOM, timers or randomness) that a test may need to isolate.
+- Branching complexity: it has many branches, loops or nested conditions, so reaching every path takes several different inputs.
+- Encapsulation (hidden state): it reads or writes hidden state (closure variables, module-level singletons or private fields), so earlier calls can affect later ones."
+node-restify-L5,node-restify,serveFileFromStats,low,3,Event-driven complexity; Side effects; Branching complexity,0.0000; 0.0816; 0.2500,"This function may be hard to test because:
+- Event-driven complexity: it relies on events or listeners, so a test has to trigger those events and check what happens after them.
+- Side effects: it has side effects (such as the file system, network, DOM, timers or randomness) that a test may need to isolate.
+- Branching complexity: it has many branches, loops or nested conditions, so reaching every path takes several different inputs."
+node-restify-L6,node-restify,updateReject,low,3,Async complexity; Encapsulation (hidden state); Observability,0.0000; 0.0000; 0.0000,"This function may be hard to test because:
+- Async complexity: it uses asynchronous code (promises, await, callbacks or timers), so a test has to wait for or control when that work finishes.
+- Encapsulation (hidden state): it reads or writes hidden state (closure variables, module-level singletons or private fields), so earlier calls can affect later ones.
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly."
+node-restify-L7,node-restify,throttle,low,2,Branching complexity; Encapsulation (hidden state),0.0000; 0.4118,"This function may be hard to test because:
+- Branching complexity: it has many branches, loops or nested conditions, so reaching every path takes several different inputs.
+- Encapsulation (hidden state): it reads or writes hidden state (closure variables, module-level singletons or private fields), so earlier calls can affect later ones."
+node-restify-L8,node-restify,requestExpiry,low,3,Controllability; Encapsulation (hidden state); Side effects,0.0000; 0.0000; 0.2857,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+- Encapsulation (hidden state): it reads or writes hidden state (closure variables, module-level singletons or private fields), so earlier calls can affect later ones.
+- Side effects: it has side effects (such as the file system, network, DOM, timers or randomness) that a test may need to isolate."
+node-restify-H1,node-restify,notImplemented,high,1,Controllability,0.7778,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+node-restify-H2,node-restify,formatBinary,high,1,Controllability,0.6667,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+node-restify-H3,node-restify,formatText,high,1,Controllability,0.8889,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+node-restify-H4,node-restify,sanitizePath,high,1,Controllability,0.6556,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+node-restify-H5,node-restify,pause,high,1,Controllability,0.6556,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+node-restify-H6,node-restify,formatterError,high,1,Branching complexity,0.7857,"This function may be hard to test because:
+- Branching complexity: it has many branches, loops or nested conditions, so reaching every path takes several different inputs."
+node-restify-H7,node-restify,hrTimeDurationInMs,high,1,Branching complexity,0.8571,"This function may be hard to test because:
+- Branching complexity: it has many branches, loops or nested conditions, so reaching every path takes several different inputs."
+node-restify-H8,node-restify,formatJSON,high,1,Branching complexity,0.7857,"This function may be hard to test because:
+- Branching complexity: it has many branches, loops or nested conditions, so reaching every path takes several different inputs."
+preact-L1,preact,enqueueRender,low,2,Observability; Encapsulation (hidden state),0.0000; 0.0588,"This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.
+- Encapsulation (hidden state): it reads or writes hidden state (closure variables, module-level singletons or private fields), so earlier calls can affect later ones."
+preact-L2,preact,useEffect,low,2,Encapsulation (hidden state); Observability,0.0000; 0.0000,"This function may be hard to test because:
+- Encapsulation (hidden state): it reads or writes hidden state (closure variables, module-level singletons or private fields), so earlier calls can affect later ones.
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly."
+preact-L3,preact,initDevTools,low,2,Controllability; Observability,0.0000; 0.0000,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly."
+preact-L4,preact,useLayoutEffect,low,2,Encapsulation (hidden state); Observability,0.0000; 0.0000,"This function may be hard to test because:
+- Encapsulation (hidden state): it reads or writes hidden state (closure variables, module-level singletons or private fields), so earlier calls can affect later ones.
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly."
+preact-L5,preact,jsxAttr,low,2,Branching complexity; Encapsulation (hidden state),0.0000; 0.3529,"This function may be hard to test because:
+- Branching complexity: it has many branches, loops or nested conditions, so reaching every path takes several different inputs.
+- Encapsulation (hidden state): it reads or writes hidden state (closure variables, module-level singletons or private fields), so earlier calls can affect later ones."
+preact-L6,preact,markAsForce,low,2,Observability; Encapsulation (hidden state),0.0000; 0.2941,"This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.
+- Encapsulation (hidden state): it reads or writes hidden state (closure variables, module-level singletons or private fields), so earlier calls can affect later ones."
+preact-L7,preact,useReducer,low,2,Branching complexity; Encapsulation (hidden state),0.0000; 0.0000,"This function may be hard to test because:
+- Branching complexity: it has many branches, loops or nested conditions, so reaching every path takes several different inputs.
+- Encapsulation (hidden state): it reads or writes hidden state (closure variables, module-level singletons or private fields), so earlier calls can affect later ones."
+preact-L8,preact,_catchError,low,3,Encapsulation (hidden state); Observability; Branching complexity,0.0000; 0.0000; 0.2500,"This function may be hard to test because:
+- Encapsulation (hidden state): it reads or writes hidden state (closure variables, module-level singletons or private fields), so earlier calls can affect later ones.
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.
+- Branching complexity: it has many branches, loops or nested conditions, so reaching every path takes several different inputs."
+preact-H1,preact,invokeOrReturn,high,1,Controllability,0.8889,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+preact-H2,preact,unstable_runWithPriority,high,0,,,No major testing barriers were found.
+preact-H3,preact,createFactory,high,1,Controllability,0.6667,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+preact-H4,preact,createPortal,high,1,Controllability,0.8778,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+preact-H5,preact,Fragment,high,1,Controllability,0.8889,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+preact-H6,preact,argsChanged,high,1,Branching complexity,0.8571,"This function may be hard to test because:
+- Branching complexity: it has many branches, loops or nested conditions, so reaching every path takes several different inputs."
+preact-H7,preact,createRef,high,1,Controllability,0.6667,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
+preact-H8,preact,hydrateRoot,high,1,Controllability,0.8778,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies)."
