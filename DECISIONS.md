@@ -52,6 +52,7 @@ These came out of the proposal and the pilot. Flag it here if you disagree with 
 | Gurleen | | |
 
 **Agreed choice:** A
+
 **Model ID + date:** TBD
 
 ## 2. Generation settings
@@ -70,7 +71,9 @@ These came out of the proposal and the pilot. Flag it here if you disagree with 
 | Tasha | 3 repeats, fixed token limit, same for every condition | Allows for us to see any outliers and rerun as needed with three tests |
 | Gurleen | | |
 
-**Agreed choice:** 3 repeats, fixed token limit, same for every condition
+**Agreed choice:** 3 repeats per function per condition, the same settings for every condition, model default sampling (no temperature).
+
+**Max tokens:** 8,000 for every request. Any response that hits the limit is logged as `truncated` and counted as a failed suite (not re-run), so every condition is treated the same.
 
 ## 3. What code does the LLM see?
 ### Status: Proposed
@@ -108,6 +111,10 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 
 **Agreed choice:** A: Name the entry point in the prompt.
 
+- The entry point is shared context, not part of the hint, so it appears in **all three** conditions (plain, generic, guided).
+- Entry points are looked up by hand before generation and saved in `data/entry_points.csv` (function ID, entry point, how to import it).
+- **Fallback (no public entry point exists):** the prompt says the function isn't exported, and the LLM decides how to reach it. Every function that used the fallback is listed in the CSV and reported in the paper.
+
 ## 5. Which CTS dimensions go into the hint?
 ### Status: FINAL
 
@@ -123,8 +130,18 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 | Tasha | B, threshold < 0.5, max 3 dimensions | Doesn't arbitrarily drop important dimensions (like Observability for `pauseStream`). We can match the generic prompt to the average hint length |
 | Gurleen | | |
 
-**Agreed choice:** B
-**Threshold (if B):** With a floor of (1), at most (3).
+**Agreed choice:** B, with a floor.
+
+**Rule:**
+
+1. Take every CTS dimension scoring **below 0.5**.
+2. Keep **at most 3**, lowest scores first. Ties are broken **alphabetically** by dimension name (the order `sample_functions.py` already uses).
+3. If none are below 0.5, use the **single weakest** dimension (at least 1).
+4. If every dimension is 1.0 (2 high-CTS functions), the hint is a fixed line: "No major testing barriers were found."
+
+**Why the floor:** all 48 high-CTS functions have no dimension below 0.5. Without it, their guided prompt would be the same as the plain one.
+
+**Effect on the sample:** low-CTS hints have 1–3 dimensions; the tie-break only matters for `updateReject` (four dimensions at 0).
 
 ## 6. Generic-advice condition: all functions or just some?
 ### Status: FINAL
@@ -189,8 +206,11 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 | Tasha | A, stay on Node 26 | All 6 pilots already pass on it. We'll record the version and tag environment-caused errors |
 | Gurleen | | |
 
-**Agreed choice:** A
-**Node version:** Node 26
+**Agreed choice:** A: stay on Node 26.
+
+**Node version:** v26.8.2 (the version every pilot passed on; check with `node --version` before each run).
+
+**Known Node 26 workarounds** (see `pilot/README.md`): no `corepack` (use the repo's bundled yarn), Mocha 8's CLI fails (use Mocha's API, as Stryker does), and preact's install hangs (use `npm ci --ignore-scripts`). Errors caused by the environment are tagged separately from test failures.
 
 ## 10. Is TypeScript in scope?
 ### Status: FINAL
@@ -207,11 +227,12 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 | Tasha | A, JavaScript only | Already sampled and verified, and adding TypeScript repos this close to the deadline is too risky. We can mention it as future work |
 | Gurleen | | |
 
-**Agreed choice:** A, JavaScript only
+**Agreed choice:** A, JavaScript only. Decided by the team without the instructor's input, given the deadline. TypeScript repos are mentioned as future work.
 
 
 ## Change log
 
-| Date          | Decision                | Change            | Who          |
-|---------------|-------------------------|-------------------|--------------|
+| Date          | Decision            | Change            | Who          |
+|---------------|---------------------|-------------------|--------------|
 | November 20th | 2, 4, 5, 6, 7, 8, 9, 10 | Finalized answers | Colin, Tasha |
+| November 20th | 2, 4, 5, 9 | Added the details: max tokens, entry-point fallback, the full hint rule, exact Node version | Tasha        |
