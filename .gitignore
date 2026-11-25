@@ -1,4 +1,5 @@
 .idea/
+.env
 
 # these don't need to be added to our repo
 repos/
