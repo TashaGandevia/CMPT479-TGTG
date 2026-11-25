@@ -25,7 +25,7 @@ from common import CONDITIONS, REPOS, ROOT, load_repo_config, load_sample
 
 OUT = ROOT / "prompts"
 HINTS = ROOT / "data" / "hints.csv"
-ENTRY_POINTS = ROOT / "data" / "entry_points.csv"
+ENTRY_POINTS = ROOT / "data" / "entry_points_co.csv"   # keyed by C x O sample IDs
 TEST_DIR = "tgtg-tests"     # the folder run_tests.py places the test in
 MAX_HEADER_LINES = 80       # stops a long import list from dominating the prompt
 LENGTH_TOLERANCE = 0.15     # generic text must be within 15% of the group's mean hint (#12)
