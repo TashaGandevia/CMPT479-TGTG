@@ -2,12 +2,7 @@
 
 This file tracks the methodology decisions for TGTG. The goal is to lock everything in **before** we generate any tests, so the results can't influence our choices (and so we can point to this file if anyone asks).
 
-Everything here is **tentative** for now, until we freeze it before generation (planned for **Sun Nov 15**). After that, nothing changes.
-
-**How to use this file:**
-1. Read the options and pros/cons for each decision.
-2. Fill in your preference and a quick reason under your name.
-3. We go through them together on a call and fill in the agreed choice.
+Decisions are locked in as of November 25th.
 
 **Status key:**
 
@@ -49,7 +44,12 @@ These came out of the proposal and the pilot. Nobody objected, so they're Final.
 
 **Agreed choice:** A
 
-**Model ID + date:** TBD
+**Model ID + date:** `claude-opus-5-5`, chosen Nov 25, 2026.
+
+- Effort is set explicitly to `medium` in every request (the API default for this model, written out so it can't drift).
+- Thinking is adaptive and can't be turned off on this model. Its tokens count toward `max_tokens` (see #2).
+- No temperature: the API rejects sampling parameters on this model.
+- `generate.py` records the model ID and the request date in every `generation.json`.
 
 ## 2. Generation settings
 ### Status: FINAL
@@ -69,7 +69,10 @@ These came out of the proposal and the pilot. Nobody objected, so they're Final.
 
 **Agreed choice:** 3 repeats per function per condition, the same settings for every condition, model default sampling (no temperature).
 
-**Max tokens:** 8,000 for every request. Any response that hits the limit is logged as `truncated` (`generate.py` writes `"truncated": true` in `generation.json`) and counted as a failed suite (not re-run), so every condition is treated the same.
+**Max tokens:** 16,000 for every request (raised from 8,000 on Nov 25, before any generation). 
+Thinking can't be turned off on `claude-opus-5-5` and its tokens count toward the limit, so 8,000 risked 
+cutting off many responses. Any response that hits the limit is logged as `truncated` (`generate.py` writes `"truncated": true` in `generation.json`) 
+and counted as a failed suite (not re-run), so every condition is treated the same.
 
 ## 3. What code does the LLM see?
 ### Status: Proposed
@@ -86,7 +89,15 @@ These came out of the proposal and the pilot. Nobody objected, so they're Final.
 | Tasha | C, with a per-repo setup line from the pilot (module system, test framework, how-to import | Identical for all three conditions and doesn't bias anything |
 | Gurleen | | |
 
-**Agreed choice:** TBD
+**Agreed choice:** C. Colin's "whatever is needed to compile" fits C.
+
+Every prompt (all three conditions) contains, in this order:
+1. A per-repo setup block: test runner, `import` vs `require`, where the test file is saved, which mocking library to use
+2. The file's top-level imports and exports (exported functions and classes show only their signature)
+3. The function's source, with its file path and line range
+4. How to reach it (from `data/entry_points.csv`, #4)
+
+Built by `pipeline/build_prompts.py`.
 
 ## 4. Private functions: how does the LLM reach them?
 ### Status: FINAL
@@ -244,10 +255,10 @@ A suite that passed stage 4 but fails Stryker's first run (`dry_run_failed`, usu
 | Name | Preference | Why |
 |---|---|---|
 | Colin | | |
-| Tasha | | |
+| Tasha | A | Already how `run_stryker.py --all` works and matches "passing suite" in the comparison rule. B is future work |
 | Gurleen | | |
 
-**Agreed choice:**
+**Agreed choice:** A: only `all_pass` suites are mutation-tested.
 
 ## 12. Prompt and analysis details
 ### Status: Proposed
@@ -263,10 +274,13 @@ A suite that passed stage 4 but fails Stryker's first run (`dry_run_failed`, usu
 | Name | Preference | Why |
 |---|---|---|
 | Colin | | |
-| Tasha | | |
+| Tasha | One generic prompt per group, also guided − generic, Holm | Matches each group's hint length; guided − generic is the whole point of the generic condition; Holm keeps chance results out |
 | Gurleen | | |
 
 **Agreed choice:**
+- **Generic prompt length:** one generic text per CTS group, within 15% of that group's mean hint length (checked by `build_prompts.py --dry-run`).
+- **Comparisons:** guided − plain (primary) and guided − generic.
+- **Correction:** Holm within each RQ. For RQ1 that's the 12 main tests (8 Wilcoxon, 4 Mann–Whitney). Per-repo, leave-one-repo-out and weighted checks are robustness checks and aren't corrected.
 
 ---
 
@@ -278,3 +292,5 @@ A suite that passed stage 4 but fails Stryker's first run (`dry_run_failed`, usu
 | November 20th | 2, 4, 5, 9, 10 | Added the details: max tokens, entry-point fallback, the full hint rule, exact Node version, TypeScript decided by the team | Tasha        |
 | November 20th | 8, 11, 12 | Clarified #8; proposed #11 (which suites get mutation-tested) and #12 (prompt and analysis details); earlier decisions marked Final | Tasha        |
 | November 20th | 2, 4, 12 | Recorded the entry-point lookup (38 functions, 1 fallback) and the truncation file; added the demo example to #12 | Tasha |
+| November 25th | 1, 3, 11, 12 | Set as Tentative: `claude-opus-5-5` (effort medium); option C context; `all_pass` only; per-group generic text, guided − generic, Holm. Open to objections until Nov 26 | Tasha |
+| November 25th | 2 | Max tokens 8,000 → 16,000, before any generation (thinking tokens count toward the limit) | Tasha |
