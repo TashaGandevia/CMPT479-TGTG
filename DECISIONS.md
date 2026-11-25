@@ -69,7 +69,7 @@ These came out of the proposal and the pilot. Nobody objected, so they're Final.
 
 **Agreed choice:** 3 repeats per function per condition, the same settings for every condition, model default sampling (no temperature).
 
-**Max tokens:** 8,000 for every request. Any response that hits the limit is logged as `truncated` and counted as a failed suite (not re-run), so every condition is treated the same.
+**Max tokens:** 8,000 for every request. Any response that hits the limit is logged as `truncated` (`generate.py` writes `"truncated": true` in `generation.json`) and counted as a failed suite (not re-run), so every condition is treated the same.
 
 ## 3. What code does the LLM see?
 ### Status: Proposed
@@ -108,8 +108,9 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 **Agreed choice:** A: Name the entry point in the prompt.
 
 - The entry point is shared context, not part of the hint, so it appears in **all three** conditions (plain, generic, guided).
-- Entry points are looked up by hand before generation and saved in `data/entry_points.csv` (function ID, entry point, how to import it).
-- **Fallback (no public entry point exists):** the prompt says the function isn't exported, and the LLM decides how to reach it. Every function that used the fallback is listed in the CSV and reported in the paper.
+- Entry points were looked up by hand and saved in `data/entry_points.csv` (columns: `id`, `function`, `exported`, `entry_point`, `entry_file`, `notes`). It lists **38 functions**: 35 not exported from their file, and 3 exported under another name (`print` → `printEstree`, `registerUnhandledError` → `register`, `await_block` → `await`).
+- **Fallback (no public entry point exists):** the prompt says the function isn't exported, and the LLM decides how to reach it. **One function uses it:** `parcel-L2` (`hmrApply`), a browser runtime script with no exports that's only reached from the HMR WebSocket handler. It's reported in the paper.
+- **The 7 webpack chunk-graph functions** (`webpack-L1`, `L3`–`L6`, `L8`, `H6`) are nested inside `buildChunkGraph`, which needs a real `Compilation` object. Their entry point is `webpack()`, which is how the pilot tested webpack. *(Team to confirm.)*
 
 ## 5. Which CTS dimensions go into the hint?
 ### Status: FINAL
@@ -257,6 +258,8 @@ A suite that passed stage 4 but fails Stryker's first run (`dry_run_failed`, usu
 | **Also compare guided vs. generic?** | Only guided − plain · also guided − generic | Also guided − generic; that's what the generic condition is for (RQ1 follow-up 2) |
 | **Correct for multiple tests?** | None · Holm | Holm within each RQ (RQ1 runs 8 Wilcoxon tests) |
 
+**Why the correction matters:** in `analyze.py --demo`, the fake data gives low and high exactly the same guided boost, yet one low-vs-high test comes out at p = 0.027. With 12 tests in RQ1 (8 Wilcoxon, 4 Mann–Whitney), one or two chance "significant" results are expected without a correction.
+
 | Name | Preference | Why |
 |---|---|---|
 | Colin | | |
@@ -265,6 +268,8 @@ A suite that passed stage 4 but fails Stryker's first run (`dry_run_failed`, usu
 
 **Agreed choice:**
 
+---
+
 ## Change log
 
 | Date          | Decision            | Change            | Who          |
@@ -272,3 +277,4 @@ A suite that passed stage 4 but fails Stryker's first run (`dry_run_failed`, usu
 | November 20th | 2, 4, 5, 6, 7, 8, 9, 10 | Finalized answers | Colin, Tasha |
 | November 20th | 2, 4, 5, 9, 10 | Added the details: max tokens, entry-point fallback, the full hint rule, exact Node version, TypeScript decided by the team | Tasha        |
 | November 20th | 8, 11, 12 | Clarified #8; proposed #11 (which suites get mutation-tested) and #12 (prompt and analysis details); earlier decisions marked Final | Tasha        |
+| November 20th | 2, 4, 12 | Recorded the entry-point lookup (38 functions, 1 fallback) and the truncation file; added the demo example to #12 | Tasha |

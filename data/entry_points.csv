@@ -1,0 +1,39 @@
+id,function,exported,entry_point,entry_file,notes
+prettier-L2,print,as printEstree,printEstree,src/language-js/print/index.js,exported under another name
+prettier-L3,recurse,no,printEmbeddedLanguages,src/main/multiparser.js,nested inside printEmbeddedLanguages
+prettier-L4,expressionNeedsAsiProtection,no,shouldExpressionStatementPrintLeadingSemicolon,src/language-js/semicolon/semicolon.js,
+prettier-L8,shouldIndentUnionType,no,printUnionType,src/language-js/print/union-type.js,
+prettier-H1,normalizePrinterFrontMatterSupport,no,normalizePrinter,src/main/parser-and-printer.js,called through normalizePrinterFeatures
+prettier-H2,isPrevTrailingSpaceSensitiveCssDisplay,no,isTrailingSpaceSensitiveNode,src/language-html/utilities/index.js,
+prettier-H6,printAtxHeading,no,printHeading,src/language-markdown/print/heading.js,
+parcel-L2,hmrApply,no,,packages/runtimes/hmr/src/loaders/hmr-runtime.js,FALLBACK: browser runtime script with no exports; only reached from the HMR WebSocket message handler
+parcel-L7,registerUnhandledError,as register,register,packages/utils/error-overlay/src/effects/unhandledError.js,exported under another name
+svelte-L2,schedule_possible_effect_self_invalidation,no,update_reaction,packages/svelte/src/internal/client/runtime.js,
+svelte-L6,await_block,as await,await,packages/svelte/src/internal/server/index.js,exported under another name
+svelte-L8,pause_children,no,pause_effect,packages/svelte/src/internal/client/reactivity/effects.js,
+svelte-H2,get_attribute_name,no,build_element_attributes; build_spread_object,packages/svelte/src/compiler/phases/3-transform/server/visitors/shared/element.js,
+svelte-H5,reg_exp_entity,no,decode_character_references,packages/svelte/src/compiler/phases/1-parse/utils/html.js,runs when the module is first imported
+webpack-L1,processOutdatedChunkGroupInfo,no,webpack,lib/webpack.js,nested in buildChunkGraph (lib/buildChunkGraph.js); reached by compiling
+webpack-L3,process,no,webpack,lib/webpack.js,nested in buildChunkGraph (lib/buildChunkGraph.js); reached by compiling
+webpack-L4,processConnectQueue,no,webpack,lib/webpack.js,nested in buildChunkGraph (lib/buildChunkGraph.js); reached by compiling
+webpack-L5,getBlockModules,no,webpack,lib/webpack.js,nested in buildChunkGraph (lib/buildChunkGraph.js); reached by compiling
+webpack-L6,processBlock,no,webpack,lib/webpack.js,nested in buildChunkGraph (lib/buildChunkGraph.js); reached by compiling
+webpack-L7,fetchFromURL,no,extractSourceMap,lib/util/extractSourceMap.js,module.exports
+webpack-L8,processEntryBlock,no,webpack,lib/webpack.js,nested in buildChunkGraph (lib/buildChunkGraph.js); reached by compiling
+webpack-H1,getSchema,no,CssModulesPlugin,lib/css/CssModulesPlugin.js,module-level helper used by the plugin's generator option checks
+webpack-H2,getSchema,no,AssetModulesPlugin,lib/asset/AssetModulesPlugin.js,module-level helper used by the plugin's parser/generator option checks
+webpack-H3,createCachedParameterizedComparator,no,compareModulesByFullName,lib/util/comparators.js,used to build several exported comparators
+webpack-H4,createMultiCompiler,no,webpack,lib/webpack.js,called when webpack() gets an array of configs
+webpack-H5,isURL,no,extractSourceMap,lib/util/extractSourceMap.js,module.exports
+webpack-H6,areModulesAvailable,no,webpack,lib/webpack.js,nested in buildChunkGraph (lib/buildChunkGraph.js); reached by compiling
+webpack-H7,arraySum,no,truncateArgs,lib/logging/truncateArgs.js,module.exports
+webpack-H8,logGroup,no,group; groupCollapsed; groupEnd,hot/log.js,used to build these exports
+node-restify-L2,pauseStream,no,pause,lib/plugins/pre/pause.js,module.exports (same as the pilot)
+node-restify-L4,setHeaders,no,fullResponse,lib/plugins/fullResponse.js,module.exports; returns a handler
+node-restify-L5,serveFileFromStats,no,serveStatic,lib/plugins/static.js,module.exports; returns a handler
+node-restify-L6,updateReject,no,cpuUsageThrottlePlugin,lib/plugins/cpuUsageThrottle.js,module.exports; returns a handler
+node-restify-H1,notImplemented,no,createResponse,lib/upgrade.js,builds methods on the returned response object
+node-restify-H6,formatterError,no,createServer → res.send(),lib/index.js,response methods are patched in by lib/response.js
+preact-L6,markAsForce,no,render; hydrate,src/index.js,called inside diff()
+preact-H1,invokeOrReturn,no,useState; useReducer,hooks/src/index.js,
+preact-H6,argsChanged,no,useEffect; useLayoutEffect; useMemo,hooks/src/index.js,
