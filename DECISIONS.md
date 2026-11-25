@@ -77,6 +77,10 @@ Thinking can't be turned off on `claude-sonnet-5-5` and its tokens count toward 
 cutting off many responses. Any response that hits the limit is logged as `truncated` (`generate.py` writes `"truncated": true` in `generation.json`) 
 and counted as a failed suite (not re-run), so every condition is treated the same.
 
+**Other failed responses:** a response with no code block is logged as `no_code`, and a refusal as `refused` (#1). 
+Both count as failed suites, like `truncated`. Requests the API itself fails (`errored`, `expired`, `canceled`) aren't the model's answer, 
+so nothing is saved and they're sent again in the next batch. How many is reported.
+
 ## 3. What code does the LLM see?
 ### Status: Proposed
 
@@ -304,3 +308,4 @@ A suite that passed stage 4 but fails Stryker's first run (`dry_run_failed`, usu
 | November 25th | 2 | Max tokens 8,000 → 16,000, before any generation (thinking tokens count toward the limit) | Tasha |
 | November 25th | 3, 4 | Prompts also show the entry point's code (≤ 80 lines); 2 functions only name it; webpack-H8 note; same-file helpers listed as a limitation | Tasha |
 | November 25th | 1, 2 | Model changed to `claude-sonnet-5-5` via the Batch API (cost); effort `high`; refusals counted as failed with no model fallback | Tasha |
+| November 25th | 2 | Added `no_code`; API-side failures are re-sent, not counted | Tasha |
