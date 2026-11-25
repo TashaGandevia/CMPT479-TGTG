@@ -80,12 +80,4 @@ The sample is drawn by `scripts/sample_functions.py` with a fixed seed (479), so
 
 ## Current blockers
 
-[`DECISIONS.md`](DECISIONS.md) needs answers for the following in order to continue:
-
-| # | Decision | Blocking |
-|---|---|---| 
-| 1 | Exact model and date | `generate.py` |
-| 3 | What code the LLM sees | `build_prompts.py` |
-| 11 | Which suites get mutation-tested | Mapped around using, but needs confirmation |
-| 12 | Generic prompt length, guided vs. generic comparison, multiple-test correction | Prompt length blocks `build_prompts.py`; the rest only affects analysis |
-
+None. Decisions #1, #3, #11 and #12 are Tentative until Nov 26 (see [`DECISIONS.md`](DECISIONS.md)), then generation starts.

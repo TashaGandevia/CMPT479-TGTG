@@ -23,13 +23,13 @@ That's 96 functions × 3 prompts × 3 repeats = **864 test suites**.
 
 ## Stages
 
-| Stage | Script | Output | Status |
-|---|---|---|---|
-| 1. Hints | `hints.py` | `data/hints.csv`: why each function is hard to test | **Done** |
-| 2. Prompts | `build_prompts.py` | plain / generic / guided prompts | Blocked on #3 |
-| 3. Generate | `generate.py` | LLM-written test files | Blocked on #1 |
-| 4. Run tests | `run_tests.py` | `exec.json`: did the tests run? (RQ2) | **Done** (one file, `--all`, self-test, pilot check) |
-| 5. Mutation test | `run_stryker.py` | `mutation.json`: mutation score (RQ1) | **Done** (one file, `--all`, pilot check) |
+| Stage | Script | Output | Status                                                                   |
+|---|---|---|--------------------------------------------------------------------------|
+| 1. Hints | `hints.py` | `data/hints.csv`: why each function is hard to test | **Done**                                                                 |
+| 2. Prompts | `build_prompts.py` | plain / generic / guided prompts | Done                                                                     |
+| 3. Generate | `generate.py` | LLM-written test files | Done                                                                     |
+| 4. Run tests | `run_tests.py` | `exec.json`: did the tests run? (RQ2) | **Done** (one file, `--all`, self-test, pilot check)                     |
+| 5. Mutation test | `run_stryker.py` | `mutation.json`: mutation score (RQ1) | **Done** (one file, `--all`, pilot check)                                |
 | 6. Analyze | `analyze.py` | stats and tables | **Done** (`--demo` works); Holm correction waiting on `DECISIONS.md` #12 |
 
 ## Key ideas

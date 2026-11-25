@@ -2,7 +2,8 @@
 
 This file tracks the methodology decisions for TGTG. The goal is to lock everything in **before** we generate any tests, so the results can't influence our choices (and so we can point to this file if anyone asks).
 
-Decisions are locked in as of November 25th.
+Decisions are frozen when the prompts are committed and generation starts (planned **Nov 25th**). 
+Until then, #1, #3, #11 and #12 are **Tentative** and open to objections.
 
 **Status key:**
 
@@ -11,7 +12,7 @@ Decisions are locked in as of November 25th.
 | **Tentative** | We've agreed for now, but it can still change before the freeze |
 | **Proposed** | A suggestion that hasn't been agreed yet |
 | **Waiting** | Depends on someone outside the team (e.g. the instructor) |
-| **Final** | Frozen. Nothing is Final yet |
+| **Final** | Frozen. Changes need a change-log entry and can't happen after generation starts |
 
 ## Earlier decisions (from the proposal and pilot)
 
@@ -59,7 +60,7 @@ These came out of the proposal and the pilot. Nobody objected, so they're Final.
 | **Repeats** | How many tests we generate per function per condition | 1 · 3 · 5 | 3 is what's in the proposal. 5 is more reliable but costs ~1.7× |
 | **Max tokens** | The longest response the model can give | A fixed number (e.g. 4,000) | Has to be big enough that tests don't get cut off |
 
-**Why there's no randomness (temperature) setting:** we'll most likely use Claude, and the newer Claude models don't let you set temperature (requests that include it get an error). So every condition just uses the model's default. That's fine for the study, because all three conditions are run the same way, and the default still gives some variety between the 3 repeats. We'll note in the paper that sampling parameters couldn't be set. If we end up picking a different model, we'll revisit this.
+**Why there's no randomness (temperature) setting:** we use Claude (claude-opus-5-5, #1), which doesn't let you set temperature
 
 | Name | Preference | Why |
 |---|---|---|
@@ -95,7 +96,11 @@ Every prompt (all three conditions) contains, in this order:
 1. A per-repo setup block: test runner, `import` vs `require`, where the test file is saved, which mocking library to use
 2. The file's top-level imports and exports (exported functions and classes show only their signature)
 3. The function's source, with its file path and line range
-4. How to reach it (from `data/entry_points.csv`, #4)
+4. How to reach it (from `data/entry_points.csv`, #4), plus the entry point's code when it's defined at the top level of its file (up to 80 lines; longer ones show only the first line)
+
+Built by `pipeline/build_prompts.py`. The prompts are saved in `prompts/<id>/<condition>.txt`, with a SHA-256 hash of each in `prompts/manifest.csv` so `generate.py` can record which frozen prompt it sent.
+
+**Known limitation:** helpers in the same file that aren't exported (e.g. `printChild` for `printChildren`) aren't shown. This is the same in every condition, but it may lower execution success overall.
 
 Built by `pipeline/build_prompts.py`.
 
@@ -121,7 +126,8 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 - The entry point is shared context, not part of the hint, so it appears in **all three** conditions (plain, generic, guided).
 - Entry points were looked up by hand and saved in `data/entry_points.csv` (columns: `id`, `function`, `exported`, `entry_point`, `entry_file`, `notes`). It lists **38 functions**: 35 not exported from their file, and 3 exported under another name (`print` → `printEstree`, `registerUnhandledError` → `register`, `await_block` → `await`).
 - **Fallback (no public entry point exists):** the prompt says the function isn't exported, and the LLM decides how to reach it. **One function uses it:** `parcel-L2` (`hmrApply`), a browser runtime script with no exports that's only reached from the HMR WebSocket handler. It's reported in the paper.
-- **The 7 webpack chunk-graph functions** (`webpack-L1`, `L3`–`L6`, `L8`, `H6`) are nested inside `buildChunkGraph`, which needs a real `Compilation` object. Their entry point is `webpack()`, which is how the pilot tested webpack. *(Team to confirm.)*
+- **The 7 webpack chunk-graph functions** (`webpack-L1`, `L3`–`L6`, `L8`, `H6`) are nested inside `buildChunkGraph`, which needs a real `Compilation` object. Their entry point is `webpack()`, which is how the pilot tested webpack.
+- **Entry-point code:** the prompt also shows the entry point's code (#3). It can't be found for 2 functions, which only name the entry point: `node-restify-H1` (`createResponse` isn't defined at the top level) and `preact-L6` (`render` is re-exported from `src/index.js`). For `webpack-H8`, it shows the local `var group = console.group || dummy;`. The exported `group` is built from that variable and appears in the imports-and-exports block.
 
 ## 5. Which CTS dimensions go into the hint?
 ### Status: FINAL
@@ -294,3 +300,4 @@ A suite that passed stage 4 but fails Stryker's first run (`dry_run_failed`, usu
 | November 20th | 2, 4, 12 | Recorded the entry-point lookup (38 functions, 1 fallback) and the truncation file; added the demo example to #12 | Tasha |
 | November 25th | 1, 3, 11, 12 | Set as Tentative: `claude-opus-5-5` (effort medium); option C context; `all_pass` only; per-group generic text, guided − generic, Holm. Open to objections until Nov 26 | Tasha |
 | November 25th | 2 | Max tokens 8,000 → 16,000, before any generation (thinking tokens count toward the limit) | Tasha |
+| November 25th | 3, 4 | Prompts also show the entry point's code (≤ 80 lines); 2 functions only name it; webpack-H8 note; same-file helpers listed as a limitation | Tasha |
