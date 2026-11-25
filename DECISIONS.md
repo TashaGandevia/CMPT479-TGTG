@@ -45,12 +45,14 @@ These came out of the proposal and the pilot. Nobody objected, so they're Final.
 
 **Agreed choice:** A
 
-**Model ID + date:** `claude-opus-5-5`, chosen Nov 25, 2026.
+**Model ID + date:** `claude-sonnet-5-5`, chosen Nov 25, 2026. It replaced `claude-opus-5-5` the same day, before any generation, because of cost: we're paying for the API ourselves, and Sonnet 5.5 costs half as much per token.
 
-- Effort is set explicitly to `medium` in every request (the API default for this model, written out so it can't drift).
-- Thinking is adaptive and can't be turned off on this model. Its tokens count toward `max_tokens` (see #2).
-- No temperature: the API rejects sampling parameters on this model.
-- `generate.py` records the model ID and the request date in every `generation.json`.
+- **Sent through the Message Batches API:** 50% cheaper, results within 24 hours. Same model, prompts and settings; only how the requests are sent is different.
+- **Effort** is set explicitly to `high` in every request (the default for this model, written out so it can't drift).
+- **Thinking** is adaptive (the default). It can't be turned off with `disabled`, and its tokens count toward `max_tokens` (see #2).
+- **No temperature:** the API rejects non-default sampling values on this model.
+- **No fallback to another model:** if the model refuses a request (`stop_reason: "refusal"`), the suite is logged as `refused` and counted as failed, like `truncated`. That way every test comes from the same model.
+- `generate.py` records the model ID, batch ID, request date, token counts and stop reason in every `generation.json`.
 
 ## 2. Generation settings
 ### Status: FINAL
@@ -60,7 +62,7 @@ These came out of the proposal and the pilot. Nobody objected, so they're Final.
 | **Repeats** | How many tests we generate per function per condition | 1 · 3 · 5 | 3 is what's in the proposal. 5 is more reliable but costs ~1.7× |
 | **Max tokens** | The longest response the model can give | A fixed number (e.g. 4,000) | Has to be big enough that tests don't get cut off |
 
-**Why there's no randomness (temperature) setting:** we use Claude (claude-opus-5-5, #1), which doesn't let you set temperature
+**Why there's no randomness (temperature) setting:** we use Claude (claude-sonnet-5-5, #1), which doesn't let you set temperature
 
 | Name | Preference | Why |
 |---|---|---|
@@ -71,7 +73,7 @@ These came out of the proposal and the pilot. Nobody objected, so they're Final.
 **Agreed choice:** 3 repeats per function per condition, the same settings for every condition, model default sampling (no temperature).
 
 **Max tokens:** 16,000 for every request (raised from 8,000 on Nov 25, before any generation). 
-Thinking can't be turned off on `claude-opus-5-5` and its tokens count toward the limit, so 8,000 risked 
+Thinking can't be turned off on `claude-sonnet-5-5` and its tokens count toward the limit, so 8,000 risked 
 cutting off many responses. Any response that hits the limit is logged as `truncated` (`generate.py` writes `"truncated": true` in `generation.json`) 
 and counted as a failed suite (not re-run), so every condition is treated the same.
 
@@ -301,3 +303,4 @@ A suite that passed stage 4 but fails Stryker's first run (`dry_run_failed`, usu
 | November 25th | 1, 3, 11, 12 | Set as Tentative: `claude-opus-5-5` (effort medium); option C context; `all_pass` only; per-group generic text, guided − generic, Holm. Open to objections until Nov 26 | Tasha |
 | November 25th | 2 | Max tokens 8,000 → 16,000, before any generation (thinking tokens count toward the limit) | Tasha |
 | November 25th | 3, 4 | Prompts also show the entry point's code (≤ 80 lines); 2 functions only name it; webpack-H8 note; same-file helpers listed as a limitation | Tasha |
+| November 25th | 1, 2 | Model changed to `claude-sonnet-5-5` via the Batch API (cost); effort `high`; refusals counted as failed with no model fallback | Tasha |
