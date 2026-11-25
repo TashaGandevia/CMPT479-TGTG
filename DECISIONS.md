@@ -29,7 +29,7 @@ These came out of the proposal and the pilot. Nobody objected, so they're Final.
 
 
 ## 1. Which LLM(s)?
-### Status: Proposed
+### Status: Tentative
 
 | Option | Pros | Cons |
 |---|---|---|
@@ -55,7 +55,7 @@ These came out of the proposal and the pilot. Nobody objected, so they're Final.
 - `generate.py` records the model ID, batch ID, request date, token counts and stop reason in every `generation.json`.
 
 ## 2. Generation settings
-### Status: FINAL
+### Status: Final
 
 | Setting | What it controls | Options | Trade-off |
 |---|---|---|---|
@@ -82,7 +82,7 @@ Both count as failed suites, like `truncated`. Requests the API itself fails (`e
 so nothing is saved and they're sent again in the next batch. How many is reported.
 
 ## 3. What code does the LLM see?
-### Status: Proposed
+### Status: Tentative
 
 | Option | Pros | Cons |
 |---|---|---|
@@ -111,7 +111,7 @@ Built by `pipeline/build_prompts.py`. The prompts are saved in `prompts/<id>/<co
 Built by `pipeline/build_prompts.py`.
 
 ## 4. Private functions: how does the LLM reach them?
-### Status: FINAL
+### Status: Final
 
 Some sampled functions aren't exported (e.g. `pauseStream` is only reachable through `pause()`).
 
@@ -136,7 +136,7 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 - **Entry-point code:** the prompt also shows the entry point's code (#3). It can't be found for 2 functions, which only name the entry point: `node-restify-H1` (`createResponse` isn't defined at the top level) and `preact-L6` (`render` is re-exported from `src/index.js`). For `webpack-H8`, it shows the local `var group = console.group || dummy;`. The exported `group` is built from that variable and appears in the imports-and-exports block.
 
 ## 5. Which CTS dimensions go into the hint?
-### Status: FINAL
+### Status: Final
 
 | Option | Pros | Cons |
 |---|---|---|
@@ -164,7 +164,7 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 **Effect on the sample:** low-CTS hints have 1–3 dimensions; the tie-break only matters for `updateReject` (four dimensions at 0).
 
 ## 6. Generic-advice condition: all functions or just some?
-### Status: FINAL
+### Status: Final
 
 | Option | Pros | Cons |
 |---|---|---|
@@ -180,7 +180,7 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 **Agreed choice:** A
 
 ## 7. One shot, or let the LLM fix its own errors?
-### Status: FINAL
+### Status: Final
 
 | Option | Pros | Cons |
 |---|---|---|
@@ -196,7 +196,7 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 **Agreed choice:** A
 
 ## 8. How do we combine the 3 repeats?
-### Status: FINAL
+### Status: Final
 
 | Option | Pros | Cons |
 |---|---|---|
@@ -216,7 +216,7 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 - A run "passes" only if every test passed (`all_pass`) **and** Stryker scored it inside the function's lines.
 
 ## 9. Node version
-### Status: FINAL
+### Status: Final
 
 | Option | Pros | Cons |
 |---|---|---|
@@ -236,7 +236,7 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 **Known Node 26 workarounds** (see `pilot/README.md`): no `corepack` (use the repo's bundled yarn), Mocha 8's CLI fails (use Mocha's API, as Stryker does), and preact's install hangs (use `npm ci --ignore-scripts`). Errors caused by the environment are tagged separately from test failures.
 
 ## 10. Is TypeScript in scope?
-### Status: FINAL
+### Status: Final
 
 | Option | Pros | Cons |
 |---|---|---|
@@ -253,7 +253,7 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 **Agreed choice:** A, JavaScript only. Decided by the team without the instructor's input, given the deadline. TypeScript repos are mentioned as future work.
 
 ## 11. Which suites get mutation-tested?
-### Status: Proposed
+### Status: Tentative
 
 Stryker only runs if every test passes on the original code first, so a suite with a failing test can't get a mutation score as it is. Every suite still counts for RQ2, whatever happens here.
 
@@ -273,7 +273,7 @@ A suite that passed stage 4 but fails Stryker's first run (`dry_run_failed`, usu
 **Agreed choice:** A: only `all_pass` suites are mutation-tested.
 
 ## 12. Prompt and analysis details
-### Status: Proposed
+### Status: Tentative
 
 | Question | Options | Suggested |
 |---|---|---|
