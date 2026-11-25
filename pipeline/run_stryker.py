@@ -16,10 +16,9 @@ import shutil
 import sys
 import time
 from pathlib import Path
-
-from common import REPOS, RESULTS, ROOT, load_repo_config, load_sample
 from run_tests import place_test, run_with_timeout
-from common import CONDITIONS, REPEATS, REPOS, RESULTS, ROOT, load_repo_config, load_sample, run_dir
+from common import (CONDITIONS, PILOT_SAMPLE, REPEATS, REPOS, RESULTS, ROOT, SAMPLE,
+                    load_repo_config, load_sample, run_dir)
 
 # Reuse the pilot's counting so scores are worked out exactly as before
 sys.path.insert(0, str(ROOT / "pilot"))
@@ -171,7 +170,8 @@ def main():
     ap.add_argument("--all", action="store_true", help="mutation-test every passing suite in runs/")
     args = ap.parse_args()
 
-    rows_by_id = {r["id"]: r for r in load_sample()}
+    # The pilot check re-runs the 6 pilot tests, which come from the original sample
+    rows_by_id = {r["id"]: r for r in load_sample(PILOT_SAMPLE if args.pilot else SAMPLE)}
     configs = load_repo_config()
     if args.pilot:
         pilot_check(rows_by_id, configs)
