@@ -7,6 +7,7 @@ next to a copy of the config, the raw report and the log.
 Usage (from TGTG/):
   python3 pipeline/run_stryker.py --id preact-L1 --test path/to/test.js --out runs/.../mutation.json
   python3 pipeline/run_stryker.py --pilot    # must reproduce the 6 pilot scores
+  python3 pipeline/run_stryker.py --all      # every passing suite in runs/, skips finished ones
 """
 import argparse
 import csv
@@ -18,6 +19,7 @@ from pathlib import Path
 
 from common import REPOS, RESULTS, ROOT, load_repo_config, load_sample
 from run_tests import place_test, run_with_timeout
+from common import CONDITIONS, REPEATS, REPOS, RESULTS, ROOT, load_repo_config, load_sample, run_dir
 
 # Reuse the pilot's counting so scores are worked out exactly as before
 sys.path.insert(0, str(ROOT / "pilot"))
@@ -121,6 +123,20 @@ def run_one(fid, test_src, out_path, rows_by_id, configs):
     out_path.write_text(json.dumps(result, indent=2), encoding="utf-8")
     return result
 
+def run_all(rows_by_id, configs):
+    """Mutation-test every generated suite that passed stage 4. Skips finished ones."""
+    for fid in rows_by_id:
+        for cond in CONDITIONS:
+            for rep in range(1, REPEATS + 1):
+                d = run_dir(fid, cond, rep)
+                exec_json, out = d / "exec.json", d / "mutation.json"
+                if out.exists() or not exec_json.exists():
+                    continue   # already done, or stage 4 hasn't run on it yet
+                if json.loads(exec_json.read_text(encoding="utf-8"))["status"] != "all_pass":
+                    continue   # only passing suites get a mutation score (option A)
+                res = run_one(fid, d / "test.js", out, rows_by_id, configs)
+                print(f"{fid:<18} {cond}-r{rep}  {res['status']:<15} score={res['mutation_score']}")
+
 
 def pilot_check(rows_by_id, configs):
     """Re-run Stryker on the 6 pilot tests and compare with pilot/results.csv."""
@@ -152,17 +168,20 @@ def main():
     ap.add_argument("--id")
     ap.add_argument("--test")
     ap.add_argument("--out")
+    ap.add_argument("--all", action="store_true", help="mutation-test every passing suite in runs/")
     args = ap.parse_args()
 
     rows_by_id = {r["id"]: r for r in load_sample()}
     configs = load_repo_config()
     if args.pilot:
         pilot_check(rows_by_id, configs)
+    elif args.all:
+        run_all(rows_by_id, configs)
     elif args.id and args.test and args.out:
         res = run_one(args.id, args.test, args.out, rows_by_id, configs)
         print(f"{args.id}: {res['status']} score={res['mutation_score']} scope_ok={res['scope_ok']}")
     else:
-        ap.error("use --pilot, or all of --id, --test and --out")
+        ap.error("use --pilot, --all, or all of --id, --test and --out")
 
 
 if __name__ == "__main__":
