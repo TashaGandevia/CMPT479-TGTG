@@ -22,7 +22,7 @@ from common import CONDITIONS, REPEATS, load_sample, run_dir
 PAIRS = [("guided", "plain"), ("guided", "generic")]
 GROUPS = ["low", "high"]
 EXEC_STATUSES = ["all_pass", "some_fail", "load_error", "no_tests",
-                 "timeout", "crashed", "truncated", "missing"]
+                 "timeout", "crashed", "truncated", "refused", "no_code", "missing"]
 FAILURE_KINDS = ["assertion_failures", "runtime_errors", "test_timeouts", "hook_failures"]
 N_PERM = 10000   # sign flips for the mutant-weighted check
 

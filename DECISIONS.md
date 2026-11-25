@@ -2,12 +2,8 @@
 
 This file tracks the methodology decisions for TGTG. The goal is to lock everything in **before** we generate any tests, so the results can't influence our choices (and so we can point to this file if anyone asks).
 
-Everything here is **tentative** for now, until we freeze it before generation (planned for **Sun Nov 15**). After that, nothing changes.
-
-**How to use this file:**
-1. Read the options and pros/cons for each decision.
-2. Fill in your preference and a quick reason under your name.
-3. We go through them together on a call and fill in the agreed choice.
+Decisions are frozen when the prompts are committed and generation starts (planned **Nov 25th**). 
+Until then, #1, #3, #11 and #12 are **Tentative** and open to objections.
 
 **Status key:**
 
@@ -16,7 +12,7 @@ Everything here is **tentative** for now, until we freeze it before generation (
 | **Tentative** | We've agreed for now, but it can still change before the freeze |
 | **Proposed** | A suggestion that hasn't been agreed yet |
 | **Waiting** | Depends on someone outside the team (e.g. the instructor) |
-| **Final** | Frozen. Nothing is Final yet |
+| **Final** | Frozen. Changes need a change-log entry and can't happen after generation starts |
 
 ## Earlier decisions (from the proposal and pilot)
 
@@ -33,7 +29,7 @@ These came out of the proposal and the pilot. Nobody objected, so they're Final.
 
 
 ## 1. Which LLM(s)?
-### Status: Proposed
+### Status: Tentative
 
 | Option | Pros | Cons |
 |---|---|---|
@@ -49,17 +45,24 @@ These came out of the proposal and the pilot. Nobody objected, so they're Final.
 
 **Agreed choice:** A
 
-**Model ID + date:** TBD
+**Model ID + date:** `claude-sonnet-5-5`, chosen Nov 25, 2026. It replaced `claude-opus-5-5` the same day, before any generation, because of cost: we're paying for the API ourselves, and Sonnet 5.5 costs half as much per token.
+
+- **Sent through the Message Batches API:** 50% cheaper, results within 24 hours. Same model, prompts and settings; only how the requests are sent is different.
+- **Effort** is set explicitly to `high` in every request (the default for this model, written out so it can't drift).
+- **Thinking** is adaptive (the default). It can't be turned off with `disabled`, and its tokens count toward `max_tokens` (see #2).
+- **No temperature:** the API rejects non-default sampling values on this model.
+- **No fallback to another model:** if the model refuses a request (`stop_reason: "refusal"`), the suite is logged as `refused` and counted as failed, like `truncated`. That way every test comes from the same model.
+- `generate.py` records the model ID, batch ID, request date, token counts and stop reason in every `generation.json`.
 
 ## 2. Generation settings
-### Status: FINAL
+### Status: Final
 
 | Setting | What it controls | Options | Trade-off |
 |---|---|---|---|
 | **Repeats** | How many tests we generate per function per condition | 1 · 3 · 5 | 3 is what's in the proposal. 5 is more reliable but costs ~1.7× |
 | **Max tokens** | The longest response the model can give | A fixed number (e.g. 4,000) | Has to be big enough that tests don't get cut off |
 
-**Why there's no randomness (temperature) setting:** we'll most likely use Claude, and the newer Claude models don't let you set temperature (requests that include it get an error). So every condition just uses the model's default. That's fine for the study, because all three conditions are run the same way, and the default still gives some variety between the 3 repeats. We'll note in the paper that sampling parameters couldn't be set. If we end up picking a different model, we'll revisit this.
+**Why there's no randomness (temperature) setting:** we use Claude (claude-sonnet-5-5, #1), which doesn't let you set temperature
 
 | Name | Preference | Why |
 |---|---|---|
@@ -69,10 +72,17 @@ These came out of the proposal and the pilot. Nobody objected, so they're Final.
 
 **Agreed choice:** 3 repeats per function per condition, the same settings for every condition, model default sampling (no temperature).
 
-**Max tokens:** 8,000 for every request. Any response that hits the limit is logged as `truncated` (`generate.py` writes `"truncated": true` in `generation.json`) and counted as a failed suite (not re-run), so every condition is treated the same.
+**Max tokens:** 16,000 for every request (raised from 8,000 on Nov 25, before any generation). 
+Thinking can't be turned off on `claude-sonnet-5-5` and its tokens count toward the limit, so 8,000 risked 
+cutting off many responses. Any response that hits the limit is logged as `truncated` (`generate.py` writes `"truncated": true` in `generation.json`) 
+and counted as a failed suite (not re-run), so every condition is treated the same.
+
+**Other failed responses:** a response with no code block is logged as `no_code`, and a refusal as `refused` (#1). 
+Both count as failed suites, like `truncated`. Requests the API itself fails (`errored`, `expired`, `canceled`) aren't the model's answer, 
+so nothing is saved and they're sent again in the next batch. How many is reported.
 
 ## 3. What code does the LLM see?
-### Status: Proposed
+### Status: Tentative
 
 | Option | Pros | Cons |
 |---|---|---|
@@ -86,10 +96,22 @@ These came out of the proposal and the pilot. Nobody objected, so they're Final.
 | Tasha | C, with a per-repo setup line from the pilot (module system, test framework, how-to import | Identical for all three conditions and doesn't bias anything |
 | Gurleen | | |
 
-**Agreed choice:** TBD
+**Agreed choice:** C. Colin's "whatever is needed to compile" fits C.
+
+Every prompt (all three conditions) contains, in this order:
+1. A per-repo setup block: test runner, `import` vs `require`, where the test file is saved, which mocking library to use
+2. The file's top-level imports and exports (exported functions and classes show only their signature)
+3. The function's source, with its file path and line range
+4. How to reach it (from `data/entry_points.csv`, #4), plus the entry point's code when it's defined at the top level of its file (up to 80 lines; longer ones show only the first line)
+
+Built by `pipeline/build_prompts.py`. The prompts are saved in `prompts/<id>/<condition>.txt`, with a SHA-256 hash of each in `prompts/manifest.csv` so `generate.py` can record which frozen prompt it sent.
+
+**Known limitation:** helpers in the same file that aren't exported (e.g. `printChild` for `printChildren`) aren't shown. This is the same in every condition, but it may lower execution success overall.
+
+Built by `pipeline/build_prompts.py`.
 
 ## 4. Private functions: how does the LLM reach them?
-### Status: FINAL
+### Status: Final
 
 Some sampled functions aren't exported (e.g. `pauseStream` is only reachable through `pause()`).
 
@@ -110,10 +132,11 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 - The entry point is shared context, not part of the hint, so it appears in **all three** conditions (plain, generic, guided).
 - Entry points were looked up by hand and saved in `data/entry_points.csv` (columns: `id`, `function`, `exported`, `entry_point`, `entry_file`, `notes`). It lists **38 functions**: 35 not exported from their file, and 3 exported under another name (`print` → `printEstree`, `registerUnhandledError` → `register`, `await_block` → `await`).
 - **Fallback (no public entry point exists):** the prompt says the function isn't exported, and the LLM decides how to reach it. **One function uses it:** `parcel-L2` (`hmrApply`), a browser runtime script with no exports that's only reached from the HMR WebSocket handler. It's reported in the paper.
-- **The 7 webpack chunk-graph functions** (`webpack-L1`, `L3`–`L6`, `L8`, `H6`) are nested inside `buildChunkGraph`, which needs a real `Compilation` object. Their entry point is `webpack()`, which is how the pilot tested webpack. *(Team to confirm.)*
+- **The 7 webpack chunk-graph functions** (`webpack-L1`, `L3`–`L6`, `L8`, `H6`) are nested inside `buildChunkGraph`, which needs a real `Compilation` object. Their entry point is `webpack()`, which is how the pilot tested webpack.
+- **Entry-point code:** the prompt also shows the entry point's code (#3). It can't be found for 2 functions, which only name the entry point: `node-restify-H1` (`createResponse` isn't defined at the top level) and `preact-L6` (`render` is re-exported from `src/index.js`). For `webpack-H8`, it shows the local `var group = console.group || dummy;`. The exported `group` is built from that variable and appears in the imports-and-exports block.
 
 ## 5. Which CTS dimensions go into the hint?
-### Status: FINAL
+### Status: Final
 
 | Option | Pros | Cons |
 |---|---|---|
@@ -141,7 +164,7 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 **Effect on the sample:** low-CTS hints have 1–3 dimensions; the tie-break only matters for `updateReject` (four dimensions at 0).
 
 ## 6. Generic-advice condition: all functions or just some?
-### Status: FINAL
+### Status: Final
 
 | Option | Pros | Cons |
 |---|---|---|
@@ -157,7 +180,7 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 **Agreed choice:** A
 
 ## 7. One shot, or let the LLM fix its own errors?
-### Status: FINAL
+### Status: Final
 
 | Option | Pros | Cons |
 |---|---|---|
@@ -173,7 +196,7 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 **Agreed choice:** A
 
 ## 8. How do we combine the 3 repeats?
-### Status: FINAL
+### Status: Final
 
 | Option | Pros | Cons |
 |---|---|---|
@@ -193,7 +216,7 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 - A run "passes" only if every test passed (`all_pass`) **and** Stryker scored it inside the function's lines.
 
 ## 9. Node version
-### Status: FINAL
+### Status: Final
 
 | Option | Pros | Cons |
 |---|---|---|
@@ -213,7 +236,7 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 **Known Node 26 workarounds** (see `pilot/README.md`): no `corepack` (use the repo's bundled yarn), Mocha 8's CLI fails (use Mocha's API, as Stryker does), and preact's install hangs (use `npm ci --ignore-scripts`). Errors caused by the environment are tagged separately from test failures.
 
 ## 10. Is TypeScript in scope?
-### Status: FINAL
+### Status: Final
 
 | Option | Pros | Cons |
 |---|---|---|
@@ -230,7 +253,7 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 **Agreed choice:** A, JavaScript only. Decided by the team without the instructor's input, given the deadline. TypeScript repos are mentioned as future work.
 
 ## 11. Which suites get mutation-tested?
-### Status: Proposed
+### Status: Tentative
 
 Stryker only runs if every test passes on the original code first, so a suite with a failing test can't get a mutation score as it is. Every suite still counts for RQ2, whatever happens here.
 
@@ -244,13 +267,13 @@ A suite that passed stage 4 but fails Stryker's first run (`dry_run_failed`, usu
 | Name | Preference | Why |
 |---|---|---|
 | Colin | | |
-| Tasha | | |
+| Tasha | A | Already how `run_stryker.py --all` works and matches "passing suite" in the comparison rule. B is future work |
 | Gurleen | | |
 
-**Agreed choice:**
+**Agreed choice:** A: only `all_pass` suites are mutation-tested.
 
 ## 12. Prompt and analysis details
-### Status: Proposed
+### Status: Tentative
 
 | Question | Options | Suggested |
 |---|---|---|
@@ -263,10 +286,13 @@ A suite that passed stage 4 but fails Stryker's first run (`dry_run_failed`, usu
 | Name | Preference | Why |
 |---|---|---|
 | Colin | | |
-| Tasha | | |
+| Tasha | One generic prompt per group, also guided − generic, Holm | Matches each group's hint length; guided − generic is the whole point of the generic condition; Holm keeps chance results out |
 | Gurleen | | |
 
 **Agreed choice:**
+- **Generic prompt length:** one generic text per CTS group, within 15% of that group's mean hint length (checked by `build_prompts.py --dry-run`).
+- **Comparisons:** guided − plain (primary) and guided − generic.
+- **Correction:** Holm within each RQ. For RQ1 that's the 12 main tests (8 Wilcoxon, 4 Mann–Whitney). Per-repo, leave-one-repo-out and weighted checks are robustness checks and aren't corrected.
 
 ---
 
@@ -278,3 +304,8 @@ A suite that passed stage 4 but fails Stryker's first run (`dry_run_failed`, usu
 | November 20th | 2, 4, 5, 9, 10 | Added the details: max tokens, entry-point fallback, the full hint rule, exact Node version, TypeScript decided by the team | Tasha        |
 | November 20th | 8, 11, 12 | Clarified #8; proposed #11 (which suites get mutation-tested) and #12 (prompt and analysis details); earlier decisions marked Final | Tasha        |
 | November 20th | 2, 4, 12 | Recorded the entry-point lookup (38 functions, 1 fallback) and the truncation file; added the demo example to #12 | Tasha |
+| November 25th | 1, 3, 11, 12 | Set as Tentative: `claude-opus-5-5` (effort medium); option C context; `all_pass` only; per-group generic text, guided − generic, Holm. Open to objections until Nov 26 | Tasha |
+| November 25th | 2 | Max tokens 8,000 → 16,000, before any generation (thinking tokens count toward the limit) | Tasha |
+| November 25th | 3, 4 | Prompts also show the entry point's code (≤ 80 lines); 2 functions only name it; webpack-H8 note; same-file helpers listed as a limitation | Tasha |
+| November 25th | 1, 2 | Model changed to `claude-sonnet-5-5` via the Batch API (cost); effort `high`; refusals counted as failed with no model fallback | Tasha |
+| November 25th | 2 | Added `no_code`; API-side failures are re-sent, not counted | Tasha |

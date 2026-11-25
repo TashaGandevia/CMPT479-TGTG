@@ -1,5 +1,8 @@
 .idea/
 
+# API keys, don't commit these
+.env
+
 # these don't need to be added to our repo
 repos/
 

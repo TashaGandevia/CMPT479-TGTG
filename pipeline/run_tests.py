@@ -185,9 +185,10 @@ def run_all(rows_by_id, configs):
                 if out.exists() or not test.exists():
                     continue   # already done, or not generated yet
                 gen = d / "generation.json"
-                if gen.exists() and json.loads(gen.read_text(encoding="utf-8")).get("truncated"):
-                    # DECISIONS #2: a cut-off response counts as a failed suite and isn't run
-                    res = empty_result(fid, row, cfg, "truncated")
+                gen_status = json.loads(gen.read_text(encoding="utf-8")).get("status") if gen.exists() else None
+                if gen_status in ("truncated", "refused", "no_code"):
+                    # DECISIONS #2: cut-off, refused or code-less responses count as failed suites and aren't run
+                    res = empty_result(fid, row, cfg, gen_status)
                     out.write_text(json.dumps(res, indent=2), encoding="utf-8")
                 else:
                     res = run_one(fid, test, out, rows_by_id, configs)
