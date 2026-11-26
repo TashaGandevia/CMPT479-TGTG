@@ -4,7 +4,7 @@
   "function": "applyRef",
   "runner": "vitest",
   "exit_code": 0,
-  "runtime_s": 0.4,
+  "runtime_s": 0.7,
   "status": "all_pass",
   "passed": 18,
   "failed": 0,

@@ -4,7 +4,7 @@
   "function": "render",
   "runner": "vitest",
   "exit_code": 0,
-  "runtime_s": 0.6,
+  "runtime_s": 0.5,
   "status": "all_pass",
   "passed": 11,
   "failed": 0,

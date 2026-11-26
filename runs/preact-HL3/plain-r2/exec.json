@@ -4,7 +4,7 @@
   "function": "startTransition",
   "runner": "vitest",
   "exit_code": 0,
-  "runtime_s": 0.4,
+  "runtime_s": 0.5,
   "status": "all_pass",
   "passed": 8,
   "failed": 0,

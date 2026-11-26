@@ -4,7 +4,7 @@
   "function": "setStyle",
   "runner": "vitest",
   "exit_code": 0,
-  "runtime_s": 0.5,
+  "runtime_s": 0.4,
   "status": "all_pass",
   "passed": 16,
   "failed": 0,

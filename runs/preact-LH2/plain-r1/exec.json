@@ -4,7 +4,7 @@
   "function": "cloneElement",
   "runner": "vitest",
   "exit_code": 1,
-  "runtime_s": 0.4,
+  "runtime_s": 0.5,
   "status": "some_fail",
   "passed": 17,
   "failed": 1,

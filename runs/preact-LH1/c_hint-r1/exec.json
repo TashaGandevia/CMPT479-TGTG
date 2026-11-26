@@ -4,7 +4,7 @@
   "function": "createEventProxy",
   "runner": "vitest",
   "exit_code": 0,
-  "runtime_s": 0.5,
+  "runtime_s": 0.6,
   "status": "all_pass",
   "passed": 10,
   "failed": 0,

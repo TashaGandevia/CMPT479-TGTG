@@ -3,88 +3,76 @@
   "repo": "preact",
   "function": "invokeOrReturn",
   "runner": "vitest",
-  "exit_code": 1,
-  "runtime_s": 0.5,
-  "status": "some_fail",
-  "passed": 0,
-  "failed": 12,
+  "exit_code": 0,
+  "runtime_s": 0.7,
+  "status": "all_pass",
+  "passed": 12,
+  "failed": 0,
   "pending": 0,
   "assertion_failures": 0,
-  "runtime_errors": 12,
+  "runtime_errors": 0,
   "test_timeouts": 0,
   "hook_failures": 0,
   "tests": [
     {
       "title": "invokeOrReturn (via useState) returns a non-function initial state as-is",
-      "status": "failed",
-      "message": "TypeError: Cannot read properties of undefined (reading '__hooks')\n    at getHookState (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/hooks/src/index.js:154:20)\n    at useReducer (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/hooks/src/index.js:187:20)\n    at useState (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/hooks/src/index.js:174:9)\n    at BaseComponent.Comp [as constructor] (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:14:37)\n    at BaseComponent.doRender [as render] (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/index.js:731:14)\n    at diff (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/index.js:256:14)\n    at diffChildren (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/children.js:97:20)\n    at diff (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/index.js:283:25)\n    at render (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/render.js:36:6)\n    at setup (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:21:8)",
-      "failure_kind": "runtime"
+      "status": "passed",
+      "message": ""
     },
     {
       "title": "invokeOrReturn (via useState) returns falsy non-function initial values unchanged",
-      "status": "failed",
-      "message": "TypeError: Cannot read properties of undefined (reading '__hooks')\n    at getHookState (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/hooks/src/index.js:154:20)\n    at useReducer (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/hooks/src/index.js:187:20)\n    at useState (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/hooks/src/index.js:174:9)\n    at BaseComponent.Comp [as constructor] (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:14:37)\n    at BaseComponent.doRender [as render] (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/index.js:731:14)\n    at diff (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/index.js:256:14)\n    at diffChildren (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/children.js:97:20)\n    at diff (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/index.js:283:25)\n    at render (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/render.js:36:6)\n    at setup (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:21:8)",
-      "failure_kind": "runtime"
+      "status": "passed",
+      "message": ""
     },
     {
       "title": "invokeOrReturn (via useState) invokes a function initial state and uses its return value",
-      "status": "failed",
-      "message": "TypeError: Cannot read properties of undefined (reading '__hooks')\n    at getHookState (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/hooks/src/index.js:154:20)\n    at useReducer (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/hooks/src/index.js:187:20)\n    at useState (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/hooks/src/index.js:174:9)\n    at BaseComponent.Comp [as constructor] (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:14:37)\n    at BaseComponent.doRender [as render] (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/index.js:731:14)\n    at diff (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/index.js:256:14)\n    at diffChildren (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/children.js:97:20)\n    at diff (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/index.js:283:25)\n    at render (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/render.js:36:6)\n    at setup (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:21:8)",
-      "failure_kind": "runtime"
+      "status": "passed",
+      "message": ""
     },
     {
       "title": "invokeOrReturn (via useState) calls function initial state with undefined as argument",
-      "status": "failed",
-      "message": "TypeError: Cannot read properties of undefined (reading '__hooks')\n    at getHookState (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/hooks/src/index.js:154:20)\n    at useReducer (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/hooks/src/index.js:187:20)\n    at useState (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/hooks/src/index.js:174:9)\n    at BaseComponent.Comp [as constructor] (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:14:37)\n    at BaseComponent.doRender [as render] (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/index.js:731:14)\n    at diff (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/index.js:256:14)\n    at diffChildren (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/children.js:97:20)\n    at diff (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/index.js:283:25)\n    at render (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/render.js:36:6)\n    at setup (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:21:8)",
-      "failure_kind": "runtime"
+      "status": "passed",
+      "message": ""
     },
     {
       "title": "invokeOrReturn (via useState) does not call lazy initial function again on rerender",
-      "status": "failed",
-      "message": "TypeError: Cannot read properties of undefined (reading '__hooks')\n    at getHookState (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/hooks/src/index.js:154:20)\n    at useReducer (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/hooks/src/index.js:187:20)\n    at useState (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/hooks/src/index.js:174:9)\n    at BaseComponent.Comp [as constructor] (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:14:37)\n    at BaseComponent.doRender [as render] (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/index.js:731:14)\n    at diff (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/index.js:256:14)\n    at diffChildren (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/children.js:97:20)\n    at diff (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/index.js:283:25)\n    at render (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/render.js:36:6)\n    at setup (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:21:8)",
-      "failure_kind": "runtime"
+      "status": "passed",
+      "message": ""
     },
     {
       "title": "invokeOrReturn (via useState) setter with a non-function value sets that value",
-      "status": "failed",
-      "message": "TypeError: Cannot read properties of undefined (reading '__hooks')\n    at getHookState (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/hooks/src/index.js:154:20)\n    at useReducer (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/hooks/src/index.js:187:20)\n    at useState (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/hooks/src/index.js:174:9)\n    at BaseComponent.Comp [as constructor] (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:14:37)\n    at BaseComponent.doRender [as render] (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/index.js:731:14)\n    at diff (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/index.js:256:14)\n    at diffChildren (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/children.js:97:20)\n    at diff (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/index.js:283:25)\n    at render (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/render.js:36:6)\n    at setup (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:21:8)",
-      "failure_kind": "runtime"
+      "status": "passed",
+      "message": ""
     },
     {
       "title": "invokeOrReturn (via useState) setter with an object value returns the same reference",
-      "status": "failed",
-      "message": "TypeError: Cannot read properties of undefined (reading '__hooks')\n    at getHookState (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/hooks/src/index.js:154:20)\n    at useReducer (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/hooks/src/index.js:187:20)\n    at useState (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/hooks/src/index.js:174:9)\n    at BaseComponent.Comp [as constructor] (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:14:37)\n    at BaseComponent.doRender [as render] (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/index.js:731:14)\n    at diff (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/index.js:256:14)\n    at diffChildren (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/children.js:97:20)\n    at diff (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/index.js:283:25)\n    at render (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/render.js:36:6)\n    at setup (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:21:8)",
-      "failure_kind": "runtime"
+      "status": "passed",
+      "message": ""
     },
     {
       "title": "invokeOrReturn (via useState) setter with null / 0 / false / empty string sets those values",
-      "status": "failed",
-      "message": "TypeError: Cannot read properties of undefined (reading '__hooks')\n    at getHookState (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/hooks/src/index.js:154:20)\n    at useReducer (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/hooks/src/index.js:187:20)\n    at useState (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/hooks/src/index.js:174:9)\n    at BaseComponent.Comp [as constructor] (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:14:37)\n    at BaseComponent.doRender [as render] (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/index.js:731:14)\n    at diff (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/index.js:256:14)\n    at diffChildren (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/children.js:97:20)\n    at diff (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/index.js:283:25)\n    at render (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/render.js:36:6)\n    at setup (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:21:8)",
-      "failure_kind": "runtime"
+      "status": "passed",
+      "message": ""
     },
     {
       "title": "invokeOrReturn (via useState) setter with a function calls it with the current state",
-      "status": "failed",
-      "message": "TypeError: Cannot read properties of undefined (reading '__hooks')\n    at getHookState (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/hooks/src/index.js:154:20)\n    at useReducer (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/hooks/src/index.js:187:20)\n    at useState (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/hooks/src/index.js:174:9)\n    at BaseComponent.Comp [as constructor] (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:14:37)\n    at BaseComponent.doRender [as render] (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/index.js:731:14)\n    at diff (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/index.js:256:14)\n    at diffChildren (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/children.js:97:20)\n    at diff (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/index.js:283:25)\n    at render (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/render.js:36:6)\n    at setup (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:21:8)",
-      "failure_kind": "runtime"
+      "status": "passed",
+      "message": ""
     },
     {
       "title": "invokeOrReturn (via useState) uses the function return value as new state, without invoking it further",
-      "status": "failed",
-      "message": "TypeError: Cannot read properties of undefined (reading '__hooks')\n    at getHookState (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/hooks/src/index.js:154:20)\n    at useReducer (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/hooks/src/index.js:187:20)\n    at useState (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/hooks/src/index.js:174:9)\n    at BaseComponent.Comp [as constructor] (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:14:37)\n    at BaseComponent.doRender [as render] (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/index.js:731:14)\n    at diff (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/index.js:256:14)\n    at diffChildren (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/children.js:97:20)\n    at diff (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/index.js:283:25)\n    at render (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/render.js:36:6)\n    at setup (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:21:8)",
-      "failure_kind": "runtime"
+      "status": "passed",
+      "message": ""
     },
     {
       "title": "invokeOrReturn (via useState) functional updates chain on the latest state",
-      "status": "failed",
-      "message": "TypeError: Cannot read properties of undefined (reading '__hooks')\n    at getHookState (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/hooks/src/index.js:154:20)\n    at useReducer (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/hooks/src/index.js:187:20)\n    at useState (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/hooks/src/index.js:174:9)\n    at BaseComponent.Comp [as constructor] (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:14:37)\n    at BaseComponent.doRender [as render] (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/index.js:731:14)\n    at diff (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/index.js:256:14)\n    at diffChildren (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/children.js:97:20)\n    at diff (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/index.js:283:25)\n    at render (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/render.js:36:6)\n    at setup (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:21:8)",
-      "failure_kind": "runtime"
+      "status": "passed",
+      "message": ""
     },
     {
       "title": "invokeOrReturn (via useState) function updater can return undefined",
-      "status": "failed",
-      "message": "TypeError: Cannot read properties of undefined (reading '__hooks')\n    at getHookState (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/hooks/src/index.js:154:20)\n    at useReducer (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/hooks/src/index.js:187:20)\n    at useState (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/hooks/src/index.js:174:9)\n    at BaseComponent.Comp [as constructor] (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:14:37)\n    at BaseComponent.doRender [as render] (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/index.js:731:14)\n    at diff (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/index.js:256:14)\n    at diffChildren (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/children.js:97:20)\n    at diff (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/diff/index.js:283:25)\n    at render (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/render.js:36:6)\n    at setup (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:21:8)",
-      "failure_kind": "runtime"
+      "status": "passed",
+      "message": ""
     }
   ],
   "load_error": null,

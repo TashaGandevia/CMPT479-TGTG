@@ -190,3 +190,31 @@ rm -f node_modules/.cache/@babel/register/.babel.*.json   # clear any cached "Ca
 ```
 
 Check: `node -e "require('@parcel/babel-register'); require('./packages/core/core/src/Dependency.js'); console.log('loaded ok')"` prints `loaded ok`. On an Intel Mac, use `@parcel/rust-darwin-x64` instead.
+
+**preact:** `dist/` is never built, so `repos/preact/vitest.tgtg.config.mjs` maps preact's package names to `src/` (the same aliases as preact's own `vitest.config.mjs`). Both `run_tests.py` and `run_stryker.py` use this file:
+
+```js
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.dirname(fileURLToPath(import.meta.url));
+const at = (p) => path.join(root, p);
+
+export default {
+	resolve: {
+		alias: [
+			{ find: /^preact$/, replacement: at("src/index.js") },
+			{ find: /^preact\/hooks$/, replacement: at("hooks/src/index.js") },
+			{ find: /^preact\/compat$/, replacement: at("compat/src/index.js") },
+			{ find: /^preact\/test-utils$/, replacement: at("test-utils/src/index.js") },
+			{ find: /^preact\/debug$/, replacement: at("debug/src/index.js") },
+			{ find: /^preact\/devtools$/, replacement: at("devtools/src/index.js") },
+			{ find: /^preact\/jsx-runtime$/, replacement: at("jsx-runtime/src/index.js") },
+		],
+	},
+	test: {
+		include: ["tgtg-tests/**/*.test.js"],
+		environment: "node",
+	},
+};
+```

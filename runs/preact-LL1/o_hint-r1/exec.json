@@ -3,17 +3,63 @@
   "repo": "preact",
   "function": "initDevTools",
   "runner": "vitest",
-  "exit_code": 1,
+  "exit_code": 0,
   "runtime_s": 0.4,
-  "status": "load_error",
-  "passed": 0,
+  "status": "all_pass",
+  "passed": 9,
   "failed": 0,
   "pending": 0,
   "assertion_failures": 0,
   "runtime_errors": 0,
   "test_timeouts": 0,
   "hook_failures": 0,
-  "tests": [],
-  "load_error": "Failed to resolve entry for package \"preact\". The package may have incorrect main/module/exports specified in its package.json.",
+  "tests": [
+    {
+      "title": "initDevTools does nothing and does not throw when the devtools hook is absent",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "initDevTools does nothing when the devtools hook is falsy",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "initDevTools calls attachPreact once when the hook is present",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "initDevTools passes the version string as the first argument",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "initDevTools passes the preact options object as the second argument",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "initDevTools passes Fragment and Component as the third argument",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "initDevTools calls attachPreact with the hook as `this`",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "initDevTools calls attachPreact again on each invocation",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "initDevTools propagates errors thrown by attachPreact",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
   "suite_error": null
 }

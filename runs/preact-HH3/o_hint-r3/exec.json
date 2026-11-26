@@ -3,17 +3,113 @@
   "repo": "preact",
   "function": "updateHookState",
   "runner": "vitest",
-  "exit_code": 1,
+  "exit_code": 0,
   "runtime_s": 0.4,
-  "status": "load_error",
-  "passed": 0,
+  "status": "all_pass",
+  "passed": 19,
   "failed": 0,
   "pending": 0,
   "assertion_failures": 0,
   "runtime_errors": 0,
   "test_timeouts": 0,
   "hook_failures": 0,
-  "tests": [],
-  "load_error": "Failed to resolve entry for package \"preact\". The package may have incorrect main/module/exports specified in its package.json.",
+  "tests": [
+    {
+      "title": "updateHookState (via useReducer / useState) installs itself as shouldComponentUpdate on the component",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) returns true when no hook has a pending next value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) returns true when the component has no hooks list",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) returns true when a dispatched value differs from the current value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) commits the pending value so the next render sees it",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) clears the pending value after it is processed",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) returns false when the pending value equals the current value (same props)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) returns true when props differ even if the values are equal",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) treats NaN as equal to NaN (Object.is semantics)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) returns true if any of several hooks changed",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) returns false if all hooks with pending values are unchanged",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) processes all pending hooks, not just the first changed one",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) works with useState too",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) useState: returns false when set back to the original value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) with a previous shouldComponentUpdate calls the previous sCU with the same arguments and `this`",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) with a previous shouldComponentUpdate returns true when previous sCU returns false but hook state changed",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) with a previous shouldComponentUpdate returns false when previous sCU returns false and hook state is unchanged",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) with a previous shouldComponentUpdate returns true when previous sCU returns true and hook state is unchanged",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) with a previous shouldComponentUpdate still commits pending values when previous sCU is present",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
   "suite_error": null
 }
