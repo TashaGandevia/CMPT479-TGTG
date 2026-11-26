@@ -1,0 +1,135 @@
+```js
+import assert from 'assert';
+import AssetGraph from '../packages/core/core/src/AssetGraph.js';
+import {propagateSymbols} from '../packages/core/core/src/SymbolPropagation.js';
+
+const env = {};
+
+function depNode(id, {symbols, sourceAssetId, usedSymbolsUp} = {}) {
+  return {
+    id,
+    type: 'dependency',
+    value: {
+      id,
+      specifier: id,
+      specifierType: 0,
+      priority: 0,
+      symbols,
+      sourceAssetId: sourceAssetId ?? null,
+      sourcePath: 'entry.js',
+      env,
+      bundleBehavior: null,
+      isEntry: false,
+      isOptional: false,
+    },
+    complete: true,
+    correspondingRequest: 'req',
+    hasDeferred: false,
+    excluded: false,
+    deferred: false,
+    usedSymbolsDown: new Set(),
+    usedSymbolsUp: usedSymbolsUp ?? new Map(),
+    usedSymbolsDownDirty: true,
+    usedSymbolsUpDirtyDown: true,
+    usedSymbolsUpDirtyUp: true,
+  };
+}
+
+function groupNode(id) {
+  return {
+    id,
+    type: 'asset_group',
+    value: {filePath: id + '.js', env, code: null, pipeline: null},
+    correspondingRequest: 'req',
+    deferred: false,
+    hasDeferred: false,
+    usedSymbolsDownDirty: true,
+  };
+}
+
+function assetNode(id, symbols, sideEffects = false) {
+  return {
+    id,
+    type: 'asset',
+    value: {
+      id,
+      filePath: id + '.js',
+      symbols,
+      sideEffects,
+      env,
+      bundleBehavior: null,
+      isBundleSplittable: true,
+    },
+    usedSymbols: new Set(),
+    hasCycle: false,
+    usedSymbolsDownDirty: true,
+    usedSymbolsUpDirty: true,
+    requested: undefined,
+  };
+}
+
+function exportsFoo(local) {
+  return new Map([['foo', {local, loc: null}]]);
+}
+
+// root -> dep0 -> group0 -> E -> dep1 -> group1 -> [assets...]
+function buildGraph(assets, oldUsedSymbolsUp) {
+  let g = new AssetGraph();
+  let root = g.rootNodeId;
+
+  let dep0 = g.addNodeByContentKey('dep0', depNode('dep0'));
+  let group0 = g.addNodeByContentKey('group0', groupNode('group0'));
+  let entry = g.addNodeByContentKey('E', assetNode('E', undefined, true));
+  let dep1 = g.addNodeByContentKey(
+    'dep1',
+    depNode('dep1', {
+      symbols: new Map([['foo', {local: 'imported_foo', loc: null}]]),
+      sourceAssetId: 'E',
+      usedSymbolsUp: oldUsedSymbolsUp,
+    }),
+  );
+  let group1 = g.addNodeByContentKey('group1', groupNode('group1'));
+
+  g.addEdge(root, dep0);
+  g.addEdge(dep0, group0);
+  g.addEdge(group0, entry);
+  g.addEdge(entry, dep1);
+  g.addEdge(dep1, group1);
+
+  for (let a of assets) {
+    let id = g.addNodeByContentKey(a.id, assetNode(a.id, a.symbols));
+    g.addEdge(group1, id);
+  }
+  return g;
+}
+
+function run(g, changed) {
+  return propagateSymbols({
+    options: {projectRoot: '/project', mode: 'development'},
+    assetGraph: g,
+    changedAssetsPropagation: new Set(changed),
+    assetGroupsWithRemovedParents: new Set(),
+    previousErrorsEntries: undefined,
+  });
+}
+
+function markDirty(g, ids) {
+  for (let id of ids) {
+    let n = g.getNode(g.getNodeIdByContentKey(id));
+    n.usedSymbolsDownDirty = true;
+    n.usedSymbolsUpDirty = true;
+    if (n.type === 'dependency') {
+      n.usedSymbolsUpDirtyDown = true;
+      n.usedSymbolsUpDirtyUp = true;
+    }
+  }
+}
+
+function getDep1(g) {
+  return g.getNode(g.getNodeIdByContentKey('dep1'));
+}
+
+describe('usedSymbolsUpAmbiguous (via propagateSymbols)', function () {
+  it('records a concrete asset when a symbol is provided by a single asset', function () {
+    let g = buildGraph([{id: 'A', symbols: exportsFoo('a$foo')}], new Map());
+    run(g, ['E',

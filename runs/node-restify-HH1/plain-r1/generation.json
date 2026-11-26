@@ -1,0 +1,21 @@
+{
+  "id": "node-restify-HH1",
+  "condition": "plain",
+  "rep": 1,
+  "status": "ok",
+  "truncated": false,
+  "stop_reason": "end_turn",
+  "refusal_category": null,
+  "model": "claude-sonnet-5-5",
+  "response_model": "claude-sonnet-5-5",
+  "effort": "high",
+  "max_tokens": 16000,
+  "batch_id": "msgbatch_01UpE1rLUGUCBTF3X3hy24kd",
+  "custom_id": "node-restify-HH1__plain__r1",
+  "submitted_at": "2026-11-26T17:21:52+00:00",
+  "collected_at": "2026-11-26T17:26:00+00:00",
+  "prompt_sha256": "0b52a832545ceaae89ea4b02289c8aeca4c7a330c87c191372c8f98a283c91ba",
+  "input_tokens": 562,
+  "output_tokens": 1273,
+  "code_fences": 2
+}

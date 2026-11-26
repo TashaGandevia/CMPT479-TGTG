@@ -1,0 +1,21 @@
+{
+  "id": "preact-HL3",
+  "condition": "plain",
+  "rep": 2,
+  "status": "ok",
+  "truncated": false,
+  "stop_reason": "end_turn",
+  "refusal_category": null,
+  "model": "claude-sonnet-5-5",
+  "response_model": "claude-sonnet-5-5",
+  "effort": "high",
+  "max_tokens": 16000,
+  "batch_id": "msgbatch_01UpE1rLUGUCBTF3X3hy24kd",
+  "custom_id": "preact-HL3__plain__r2",
+  "submitted_at": "2026-11-26T17:21:52+00:00",
+  "collected_at": "2026-11-26T17:26:00+00:00",
+  "prompt_sha256": "17304270cffd8f80b8373843cad2b0e18dd31df880179310d9c13114e9a5304b",
+  "input_tokens": 462,
+  "output_tokens": 1038,
+  "code_fences": 2
+}

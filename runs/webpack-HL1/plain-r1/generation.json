@@ -1,0 +1,21 @@
+{
+  "id": "webpack-HL1",
+  "condition": "plain",
+  "rep": 1,
+  "status": "ok",
+  "truncated": false,
+  "stop_reason": "end_turn",
+  "refusal_category": null,
+  "model": "claude-sonnet-5-5",
+  "response_model": "claude-sonnet-5-5",
+  "effort": "high",
+  "max_tokens": 16000,
+  "batch_id": "msgbatch_01UpE1rLUGUCBTF3X3hy24kd",
+  "custom_id": "webpack-HL1__plain__r1",
+  "submitted_at": "2026-11-26T17:21:52+00:00",
+  "collected_at": "2026-11-26T17:26:00+00:00",
+  "prompt_sha256": "42bcd58b4b987b3cd94c6cf4fa74f22e46b589b3593654bdcde1771d6548e569",
+  "input_tokens": 896,
+  "output_tokens": 2395,
+  "code_fences": 2
+}

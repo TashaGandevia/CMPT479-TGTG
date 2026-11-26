@@ -1,0 +1,134 @@
+```js
+import assert from 'assert';
+import AssetGraph from '../packages/core/core/src/AssetGraph.js';
+import {propagateSymbols} from '../packages/core/core/src/SymbolPropagation.js';
+
+const env = {
+  context: 'browser',
+  engines: {},
+  includeNodeModules: true,
+  outputFormat: 'esmodule',
+  isLibrary: false,
+  shouldOptimize: false,
+  shouldScopeHoist: true,
+  sourceMap: null,
+  loc: null,
+};
+
+function makeDepNode(id, sourceAssetId, symbols) {
+  return {
+    id,
+    type: 'dependency',
+    value: {
+      id,
+      specifier: id,
+      specifierType: 0,
+      priority: 0,
+      bundleBehavior: null,
+      needsStableName: false,
+      isEntry: false,
+      isOptional: false,
+      loc: null,
+      env,
+      meta: {},
+      sourceAssetId,
+      sourcePath: null,
+      symbols,
+      pipeline: null,
+      resolveFrom: null,
+      range: null,
+      target: null,
+      sourceAssetType: 'js',
+      flags: 0,
+    },
+    complete: true,
+    correspondingRequest: null,
+    deferred: false,
+    hasDeferred: false,
+    usedSymbolsDown: new Set(),
+    usedSymbolsUp: new Map(),
+    usedSymbolsDownDirty: true,
+    usedSymbolsUpDirtyDown: true,
+    usedSymbolsUpDirtyUp: true,
+    excluded: false,
+  };
+}
+
+function makeAssetNode(id, symbols) {
+  return {
+    id,
+    type: 'asset',
+    value: {
+      id,
+      filePath: '/' + id + '.js',
+      type: 'js',
+      env,
+      meta: {},
+      symbols,
+      sideEffects: true,
+      bundleBehavior: null,
+      isBundleSplittable: true,
+      isSource: true,
+      stats: {size: 0, time: 0},
+      query: null,
+      pipeline: null,
+      uniqueKey: null,
+    },
+    usedSymbols: new Set(),
+    hasDeferred: false,
+    usedSymbolsDownDirty: true,
+    usedSymbolsUpDirty: true,
+    requested: true,
+  };
+}
+
+function makeGroupNode(id) {
+  return {
+    id,
+    type: 'asset_group',
+    value: {
+      filePath: '/' + id + '.js',
+      env,
+      isSource: true,
+      sideEffects: true,
+    },
+    deferred: false,
+    hasDeferred: false,
+    usedSymbolsDownDirty: true,
+    usedSymbolsUpDirty: true,
+  };
+}
+
+// Graph shape:
+//   entryDep -> entryGroup -> entry -> libDep -> libGroup -> [libAssets...]
+// `entry` imports `x` from the library via `libDep`.
+function build(libAssetSymbolMaps) {
+  let graph = new AssetGraph();
+  let ids = {};
+
+  let entryAsset = makeAssetNode('entry', new Map());
+  let entryDep = makeDepNode('entryDep', null, null);
+  let entryGroup = makeGroupNode('entryGroup');
+  let libDep = makeDepNode(
+    'libDep',
+    'entry',
+    new Map([['x', {local: '$import$x', loc: null, isWeak: false}]]),
+  );
+  let libGroup = makeGroupNode('libGroup');
+
+  ids.entryDep = graph.addNodeByContentKey('entryDep', entryDep);
+  ids.entryGroup = graph.addNodeByContentKey('entryGroup', entryGroup);
+  ids.entry = graph.addNodeByContentKey('entry', entryAsset);
+  ids.libDep = graph.addNodeByContentKey('libDep', libDep);
+  ids.libGroup = graph.addNodeByContentKey('libGroup', libGroup);
+
+  graph.addEdge(ids.entryDep, ids.entryGroup);
+  graph.addEdge(ids.entryGroup, ids.entry);
+  graph.addEdge(ids.entry, ids.libDep);
+  graph.addEdge(ids.libDep, ids.libGroup);
+
+  let libAssets = [];
+  libAssetSymbolMaps.forEach((symbols, i) => {
+    let node = makeAssetNode('lib' + i, symbols);
+    let nodeId = graph.addNodeByContentKey('lib' + i, node);
+    gra

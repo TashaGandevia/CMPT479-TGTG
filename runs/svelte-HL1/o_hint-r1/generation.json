@@ -1,0 +1,21 @@
+{
+  "id": "svelte-HL1",
+  "condition": "o_hint",
+  "rep": 1,
+  "status": "ok",
+  "truncated": false,
+  "stop_reason": "end_turn",
+  "refusal_category": null,
+  "model": "claude-sonnet-5-5",
+  "response_model": "claude-sonnet-5-5",
+  "effort": "high",
+  "max_tokens": 16000,
+  "batch_id": "msgbatch_01UpE1rLUGUCBTF3X3hy24kd",
+  "custom_id": "svelte-HL1__o_hint__r1",
+  "submitted_at": "2026-11-26T17:21:52+00:00",
+  "collected_at": "2026-11-26T17:26:00+00:00",
+  "prompt_sha256": "d96f49e33e343f2f16641e032d33ea12ff87a5928d28c53caad18df3f31c804b",
+  "input_tokens": 1182,
+  "output_tokens": 1417,
+  "code_fences": 2
+}
