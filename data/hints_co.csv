@@ -1,0 +1,253 @@
+id,project,function,group,c_level,o_level,c_hint,o_hint,co_hint
+prettier-LL1,prettier,breakTies,LL,L,L,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).","This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.","This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly."
+prettier-LL2,prettier,setContentEnd,LL,L,L,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).","This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.","This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly."
+prettier-LL3,prettier,assertRaw,LL,L,L,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).","This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.","This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly."
+prettier-LL4,prettier,clearEditorconfigCache,LL,L,L,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).","This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.","This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly."
+prettier-LH1,prettier,isTemplateOnItsOwnLine,LH,L,H,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).",No major observability barriers were found.,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+No major observability barriers were found."
+prettier-LH2,prettier,printAngularControlFlowBlockParameters,LH,L,H,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).",No major observability barriers were found.,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+No major observability barriers were found."
+prettier-LH3,prettier,isConciselyPrintedArray,LH,L,H,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).",No major observability barriers were found.,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+No major observability barriers were found."
+prettier-HL1,prettier,defineShortcut,HL,H,L,No major controllability barriers were found.,"This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.","This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.
+No major controllability barriers were found."
+prettier-HL2,prettier,iterateCallArgumentsPath,HL,H,L,No major controllability barriers were found.,"This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.","This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.
+No major controllability barriers were found."
+prettier-HL3,prettier,validateImportExport,HL,H,L,No major controllability barriers were found.,"This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.","This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.
+No major controllability barriers were found."
+prettier-HL4,prettier,addLeadingComment,HL,H,L,No major controllability barriers were found.,"This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.","This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.
+No major controllability barriers were found."
+prettier-HH1,prettier,printCommentsSeparately,HH,H,H,No major controllability barriers were found.,No major observability barriers were found.,No major controllability or observability barriers were found.
+prettier-HH2,prettier,printFlowEnumBody,HH,H,H,No major controllability barriers were found.,No major observability barriers were found.,No major controllability or observability barriers were found.
+prettier-HH3,prettier,conditionalGroup,HH,H,H,No major controllability barriers were found.,No major observability barriers were found.,No major controllability or observability barriers were found.
+parcel-LL1,parcel,loadPluginConfig,LL,L,L,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).","This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.","This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly."
+parcel-LL2,parcel,registerCoreWithSerializer,LL,L,L,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).","This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.","This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly."
+parcel-LL3,parcel,report,LL,L,L,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).","This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.","This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly."
+parcel-LH1,parcel,getConfigKeyContentHash,LH,L,H,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).",No major observability barriers were found.,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+No major observability barriers were found."
+parcel-LH2,parcel,findGlobRoot,LH,L,H,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).",No major observability barriers were found.,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+No major observability barriers were found."
+parcel-LH3,parcel,findAllFilesUp,LH,L,H,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).",No major observability barriers were found.,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+No major observability barriers were found."
+parcel-LH4,parcel,createClientPipeTransport,LH,L,H,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).",No major observability barriers were found.,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+No major observability barriers were found."
+parcel-HL1,parcel,traverseAll,HL,H,L,No major controllability barriers were found.,"This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.","This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.
+No major controllability barriers were found."
+parcel-HL2,parcel,usedSymbolsUpAmbiguous,HL,H,L,No major controllability barriers were found.,"This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.","This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.
+No major controllability barriers were found."
+parcel-HL3,parcel,validateConfig,HL,H,L,No major controllability barriers were found.,"This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.","This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.
+No major controllability barriers were found."
+parcel-HL4,parcel,mergeDependencies,HL,H,L,No major controllability barriers were found.,"This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.","This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.
+No major controllability barriers were found."
+parcel-HH1,parcel,summarizeRequest,HH,H,H,No major controllability barriers were found.,No major observability barriers were found.,No major controllability or observability barriers were found.
+parcel-HH2,parcel,createDependencyLocation,HH,H,H,No major controllability barriers were found.,No major observability barriers were found.,No major controllability or observability barriers were found.
+parcel-HH3,parcel,getPackageRequestId,HH,H,H,No major controllability barriers were found.,No major observability barriers were found.,No major controllability or observability barriers were found.
+svelte-LL1,svelte,remove_textarea_child,LL,L,L,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).","This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.","This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly."
+svelte-LL2,svelte,bind_current_time,LL,L,L,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).","This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.","This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly."
+svelte-LL3,svelte,reconnect,LL,L,L,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).","This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.","This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly."
+svelte-LH1,svelte,init_array_prototype_warnings,LH,L,H,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).",No major observability barriers were found.,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+No major observability barriers were found."
+svelte-LH2,svelte,analyze_module,LH,L,H,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).",No major observability barriers were found.,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+No major observability barriers were found."
+svelte-LH3,svelte,child,LH,L,H,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).",No major observability barriers were found.,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+No major observability barriers were found."
+svelte-LH4,svelte,internal_set,LH,L,H,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).",No major observability barriers were found.,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+No major observability barriers were found."
+svelte-HL1,svelte,increment,HL,H,L,No major controllability barriers were found.,"This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.","This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.
+No major controllability barriers were found."
+svelte-HL2,svelte,ArrowFunctionExpression,HL,H,L,No major controllability barriers were found.,"This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.","This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.
+No major controllability barriers were found."
+svelte-HL3,svelte,FunctionExpression,HL,H,L,No major controllability barriers were found.,"This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.","This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.
+No major controllability barriers were found."
+svelte-HH1,svelte,update_store,HH,H,H,No major controllability barriers were found.,No major observability barriers were found.,No major controllability or observability barriers were found.
+svelte-HH2,svelte,is_ignored,HH,H,H,No major controllability barriers were found.,No major observability barriers were found.,No major controllability or observability barriers were found.
+svelte-HH3,svelte,update_derived,HH,H,H,No major controllability barriers were found.,No major observability barriers were found.,No major controllability or observability barriers were found.
+webpack-LL1,webpack,processBlock,LL,L,L,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).","This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.","This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly."
+webpack-LL2,webpack,processQueue,LL,L,L,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).","This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.","This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly."
+webpack-LL3,webpack,processQueue,LL,L,L,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).","This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.","This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly."
+webpack-LH1,webpack,create,LH,L,H,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).",No major observability barriers were found.,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+No major observability barriers were found."
+webpack-HL1,webpack,processExportInfo,HL,H,L,No major controllability barriers were found.,"This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.","This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.
+No major controllability barriers were found."
+webpack-HL2,webpack,groupByFlag,HL,H,L,No major controllability barriers were found.,"This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.","This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.
+No major controllability barriers were found."
+webpack-HL3,webpack,traverseDestructuringAssignmentProperties,HL,H,L,No major controllability barriers were found.,"This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.","This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.
+No major controllability barriers were found."
+webpack-HH1,webpack,propertyAccess,HH,H,H,No major controllability barriers were found.,No major observability barriers were found.,No major controllability or observability barriers were found.
+webpack-HH2,webpack,moduleGroup,HH,H,H,No major controllability barriers were found.,No major observability barriers were found.,No major controllability or observability barriers were found.
+webpack-HH3,webpack,create,HH,H,H,No major controllability barriers were found.,No major observability barriers were found.,No major controllability or observability barriers were found.
+node-restify-LL1,node-restify,updateReject,LL,L,L,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).","This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.","This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly."
+node-restify-LL2,node-restify,exportStaticProvider,LL,L,L,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).","This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.","This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly."
+node-restify-LH1,node-restify,serverMethodFactory,LH,L,H,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).",No major observability barriers were found.,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+No major observability barriers were found."
+node-restify-LH2,node-restify,requestExpiry,LH,L,H,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).",No major observability barriers were found.,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+No major observability barriers were found."
+node-restify-LH3,node-restify,xor,LH,L,H,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).",No major observability barriers were found.,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+No major observability barriers were found."
+node-restify-HL1,node-restify,proxyEventWhenListenerAdded,HL,H,L,No major controllability barriers were found.,"This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.","This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.
+No major controllability barriers were found."
+node-restify-HH1,node-restify,formatJSON,HH,H,H,No major controllability barriers were found.,No major observability barriers were found.,No major controllability or observability barriers were found.
+node-restify-HH2,node-restify,formatText,HH,H,H,No major controllability barriers were found.,No major observability barriers were found.,No major controllability or observability barriers were found.
+node-restify-HH3,node-restify,serveFileFromStats,HH,H,H,No major controllability barriers were found.,No major observability barriers were found.,No major controllability or observability barriers were found.
+preact-LL1,preact,initDevTools,LL,L,L,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).","This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.","This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly."
+preact-LL2,preact,render,LL,L,L,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).","This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.","This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly."
+preact-LL3,preact,_catchError,LL,L,L,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).","This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.","This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly."
+preact-LH1,preact,createEventProxy,LH,L,H,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).",No major observability barriers were found.,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+No major observability barriers were found."
+preact-LH2,preact,cloneElement,LH,L,H,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).",No major observability barriers were found.,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+No major observability barriers were found."
+preact-LH3,preact,createContext,LH,L,H,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).",No major observability barriers were found.,"This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+No major observability barriers were found."
+preact-HL1,preact,applyRef,HL,H,L,No major controllability barriers were found.,"This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.","This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.
+No major controllability barriers were found."
+preact-HL2,preact,setStyle,HL,H,L,No major controllability barriers were found.,"This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.","This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.
+No major controllability barriers were found."
+preact-HL3,preact,startTransition,HL,H,L,No major controllability barriers were found.,"This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.","This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.
+No major controllability barriers were found."
+preact-HH1,preact,render,HH,H,H,No major controllability barriers were found.,No major observability barriers were found.,No major controllability or observability barriers were found.
+preact-HH2,preact,invokeOrReturn,HH,H,H,No major controllability barriers were found.,No major observability barriers were found.,No major controllability or observability barriers were found.
+preact-HH3,preact,updateHookState,HH,H,H,No major controllability barriers were found.,No major observability barriers were found.,No major controllability or observability barriers were found.

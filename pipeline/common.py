@@ -16,7 +16,7 @@ CELLS = ("LL", "LH", "HL", "HH")                  # <C level><O level>, L = hard
 REPOS = ROOT / "repos"
 RUNS = ROOT / "runs"
 RESULTS = ROOT / "results"
-CONDITIONS = ["plain", "generic", "guided"]
+CONDITIONS = ["plain", "c_hint", "o_hint", "co_hint"]   # DECISIONS.md #13
 REPEATS = 3   # DECISIONS.md #2: 3 generations per function per condition
 
 # A uid looks like "lib/plugins/pre/pause.js:13:0-48:1:pauseStream"
