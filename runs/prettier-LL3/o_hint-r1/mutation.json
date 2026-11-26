@@ -1,0 +1,17 @@
+{
+  "id": "prettier-LL3",
+  "repo": "prettier",
+  "function": "assertRaw",
+  "group": "LL",
+  "exit_code": 0,
+  "runtime_s": 7.6,
+  "mutants": 10,
+  "killed": 10,
+  "timeout": 0,
+  "survived": 0,
+  "no_coverage": 0,
+  "errors": 0,
+  "mutation_score": 100.0,
+  "scope_ok": true,
+  "status": "scored"
+}

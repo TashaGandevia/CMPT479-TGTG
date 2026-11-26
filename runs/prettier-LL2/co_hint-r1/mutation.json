@@ -1,0 +1,17 @@
+{
+  "id": "prettier-LL2",
+  "repo": "prettier",
+  "function": "setContentEnd",
+  "group": "LL",
+  "exit_code": 0,
+  "runtime_s": 7.1,
+  "mutants": 17,
+  "killed": 15,
+  "timeout": 0,
+  "survived": 1,
+  "no_coverage": 1,
+  "errors": 0,
+  "mutation_score": 88.24,
+  "scope_ok": true,
+  "status": "scored"
+}

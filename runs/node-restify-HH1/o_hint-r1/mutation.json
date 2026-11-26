@@ -1,0 +1,17 @@
+{
+  "id": "node-restify-HH1",
+  "repo": "node-restify",
+  "function": "formatJSON",
+  "group": "HH",
+  "exit_code": 0,
+  "runtime_s": 1.7,
+  "mutants": 13,
+  "killed": 13,
+  "timeout": 0,
+  "survived": 0,
+  "no_coverage": 0,
+  "errors": 0,
+  "mutation_score": 100.0,
+  "scope_ok": true,
+  "status": "scored"
+}

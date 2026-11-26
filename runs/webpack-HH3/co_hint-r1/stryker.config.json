@@ -1,0 +1,25 @@
+{
+  "testRunner": "jest",
+  "mutate": [
+    "lib/util/hash/wasm-hash.js:215-228"
+  ],
+  "disableTypeChecks": false,
+  "coverageAnalysis": "perTest",
+  "reporters": [
+    "clear-text",
+    "json"
+  ],
+  "jsonReporter": {
+    "fileName": "reports/tgtg/webpack-HH3.json"
+  },
+  "tempDirName": ".stryker-tmp",
+  "jest": {
+    "configFile": "jest.config.js",
+    "config": {
+      "testMatch": [
+        "<rootDir>/tgtg-tests/webpack-HH3.test.js"
+      ]
+    }
+  },
+  "concurrency": 2
+}

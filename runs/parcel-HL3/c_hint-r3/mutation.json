@@ -1,0 +1,17 @@
+{
+  "id": "parcel-HL3",
+  "repo": "parcel",
+  "function": "validateConfig",
+  "group": "HL",
+  "exit_code": 0,
+  "runtime_s": 9.7,
+  "mutants": 4,
+  "killed": 4,
+  "timeout": 0,
+  "survived": 0,
+  "no_coverage": 0,
+  "errors": 0,
+  "mutation_score": 100.0,
+  "scope_ok": true,
+  "status": "scored"
+}

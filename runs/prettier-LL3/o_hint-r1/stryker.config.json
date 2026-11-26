@@ -1,0 +1,31 @@
+{
+  "testRunner": "jest",
+  "mutate": [
+    "src/language-js/parse/postprocess/index.js:265-272"
+  ],
+  "disableTypeChecks": false,
+  "coverageAnalysis": "perTest",
+  "reporters": [
+    "clear-text",
+    "json"
+  ],
+  "jsonReporter": {
+    "fileName": "reports/tgtg/prettier-LL3.json"
+  },
+  "tempDirName": ".stryker-tmp",
+  "jest": {
+    "configFile": "jest.config.js",
+    "config": {
+      "testMatch": [
+        "<rootDir>/tgtg-tests/prettier-LL3.test.js"
+      ],
+      "runner": "jest-runner",
+      "testEnvironment": "@stryker-mutator/jest-runner/jest-env/node",
+      "setupFiles": [],
+      "snapshotSerializers": []
+    }
+  },
+  "testRunnerNodeArgs": [
+    "--experimental-vm-modules"
+  ]
+}

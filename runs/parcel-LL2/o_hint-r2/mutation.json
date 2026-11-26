@@ -1,0 +1,17 @@
+{
+  "id": "parcel-LL2",
+  "repo": "parcel",
+  "function": "registerCoreWithSerializer",
+  "group": "LL",
+  "exit_code": 0,
+  "runtime_s": 7.9,
+  "mutants": 14,
+  "killed": 3,
+  "timeout": 0,
+  "survived": 9,
+  "no_coverage": 2,
+  "errors": 0,
+  "mutation_score": 21.43,
+  "scope_ok": true,
+  "status": "scored"
+}

@@ -1,0 +1,25 @@
+{
+  "testRunner": "jest",
+  "mutate": [
+    "lib/util/propertyAccess.js:15-28"
+  ],
+  "disableTypeChecks": false,
+  "coverageAnalysis": "perTest",
+  "reporters": [
+    "clear-text",
+    "json"
+  ],
+  "jsonReporter": {
+    "fileName": "reports/tgtg/webpack-HH1.json"
+  },
+  "tempDirName": ".stryker-tmp",
+  "jest": {
+    "configFile": "jest.config.js",
+    "config": {
+      "testMatch": [
+        "<rootDir>/tgtg-tests/webpack-HH1.test.js"
+      ]
+    }
+  },
+  "concurrency": 2
+}
