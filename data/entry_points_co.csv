@@ -14,15 +14,15 @@ webpack-LL1,processBlock,no,webpack,lib/webpack.js,nested inside buildChunkGraph
 webpack-LL2,processQueue,no,webpack,lib/webpack.js,nested inside buildChunkGraph; webpack → buildChunkGraph → processQueue (defined line 833 and called line 1145)
 webpack-LL3,processQueue,no,processAsyncTree,lib/util/processAsyncTree.js,nested inside processAsyncTree; processAsyncTree → processQueue (line 65) then re-queued with process.nextTick (lines 31 and 47)
 webpack-LH1,create,no,webpack,lib/webpack.js,nested inside webpack(); webpack → create (lines 195 and 215)
-webpack-HL2,groupByFlag,no,webpack → stats.toJson(),lib/webpack.js,inside MODULES_GROUPERS in lib/stats/DefaultStatsFactoryPlugin.js (line 2278; a different groupByFlag for assets is at line 2123); webpack → stats.toJson() → MODULES_GROUPERS → groupByFlag (lines 2306-2323) when stats use groupModulesByAttributes or groupModulesByCacheStatus
-webpack-HH2,moduleGroup,no,webpack → stats.toJson(),lib/webpack.js,inside MODULES_GROUPERS in lib/stats/DefaultStatsFactoryPlugin.js; webpack → stats.toJson() → MODULES_GROUPERS → createGroup → moduleGroup (lines 2289-2444) when stats group modules
+webpack-HL2,groupByFlag,no,webpack → stats.toJson({ groupModulesByAttributes: true }),lib/webpack.js,inside MODULES_GROUPERS in lib/stats/DefaultStatsFactoryPlugin.js (line 2278; a different groupByFlag for assets is at line 2123); webpack → stats.toJson() → MODULES_GROUPERS → groupByFlag (lines 2306-2323) when stats use groupModulesByAttributes or groupModulesByCacheStatus
+webpack-HH2,moduleGroup,no,webpack → stats.toJson({ groupModulesByAttributes: true }),lib/webpack.js,inside MODULES_GROUPERS in lib/stats/DefaultStatsFactoryPlugin.js; webpack → stats.toJson() → MODULES_GROUPERS → createGroup → moduleGroup (lines 2289-2444) when stats group modules
 node-restify-LL1,updateReject,no,cpuUsageThrottlePlugin,lib/plugins/cpuUsageThrottle.js,(was node-restify-L6)
 node-restify-LL2,exportStaticProvider,on require,,lib/dtrace.js,module-level IIFE: runs when lib/dtrace.js is first required; module.exports is its return value (the DTrace provider); required by lib/server.js and lib/request.js
-node-restify-LH1,serverMethodFactory,no,createServer,lib/index.js,runs at module load in lib/server.js (lines 442-520) to build server.get/head/post/put/patch/del/opts; reached by createServer() then calling those methods
+node-restify-LH1,serverMethodFactory,no,createServer → server.get() / server.post() / other route methods,lib/index.js,runs at module load in lib/server.js (lines 442-520) to build server.get/head/post/put/patch/del/opts; reached by createServer() then calling those methods
 node-restify-LH3,xor,no,throttle,lib/plugins/throttle.js,throttle → xor (line 251)
 node-restify-HL1,proxyEventWhenListenerAdded,no,createServer,lib/index.js,createServer → new Server (lib/index.js line 84) → proxyEventWhenListenerAdded (lib/server.js line 246 in the Server constructor)
 node-restify-HH3,serveFileFromStats,no,serveStatic,lib/plugins/static.js,(was node-restify-L5)
-preact-LH1,createEventProxy,no,setProperty,src/diff/props.js,runs at import (lines 167-168); the proxies it returns are attached by setProperty (lines 80 and 89) and run when a DOM event fires
+preact-LH1,createEventProxy,no,setProperty → an event prop such as onClick → a dispatched DOM event,src/diff/props.js,runs at import (lines 167-168); the proxies it returns are attached by setProperty (lines 80 and 89) and run when a DOM event fires
 preact-HL2,setStyle,no,setProperty,src/diff/props.js,setProperty → setStyle (lines 51 and 59)
 preact-HH2,invokeOrReturn,no,useState; useReducer,hooks/src/index.js,(was preact-H1)
 preact-HH3,updateHookState,no,useReducer; useState,hooks/src/index.js,nested inside useReducer; useReducer → updateHookState (line 221) and set as shouldComponentUpdate (line 266); useState calls useReducer

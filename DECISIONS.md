@@ -160,6 +160,7 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
     - **Fallback (no public entry point exists):** the prompt says the function isn't exported, and the LLM decides how to reach it. **One function uses it:** `parcel-L2` (`hmrApply`), a browser runtime script with no exports that's only reached from the HMR WebSocket handler.
     - **The 7 webpack chunk-graph functions** (`webpack-L1`, `L3`–`L6`, `L8`, `H6`) are nested inside `buildChunkGraph`, which needs a real `Compilation` object. Their entry point is `webpack()`, which is how the pilot tested webpack.
     - **Entry-point code:** the prompt also shows the entry point's code (#3). It can't be found for 2 functions, which only name the entry point: `node-restify-H1` (`createResponse` isn't defined at the top level) and `preact-L6` (`render` is re-exported from `src/index.js`). For `webpack-H8`, it shows the local `var group = console.group || dummy;`. The exported `group` is built from that variable and appears in the imports-and-exports block.
+- **Amendment (Nov 26, before generation):** after reading the built prompts, 4 rows didn't say how to trigger their function, so a short factual trigger was added to `entry_point` (the #4 rule above): `preact-LH1` (a dispatched DOM event via an event prop), `webpack-HL2` and `webpack-HH2` (`stats.toJson({ groupModulesByAttributes: true })`), and `node-restify-LH1` (`server.get()` and the other route methods).
 
 ## 5. Which CTS dimensions go into the hint?
 ### Status: Archived (Nov 25), replaced by #13
