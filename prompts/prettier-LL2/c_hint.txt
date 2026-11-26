@@ -1,0 +1,72 @@
+You are writing unit tests for a JavaScript function in the prettier repository.
+
+## Test setup
+- Test runner: Jest.
+- Module system: ES modules (`import`).
+- The test file is saved as `tgtg-tests/prettier-LL2.test.js` in the repository root, so paths to the source start with `../` (for example `../src/language-js/parse/postprocess/index.js`).
+- `describe`, `it` and `expect` are globals. For mocks, import `jest` from `@jest/globals`.
+- Only this one file is run. Don't change other files or add new dependencies.
+
+## Imports and exports of `src/language-js/parse/postprocess/index.js`
+```js
+import * as assert from "#universal/assert";
+import { commentsPropertyInOptions } from "../../../constants.js";
+import {
+  locEnd,
+  locEndWithFullText,
+  locStart,
+  shouldAddContentEnd,
+} from "../../location/index.js";
+import {
+  isBlockComment,
+  isLineComment,
+} from "../../utilities/comment-types.js";
+import { createTypeCheckFunction } from "../../utilities/create-type-check-function.js";
+import { getRaw } from "../../utilities/get-raw.js";
+import { isTypeCastComment } from "../../utilities/is-type-cast-comment.js";
+import { stripComments } from "../../utilities/strip-comments.js";
+import { mergeNestledJsdocComments } from "./merge-nestled-jsdoc-comments.js";
+import visitNode from "./visit-node.js";
+export default postprocess;
+```
+
+## Function under test
+`setContentEnd` in `src/language-js/parse/postprocess/index.js` (lines 279-299):
+```js
+function setContentEnd(node, comments, originalText) {
+  if (!shouldAddContentEnd(node)) {
+    return;
+  }
+
+  let end = locEndWithFullText(node);
+  if (originalText[end - 1] !== ";") {
+    return;
+  }
+
+  const text = stripComments({
+    [commentsPropertyInOptions]: comments,
+    originalText,
+  });
+
+  end -= 1;
+  const textBeforeSemicolon = text.slice(locStart(node), end);
+  const cleaned = textBeforeSemicolon.trimEnd();
+
+  node.__contentEnd = end - (textBeforeSemicolon.length - cleaned.length);
+}
+```
+
+## How to reach it
+`setContentEnd` is not exported. Test it through `postprocess`, which `src/language-js/parse/postprocess/index.js` exports.
+
+`postprocess` in `src/language-js/parse/postprocess/index.js`:
+```js
+function postprocess(ast, options) { ... }
+```
+
+## Testing notes
+This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+
+## Task
+Write a test file for `setContentEnd` that checks its behaviour. Reply with the complete test file in a single ```js code block and nothing else.

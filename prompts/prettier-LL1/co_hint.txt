@@ -1,0 +1,102 @@
+You are writing unit tests for a JavaScript function in the prettier repository.
+
+## Test setup
+- Test runner: Jest.
+- Module system: ES modules (`import`).
+- The test file is saved as `tgtg-tests/prettier-LL1.test.js` in the repository root, so paths to the source start with `../` (for example `../src/main/comments/attach.js`).
+- `describe`, `it` and `expect` are globals. For mocks, import `jest` from `@jest/globals`.
+- Only this one file is run. Don't change other files or add new dependencies.
+
+## Imports and exports of `src/main/comments/attach.js`
+```js
+import * as assert from "#universal/assert";
+import hasNewline from "../../utilities/has-newline.js";
+import isNonEmptyArray from "../../utilities/is-non-empty-array.js";
+import getSortedChildNodes from "../utilities/get-sorted-child-nodes.js";
+import {
+  addDanglingComment,
+  addLeadingComment,
+  addTrailingComment,
+} from "./utilities.js";
+export {
+  attachComments,
+  // Shared with src/main/range.js, will remove later
+  childNodesCache,
+};
+```
+
+## Function under test
+`breakTies` in `src/main/comments/attach.js` (lines 315-369):
+```js
+function breakTies(tiesToBreak, options) {
+  const tieCount = tiesToBreak.length;
+  if (tieCount === 0) {
+    return;
+  }
+  const { precedingNode, followingNode } = tiesToBreak[0];
+
+  let gapEndPos = options.locStart(followingNode);
+
+  // Iterate backwards through tiesToBreak, examining the gaps between the tied
+  // comments. In order to qualify as leading, a comment must be separated from
+  // followingNode by an unbroken series of gaps (or other comments). By
+  // default, gaps should only contain whitespace or open parentheses.
+  // printer.isGap can be used to define custom logic for checking gaps.
+  let indexOfFirstLeadingComment;
+  for (
+    indexOfFirstLeadingComment = tieCount;
+    indexOfFirstLeadingComment > 0;
+    --indexOfFirstLeadingComment
+  ) {
+    const {
+      comment,
+      precedingNode: currentCommentPrecedingNode,
+      followingNode: currentCommentFollowingNode,
+    } = tiesToBreak[indexOfFirstLeadingComment - 1];
+    assert.strictEqual(currentCommentPrecedingNode, precedingNode);
+    assert.strictEqual(currentCommentFollowingNode, followingNode);
+
+    const gap = options.originalText.slice(options.locEnd(comment), gapEndPos);
+
+    if (options.printer.isGap?.(gap, options) ?? /^[\s(]*$/.test(gap)) {
+      gapEndPos = options.locStart(comment);
+    } else {
+      // The gap string contained something other than whitespace or open
+      // parentheses.
+      break;
+    }
+  }
+
+  for (const [i, { comment }] of tiesToBreak.entries()) {
+    if (i < indexOfFirstLeadingComment) {
+      addTrailingComment(precedingNode, comment);
+    } else {
+      addLeadingComment(followingNode, comment);
+    }
+  }
+
+  for (const node of [precedingNode, followingNode]) {
+    if (node.comments && node.comments.length > 1) {
+      node.comments.sort((a, b) => options.locStart(a) - options.locStart(b));
+    }
+  }
+
+  tiesToBreak.length = 0;
+}
+```
+
+## How to reach it
+`breakTies` is not exported. Test it through `attachComments`, which `src/main/comments/attach.js` exports.
+
+`attachComments` in `src/main/comments/attach.js`:
+```js
+function attachComments(ast, options) { ... }
+```
+
+## Testing notes
+This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.
+
+## Task
+Write a test file for `breakTies` that checks its behaviour. Reply with the complete test file in a single ```js code block and nothing else.

@@ -1,0 +1,50 @@
+You are writing unit tests for a JavaScript function in the svelte repository.
+
+## Test setup
+- Test runner: Vitest.
+- Module system: ES modules (`import`).
+- The test file is saved as `tgtg-tests/svelte-HH2.test.js` in the repository root, so paths to the source start with `../` (for example `../packages/svelte/src/compiler/state.js`).
+- Import `describe`, `it`, `expect` and `vi` from `vitest`.
+- Only this one file is run. Don't change other files or add new dependencies.
+
+## Imports and exports of `packages/svelte/src/compiler/state.js`
+```js
+import { getLocator } from 'locate-character';
+import { sanitize_location } from '../utils.js';
+export let warnings = [];
+export let filename;
+export const UNKNOWN_FILENAME = '(unknown)';
+export let component_name = '<unknown>';
+export let source;
+export let source_lines = [];
+export let dev;
+export let runes = false;
+export let locator;
+export function set_source(value) { ... }
+export function locate_node(node) { ... }
+export let warning_filter;
+export let ignore_stack = [];
+export let ignore_map = new Map();
+export function get_ignore_snapshot() { ... }
+export function push_ignore(ignores) { ... }
+export function pop_ignore() { ... }
+export function reset(state) { ... }
+export function adjust(state) { ... }
+```
+
+## Function under test
+`is_ignored` in `packages/svelte/src/compiler/state.js` (lines 131-133):
+```js
+export function is_ignored(node, code) {
+	return dev && !!ignore_map.get(node)?.some((codes) => codes.has(code));
+}
+```
+
+## How to reach it
+`is_ignored` is exported from `packages/svelte/src/compiler/state.js`, so the test can import it directly.
+
+## Testing notes
+No major controllability barriers were found.
+
+## Task
+Write a test file for `is_ignored` that checks its behaviour. Reply with the complete test file in a single ```js code block and nothing else.

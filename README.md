@@ -64,7 +64,7 @@ A function low on a dimension gets that dimension's barrier sentence. A function
 ### Evaluation
 - **Generation:** `claude-sonnet-5-5`, 3 tests per function per condition, one shot (864 requests).
 - **Mutation testing:** StrykerJS mutates only the target function's lines and runs only the generated test file.
-- **Analysis:** paired Wilcoxon signed-rank on each hint minus plain, on the functions the hint targets; Holm correction within each RQ; per-repo and leave-one-repo-out checks (#14).
+- **Analysis:** two-sided paired Wilcoxon signed-rank on each hint minus plain, on the functions the hint targets (n = 36, or 18 for C+O); Mann–Whitney for specificity; Holm correction within each RQ; effect sizes with 95% CIs; per-repo and leave-one-repo-out checks ([`DECISIONS.md`](DECISIONS.md) #14).
 
 ## Scope change (Nov 25)
 The original design compared a plain prompt, a generic-advice prompt and a prompt with hints on the 1–3 weakest of all 7 dimensions, on 96 functions split by overall CTS. After discussing with Dr. Alimadadi, we narrowed it to **controllability and observability** and re-drew the sample by C and O. See [`DECISIONS.md`](DECISIONS.md) #0.
@@ -128,4 +128,4 @@ The C × O draw also skips generated files, CLI and dev tooling, bundle-runtime 
 
 ## Current blockers
 
-None. Decisions #1, #3, #11 and #13 are Tentative and #14 is Proposed until the freeze on Nov 26 (see [`DECISIONS.md`](DECISIONS.md)), then generation starts.
+None. Decisions were frozen on Nov 26 when the prompts were committed; generation is next.

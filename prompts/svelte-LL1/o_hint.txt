@@ -1,0 +1,37 @@
+You are writing unit tests for a JavaScript function in the svelte repository.
+
+## Test setup
+- Test runner: Vitest.
+- Module system: ES modules (`import`).
+- The test file is saved as `tgtg-tests/svelte-LL1.test.js` in the repository root, so paths to the source start with `../` (for example `../packages/svelte/src/internal/client/dom/elements/misc.js`).
+- Import `describe`, `it`, `expect` and `vi` from `vitest`.
+- Only this one file is run. Don't change other files or add new dependencies.
+
+## Imports and exports of `packages/svelte/src/internal/client/dom/elements/misc.js`
+```js
+import { hydrating } from '../hydration.js';
+import { clear_text_content, get_first_child } from '../operations.js';
+import { queue_micro_task } from '../task.js';
+export function autofocus(dom, value) { ... }
+export function add_form_reset_listener() { ... }
+```
+
+## Function under test
+`remove_textarea_child` in `packages/svelte/src/internal/client/dom/elements/misc.js` (lines 29-33):
+```js
+export function remove_textarea_child(dom) {
+	if (hydrating && get_first_child(dom) !== null) {
+		clear_text_content(dom);
+	}
+}
+```
+
+## How to reach it
+`remove_textarea_child` is exported from `packages/svelte/src/internal/client/dom/elements/misc.js`, so the test can import it directly.
+
+## Testing notes
+This function may be hard to test because:
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.
+
+## Task
+Write a test file for `remove_textarea_child` that checks its behaviour. Reply with the complete test file in a single ```js code block and nothing else.

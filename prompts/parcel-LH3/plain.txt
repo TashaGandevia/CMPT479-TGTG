@@ -1,0 +1,128 @@
+You are writing unit tests for a JavaScript function in the parcel repository.
+
+## Test setup
+- Test runner: Mocha.
+- Module system: ES modules (`import`).
+- The test file is saved as `tgtg-tests/parcel-LH3.test.js` in the repository root, so paths to the source start with `../` (for example `../packages/core/utils/src/alternatives.js`).
+- `describe` and `it` are globals. Use Node's `assert` module for assertions and `sinon` for mocks or stubs.
+- Only this one file is run. Don't change other files or add new dependencies.
+
+## Imports and exports of `packages/core/utils/src/alternatives.js`
+```js
+import path from 'path';
+import type {FileSystem} from '@parcel/types';
+import {fuzzySearch} from './schema';
+import {relativePath} from './path';
+import {resolveConfig} from './config';
+export async function findAlternativeNodeModules(
+  fs: FileSystem,
+  moduleName: string,
+  dir: string,
+): Promise<Array<string>> { ... }
+export async function findAlternativeFiles(
+  fs: FileSystem,
+  fileSpecifier: string,
+  dir: string,
+  projectRoot: string,
+  leadingDotSlash?: boolean = true,
+```
+
+## Function under test
+`findAllFilesUp` in `packages/core/utils/src/alternatives.js` (lines 60-105):
+```js
+async function findAllFilesUp({
+  fs,
+  dir,
+  root,
+  basedir,
+  maxlength,
+  collected,
+  leadingDotSlash = true,
+  includeDirectories = true,
+}: {|
+  fs: FileSystem,
+  dir: string,
+  root: string,
+  basedir: string,
+  maxlength: number,
+  collected: Array<string>,
+  leadingDotSlash?: boolean,
+  includeDirectories?: boolean,
+|}): Promise<mixed> {
+  let dirContent = (await fs.readdir(dir)).sort();
+  return Promise.all(
+    dirContent.map(async item => {
+      let fullPath = path.join(dir, item);
+      let relativeFilePath = relativePath(basedir, fullPath, leadingDotSlash);
+      if (relativeFilePath.length < maxlength) {
+        let stats = await fs.stat(fullPath);
+        let isDir = stats.isDirectory();
+        if ((isDir && includeDirectories) || stats.isFile()) {
+          collected.push(relativeFilePath);
+        }
+
+        // If it's a directory, run over each item within said directory...
+        if (isDir) {
+          return findAllFilesUp({
+            fs,
+            dir: fullPath,
+            root,
+            basedir,
+            maxlength,
+            collected,
+          });
+        }
+      }
+    }),
+  );
+}
+```
+
+## How to reach it
+`findAllFilesUp` is not exported. Test it through `findAlternativeFiles`, which `packages/core/utils/src/alternatives.js` exports.
+
+`findAlternativeFiles` in `packages/core/utils/src/alternatives.js`:
+```js
+export async function findAlternativeFiles(
+  fs: FileSystem,
+  fileSpecifier: string,
+  dir: string,
+  projectRoot: string,
+  leadingDotSlash?: boolean = true,
+  includeDirectories?: boolean = true,
+  includeExtension?: boolean = false,
+): Promise<Array<string>> {
+  let potentialFiles: Array<string> = [];
+  // Find our root, we won't recommend files above the package root as that's bad practise
+  let pkg = await resolveConfig(
+    fs,
+    path.join(dir, 'index'),
+    ['package.json'],
+    projectRoot,
+  );
+
+  let pkgRoot = pkg ? path.dirname(pkg) : projectRoot;
+  await findAllFilesUp({
+    fs,
+    dir: pkgRoot,
+    root: pkgRoot,
+    basedir: dir,
+    maxlength: fileSpecifier.length + 10,
+    collected: potentialFiles,
+    leadingDotSlash,
+    includeDirectories,
+  });
+
+  if (path.extname(fileSpecifier) === '' && !includeExtension) {
+    potentialFiles = potentialFiles.map(p => {
+      let ext = path.extname(p);
+      return ext.length > 0 ? p.slice(0, -ext.length) : p;
+    });
+  }
+
+  return fuzzySearch(potentialFiles.sort(), fileSpecifier).slice(0, 2);
+}
+```
+
+## Task
+Write a test file for `findAllFilesUp` that checks its behaviour. Reply with the complete test file in a single ```js code block and nothing else.
