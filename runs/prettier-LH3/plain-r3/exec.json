@@ -1,0 +1,95 @@
+{
+  "id": "prettier-LH3",
+  "repo": "prettier",
+  "function": "isConciselyPrintedArray",
+  "runner": "jest",
+  "exit_code": 0,
+  "runtime_s": 0.5,
+  "status": "all_pass",
+  "passed": 15,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "isConciselyPrintedArray returns false for non-array nodes",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isConciselyPrintedArray returns false for an empty array",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isConciselyPrintedArray returns true for an array of numeric literals",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isConciselyPrintedArray accepts estree-style numeric Literal nodes",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isConciselyPrintedArray returns true for signed numeric literals",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isConciselyPrintedArray returns false when a signed numeric argument has a comment",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isConciselyPrintedArray returns false for holes (null elements)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isConciselyPrintedArray returns false for non-numeric elements",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isConciselyPrintedArray returns false for non-numeric unary expressions",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isConciselyPrintedArray returns false for a trailing line comment on the same line as the element",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isConciselyPrintedArray works with CommentLine comment type too",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isConciselyPrintedArray returns true for a trailing line comment that starts on its own line",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isConciselyPrintedArray returns true for trailing block comments",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isConciselyPrintedArray returns true for leading line comments on elements",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isConciselyPrintedArray returns false if any one element disqualifies the array",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

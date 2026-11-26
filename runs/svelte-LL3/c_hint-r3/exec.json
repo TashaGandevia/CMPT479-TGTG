@@ -1,0 +1,35 @@
+{
+  "id": "svelte-LL3",
+  "repo": "svelte",
+  "function": "reconnect",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 3,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "reconnect (via get) connects a disconnected derived and its disconnected derived dependencies",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "reconnect (via get) does not throw for a derived without dependencies",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "reconnect (via get) does not re-reconnect dependencies that are already connected",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -1,0 +1,68 @@
+{
+  "id": "node-restify-HH1",
+  "repo": "node-restify",
+  "function": "formatJSON",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "all_pass",
+  "passed": 12,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "formatJSON serializes an object to a JSON string",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON serializes an array",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON serializes a string with quotes",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON serializes a number",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON serializes a boolean",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON returns \"null\" for undefined body",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON returns \"null\" for null body",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON sets Content-Length to the byte length of the output",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON computes Content-Length in bytes for multi-byte characters",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON throws InternalServerError for circular structures",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON throws InternalServerError when toJSON throws",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON respects toJSON on the body",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -1,0 +1,120 @@
+{
+  "id": "preact-HL2",
+  "repo": "preact",
+  "function": "setStyle",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 20,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "setStyle (via setProperty) custom properties (keys starting with \"-\") calls style.setProperty with the key and value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setStyle (via setProperty) custom properties (keys starting with \"-\") does not assign custom properties directly on the style object",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setStyle (via setProperty) custom properties (keys starting with \"-\") passes an empty string through unchanged",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setStyle (via setProperty) custom properties (keys starting with \"-\") passes the number 0 through (0 is not nullish)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setStyle (via setProperty) custom properties (keys starting with \"-\") converts null value to an empty string",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setStyle (via setProperty) custom properties (keys starting with \"-\") converts undefined value to an empty string",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setStyle (via setProperty) custom properties (keys starting with \"-\") clears a custom property removed from the new style object",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setStyle (via setProperty) custom properties (keys starting with \"-\") clears a custom property when the new style value is null",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setStyle (via setProperty) custom properties (keys starting with \"-\") does not call setProperty when the value is unchanged",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setStyle (via setProperty) regular properties assigns the value directly to the style object",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setStyle (via setProperty) regular properties assigns multiple properties",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setStyle (via setProperty) regular properties sets an empty string when the value is null",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setStyle (via setProperty) regular properties sets an empty string when the value is undefined",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setStyle (via setProperty) regular properties clears a property removed from the new style object",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setStyle (via setProperty) regular properties keeps an empty string value as an empty string",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setStyle (via setProperty) regular properties assigns hyphenated keys that do not start with \"-\" directly",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setStyle (via setProperty) regular properties does not touch properties whose value is unchanged",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setStyle (via setProperty) regular properties updates a changed property",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setStyle (via setProperty) mixed handles custom and regular properties together",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setStyle (via setProperty) mixed uses cssText when the value is a string and does not call setStyle",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

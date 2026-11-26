@@ -1,0 +1,68 @@
+{
+  "id": "parcel-HL1",
+  "repo": "parcel",
+  "function": "traverseAll",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "all_pass",
+  "passed": 12,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "traverseAll (via remapAstLocations) visits the program node itself",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) does nothing and does not throw when program is missing",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) visits nodes in pre-order, traversing array children in order",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) visits keys in the order given by VISITOR_KEYS",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) handles single (non-array) child keys",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) skips null/undefined children and null array entries",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) does not traverse children of node types missing from VISITOR_KEYS",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) does not traverse properties that are not listed in VISITOR_KEYS",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) does not call the map for nodes without a loc but still traverses their children",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) traverses children even when a parent mapping is null and its loc is cleared",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) applies the visitor to every node, remapping locations",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) traverses deeply nested structures",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

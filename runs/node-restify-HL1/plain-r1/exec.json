@@ -1,0 +1,52 @@
+{
+  "id": "node-restify-HL1",
+  "repo": "node-restify",
+  "function": "proxyEventWhenListenerAdded",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "all_pass",
+  "passed": 8,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "proxyEventWhenListenerAdded (via createServer) proxies at least one underlying server event",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded (via createServer) does not attach to the wrapped emitter until a listener is added",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded (via createServer) only proxies once even when multiple listeners are added",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded (via createServer) re-emits the wrapped event on the wrapper with the same arguments",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded (via createServer) calls every wrapper listener exactly once per wrapped emission",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded (via createServer) does not proxy events other than the one a listener was added for",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded (via createServer) does not proxy arbitrary custom events",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded (via createServer) does not affect other server instances",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

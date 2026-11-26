@@ -1,0 +1,108 @@
+{
+  "id": "node-restify-LL1",
+  "repo": "node-restify",
+  "function": "updateReject",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.2,
+  "status": "some_fail",
+  "passed": 6,
+  "failed": 8,
+  "pending": 0,
+  "assertion_failures": 8,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "cpuUsageThrottle updateReject calls pidusage with the current pid when plugin is created",
+      "status": "passed"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject updates _cpu and _reject from a valid stat",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "The expression evaluated to a falsy value:\n\n  assert.ok(plugin._ewma.insert.calledOnce)\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject produces a negative _reject when cpu is under the limit",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly equal:\n\nundefined !== 0.1\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject produces _reject of 1 when cpu equals max",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "The expression evaluated to a falsy value:\n\n  assert.ok(Math.abs(plugin._reject - 1) < 1e-9)\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject requeues itself after a successful stat",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "The expression evaluated to a falsy value:\n\n  assert.ok(plugin._timeout)\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject requeues itself when pidusage returns an error",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "The expression evaluated to a falsy value:\n\n  assert.ok(plugin._timeout)\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject makes no decisions for undefined stat",
+      "status": "passed"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject makes no decisions for null stat",
+      "status": "passed"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject makes no decisions for empty stat",
+      "status": "passed"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject makes no decisions for string cpu",
+      "status": "passed"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject makes no decisions for NaN cpu",
+      "status": "passed"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject accepts cpu of 0",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "The expression evaluated to a falsy value:\n\n  assert.ok(plugin._ewma.insert.calledOnce)\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject computes _timeoutDelta and resets _timeoutStart",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly equal:\n\nundefined !== 30\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject computes a zero _timeoutDelta when on schedule",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly equal:\n\nundefined !== 0\n",
+      "failure_kind": "assertion"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

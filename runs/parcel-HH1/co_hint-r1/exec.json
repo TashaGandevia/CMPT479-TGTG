@@ -1,0 +1,48 @@
+{
+  "id": "parcel-HH1",
+  "repo": "parcel",
+  "function": "summarizeRequest",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "all_pass",
+  "passed": 7,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "summarizeRequest returns the provided code as content",
+      "status": "passed"
+    },
+    {
+      "title": "summarizeRequest computes size as the byte length of the code",
+      "status": "passed"
+    },
+    {
+      "title": "summarizeRequest size is 0 for empty code",
+      "status": "passed"
+    },
+    {
+      "title": "summarizeRequest marks regular project files as source",
+      "status": "passed"
+    },
+    {
+      "title": "summarizeRequest marks files inside node_modules as not source",
+      "status": "passed"
+    },
+    {
+      "title": "summarizeRequest returns exactly content, size and isSource",
+      "status": "passed"
+    },
+    {
+      "title": "summarizeRequest does not treat a file merely named like node_modules as a dependency",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

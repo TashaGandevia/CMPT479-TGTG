@@ -1,0 +1,116 @@
+{
+  "id": "node-restify-LH1",
+  "repo": "node-restify",
+  "function": "serverMethodFactory",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "some_fail",
+  "passed": 20,
+  "failed": 2,
+  "pending": 0,
+  "assertion_failures": 2,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when path is a number",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError \"path (string) required\" when called with no args",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when path is undefined",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError \"handler (function) required\" when only a string path is given",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when only an options object is given",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when only a RegExp is given",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) return value returns a non-empty string route name for a string path",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) return value returns a string route name for a RegExp path",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "path (string) is required",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) return value returns the custom name when opts.name is provided",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) return value returns different names for different methods on the same path",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) return value accepts opts.url as a fallback for opts.path",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) options handling does not mutate the caller-supplied options object",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) options handling overrides any method supplied in options with the factory method",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) routing behaviour registers routes for each HTTP method helper",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) routing behaviour registers a HEAD route",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) routing behaviour registers an OPTIONS route",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) routing behaviour runs multiple handlers in order",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) routing behaviour accepts nested arrays of handlers mixed with plain handlers",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) routing behaviour routes requests matching a RegExp path",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "path (string) is required",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) routing behaviour routes requests for a route registered through opts.url",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) routing behaviour prefers opts.path over opts.url",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) routing behaviour exposes path parameters to the handler",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

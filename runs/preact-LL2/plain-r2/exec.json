@@ -1,0 +1,80 @@
+{
+  "id": "preact-LL2",
+  "repo": "preact",
+  "function": "render",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.5,
+  "status": "all_pass",
+  "passed": 12,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "render wraps the vnode in a Fragment stored on parentDom._children",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render calls diff with the expected arguments on first render",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render passes existing child nodes as excess DOM nodes on first render",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render calls commitRoot with the same queues passed to diff",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render calls diff before commitRoot",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render uses the previous tree as old vnode when rendering again",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render does not pass excess DOM nodes when there is an old tree",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render ignores the old tree and flags hydration for hydrate-mode vnodes",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render uses documentElement when parentDom is the document",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render calls options._root with the vnode and parent when defined",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render calls options._root with the documentElement when given the document",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render handles a null vnode",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

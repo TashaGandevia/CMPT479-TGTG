@@ -1,0 +1,60 @@
+{
+  "id": "node-restify-LH3",
+  "repo": "node-restify",
+  "function": "xor",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "all_pass",
+  "passed": 10,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "throttle xor (via throttle options) returns false when no arguments are truthy (none set)",
+      "status": "passed"
+    },
+    {
+      "title": "throttle xor (via throttle options) returns false when all options are explicitly false",
+      "status": "passed"
+    },
+    {
+      "title": "throttle xor (via throttle options) returns true when only ip is set",
+      "status": "passed"
+    },
+    {
+      "title": "throttle xor (via throttle options) returns true when only xff is set",
+      "status": "passed"
+    },
+    {
+      "title": "throttle xor (via throttle options) returns true when only username is set",
+      "status": "passed"
+    },
+    {
+      "title": "throttle xor (via throttle options) returns true when one is true and others explicitly false",
+      "status": "passed"
+    },
+    {
+      "title": "throttle xor (via throttle options) returns false when ip and xff are both set",
+      "status": "passed"
+    },
+    {
+      "title": "throttle xor (via throttle options) returns false when ip and username are both set",
+      "status": "passed"
+    },
+    {
+      "title": "throttle xor (via throttle options) returns false when xff and username are both set",
+      "status": "passed"
+    },
+    {
+      "title": "throttle xor (via throttle options) returns false when all three are set",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

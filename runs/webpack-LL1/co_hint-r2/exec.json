@@ -1,0 +1,60 @@
+{
+  "id": "webpack-LL1",
+  "repo": "webpack",
+  "function": "processBlock",
+  "runner": "jest",
+  "exit_code": 0,
+  "runtime_s": 0.6,
+  "status": "all_pass",
+  "passed": 8,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "processBlock (via buildChunkGraph) adds all statically referenced modules to the entry chunk",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processBlock (via buildChunkGraph) traverses async blocks and creates a separate chunk",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processBlock (via buildChunkGraph) skips modules that are already available in parent chunks",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processBlock (via buildChunkGraph) handles nested async blocks",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processBlock (via buildChunkGraph) creates one chunk per async block when there are several in a module",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processBlock (via buildChunkGraph) handles circular dependencies without duplicating modules",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processBlock (via buildChunkGraph) assigns pre-order indices following the order of references",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processBlock (via buildChunkGraph) puts modules of a shared async import into the async chunk only once",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

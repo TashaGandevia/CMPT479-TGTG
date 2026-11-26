@@ -1,0 +1,75 @@
+{
+  "id": "svelte-HH3",
+  "repo": "svelte",
+  "function": "update_derived",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.6,
+  "status": "all_pass",
+  "passed": 11,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "update_derived increments a number by 1 by default and returns the old value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived adds a custom positive delta",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived supports negative delta (decrement)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived handles zero value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived handles bigint values with default delta",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived handles bigint values with custom delta",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived does not throw with bigint and numeric delta (converts delta to BigInt)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived calls the getter first, then the setter with the new value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived handles floating-point numbers",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived mixes number mixed-type: bigint throws for non-integer delta",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived returns the old value on repeated calls",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

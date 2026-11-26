@@ -1,0 +1,55 @@
+{
+  "id": "svelte-HL1",
+  "repo": "svelte",
+  "function": "increment",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.6,
+  "status": "all_pass",
+  "passed": 7,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "increment increments the value of a source by 1",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "increment increments repeatedly",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "increment works with negative numbers",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "increment works with fractional numbers",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "increment returns undefined",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "increment only changes the given source",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "increment bumps the write version of the source",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

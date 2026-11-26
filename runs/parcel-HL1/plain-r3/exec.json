@@ -1,0 +1,68 @@
+{
+  "id": "parcel-HL1",
+  "repo": "parcel",
+  "function": "traverseAll",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "all_pass",
+  "passed": 12,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "traverseAll (via remapAstLocations) visits the program node itself",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) does not throw when the program is null or undefined",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) visits parents before children, in depth-first order following VISITOR_KEYS order",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) respects the key order declared in VISITOR_KEYS rather than property order",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) visits every element of array children in order",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) skips null/undefined single children and null array elements",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) handles an empty array child",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) visits nodes of unknown type but does not descend into them",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) still traverses children of nodes that have no loc",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) still traverses children of nodes whose loc was nulled by the visitor",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) applies the visitor remapping to nested nodes",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) visits each node exactly once",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

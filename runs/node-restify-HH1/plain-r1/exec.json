@@ -1,0 +1,52 @@
+{
+  "id": "node-restify-HH1",
+  "repo": "node-restify",
+  "function": "formatJSON",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "all_pass",
+  "passed": 8,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "formatJSON should stringify an object body",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON should set Content-Length header to the byte length of the data",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON should return \"null\" when body is undefined",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON should return \"null\" when body is null",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON should stringify primitive bodies",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON should compute Content-Length in bytes for multibyte characters",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON should throw InternalServerError on circular bodies",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON should propagate errors thrown by toJSON as InternalServerError",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

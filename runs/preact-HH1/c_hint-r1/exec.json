@@ -1,0 +1,90 @@
+{
+  "id": "preact-HH1",
+  "repo": "preact",
+  "function": "render",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 14,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "compat render clears textContent when parent has no _children (undefined)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "compat render clears textContent when parent._children is null",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "compat render does not clear textContent when parent already has _children",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "compat render clears textContent before delegating to preact render",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "compat render calls preact render with vnode and parent",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "compat render calls the callback after rendering",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "compat render calls the callback without arguments",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "compat render ignores a non-function callback",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "compat render returns the vnode _component",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "compat render returns the component as set by preact render during rendering",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "compat render returns null when vnode is null",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "compat render returns null when vnode is undefined",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "compat render still renders and calls callback when vnode is null",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "compat render returns undefined when vnode has no _component",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

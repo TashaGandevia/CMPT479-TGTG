@@ -1,0 +1,17 @@
+{
+  "id": "node-restify-HH3",
+  "repo": "node-restify",
+  "function": "serveFileFromStats",
+  "group": "HH",
+  "exit_code": 0,
+  "runtime_s": 6.5,
+  "mutants": 52,
+  "killed": 43,
+  "timeout": 5,
+  "survived": 4,
+  "no_coverage": 0,
+  "errors": 0,
+  "mutation_score": 92.31,
+  "scope_ok": true,
+  "status": "scored"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "svelte-HL2",
+  "repo": "svelte",
+  "function": "ArrowFunctionExpression",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 4,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "ArrowFunctionExpression visitor delegates to visit_function with the node and context",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "ArrowFunctionExpression visitor returns undefined regardless of what visit_function returns",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "ArrowFunctionExpression visitor propagates errors thrown by visit_function",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "ArrowFunctionExpression visitor calls visit_function once per invocation",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

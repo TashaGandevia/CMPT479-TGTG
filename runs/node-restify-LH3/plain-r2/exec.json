@@ -1,0 +1,72 @@
+{
+  "id": "node-restify-LH3",
+  "repo": "node-restify",
+  "function": "xor",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "all_pass",
+  "passed": 13,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "throttle xor (via throttle options validation) throws an Error instance with the expected message",
+      "status": "passed"
+    },
+    {
+      "title": "throttle xor (via throttle options validation) exactly one truthy argument -> true (accepted) accepts only ip",
+      "status": "passed"
+    },
+    {
+      "title": "throttle xor (via throttle options validation) exactly one truthy argument -> true (accepted) accepts only xff",
+      "status": "passed"
+    },
+    {
+      "title": "throttle xor (via throttle options validation) exactly one truthy argument -> true (accepted) accepts only username",
+      "status": "passed"
+    },
+    {
+      "title": "throttle xor (via throttle options validation) exactly one truthy argument -> true (accepted) accepts one true with the others explicitly false",
+      "status": "passed"
+    },
+    {
+      "title": "throttle xor (via throttle options validation) no truthy arguments -> false (rejected) rejects when none are given",
+      "status": "passed"
+    },
+    {
+      "title": "throttle xor (via throttle options validation) no truthy arguments -> false (rejected) rejects when all are explicitly false",
+      "status": "passed"
+    },
+    {
+      "title": "throttle xor (via throttle options validation) no truthy arguments -> false (rejected) rejects when all are undefined",
+      "status": "passed"
+    },
+    {
+      "title": "throttle xor (via throttle options validation) more than one truthy argument -> false (rejected) rejects ip and xff",
+      "status": "passed"
+    },
+    {
+      "title": "throttle xor (via throttle options validation) more than one truthy argument -> false (rejected) rejects ip and username",
+      "status": "passed"
+    },
+    {
+      "title": "throttle xor (via throttle options validation) more than one truthy argument -> false (rejected) rejects xff and username",
+      "status": "passed"
+    },
+    {
+      "title": "throttle xor (via throttle options validation) more than one truthy argument -> false (rejected) rejects all three",
+      "status": "passed"
+    },
+    {
+      "title": "throttle xor (via throttle options validation) more than one truthy argument -> false (rejected) rejects two true with one false",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

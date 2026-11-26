@@ -1,0 +1,100 @@
+{
+  "id": "node-restify-LH1",
+  "repo": "node-restify",
+  "function": "serverMethodFactory",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "all_pass",
+  "passed": 20,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when called with no arguments",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when opts is a number",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when opts is a function",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when no handler is given (string path)",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when no handler is given (object opts)",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when no handler is given (RegExp path)",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) delegation to router.mount normalizes a string path into opts with method and path",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) delegation to router.mount normalizes a RegExp path",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) delegation to router.mount uses the correct HTTP method for each route function",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) delegation to router.mount accepts an options object with path and preserves extra props",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) delegation to router.mount falls back to opts.url when opts.path is missing",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) delegation to router.mount prefers opts.path over opts.url",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) delegation to router.mount does not mutate the caller-supplied options object",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) delegation to router.mount overrides any method supplied in opts with the factory method",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) delegation to router.mount returns the name of the route returned by router.mount",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) delegation to router.mount accepts multiple handlers, nested arrays, or a mix",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) real router integration returns a string route name for a mounted route",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) real router integration returns the explicit name given in opts",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) real router integration returns different names for different routes",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) real router integration serves requests through the mounted handlers",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

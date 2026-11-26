@@ -1,0 +1,116 @@
+{
+  "id": "node-restify-LL1",
+  "repo": "node-restify",
+  "function": "updateReject",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "some_fail",
+  "passed": 8,
+  "failed": 8,
+  "pending": 0,
+  "assertion_failures": 8,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "cpuUsageThrottle updateReject calls pidusage with the current process pid on creation",
+      "status": "passed"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject inserts cpu / 100 into the ewma and stores the value as _cpu",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   0.8\n- ]\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject computes _reject as (cpu - limit) / (max - limit)",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "The expression evaluated to a falsy value:\n\n  assert.ok(Math.abs(plugin._reject - 0.5) < 1e-9)\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject produces a negative _reject when cpu is below the limit",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "The expression evaluated to a falsy value:\n\n  assert.ok(plugin._reject < 0)\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject produces _reject of 1 when cpu equals max",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "The expression evaluated to a falsy value:\n\n  assert.ok(Math.abs(plugin._reject - 1) < 1e-9)\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject reschedules itself after a successful reading",
+      "status": "passed"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject stores a new timeout handle in _timeout",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "The expression evaluated to a falsy value:\n\n  assert.ok(plugin._timeout)\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject updates _timeoutDelta and _timeoutStart",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly equal:\n\nundefined !== NaN\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject has near-zero _timeoutDelta when the callback is on time",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly equal:\n\nundefined !== NaN\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject keeps polling repeatedly across intervals",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly equal:\n\n0 !== 3\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject stops polling after close()",
+      "status": "passed"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject when cpu usage cannot be determined ignores an error with no stat",
+      "status": "passed"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject when cpu usage cannot be determined ignores a null stat",
+      "status": "passed"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject when cpu usage cannot be determined ignores a stat without cpu",
+      "status": "passed"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject when cpu usage cannot be determined ignores a non-number cpu",
+      "status": "passed"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject when cpu usage cannot be determined ignores a NaN cpu",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

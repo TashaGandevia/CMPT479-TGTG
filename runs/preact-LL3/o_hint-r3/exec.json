@@ -1,0 +1,85 @@
+{
+  "id": "preact-LL3",
+  "repo": "preact",
+  "function": "_catchError",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 13,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "_catchError throws the error and resets render count when there are no parents",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError throws the error when no ancestor is an error boundary",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError handles error with getDerivedStateFromError and returns without throwing",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError calls componentDidCatch with error and errorInfo",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError passes an empty object to componentDidCatch when errorInfo is missing",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError calls both getDerivedStateFromError and componentDidCatch when both exist",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError does not treat the component as handled if it did not become dirty",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError does not start at the given vnode itself, only its parents",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError walks up to the nearest boundary and does not touch higher ones",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError skips components already processing an exception",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError replaces the error with one thrown by a boundary and passes it on to the next",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError throws the replacement error if no outer boundary handles it",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError ignores components whose constructor lacks getDerivedStateFromError",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -1,0 +1,17 @@
+{
+  "id": "webpack-HL1",
+  "repo": "webpack",
+  "function": "processExportInfo",
+  "group": "HL",
+  "exit_code": 0,
+  "runtime_s": 81.4,
+  "mutants": 32,
+  "killed": 28,
+  "timeout": 3,
+  "survived": 1,
+  "no_coverage": 0,
+  "errors": 0,
+  "mutation_score": 96.88,
+  "scope_ok": true,
+  "status": "scored"
+}

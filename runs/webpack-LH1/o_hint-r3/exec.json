@@ -1,0 +1,95 @@
+{
+  "id": "webpack-LH1",
+  "repo": "webpack",
+  "function": "create",
+  "runner": "jest",
+  "exit_code": 0,
+  "runtime_s": 0.6,
+  "status": "all_pass",
+  "passed": 15,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "webpack create (via webpack()) single configuration without callback returns a Compiler instance",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack create (via webpack()) single configuration without callback applies the given options to the compiler",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack create (via webpack()) single configuration without callback throws a validation error for invalid options",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack create (via webpack()) single configuration without callback returns a compiler even if watch is set (deprecated without callback)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack create (via webpack()) multiple configurations without callback returns a MultiCompiler instance",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack create (via webpack()) multiple configurations without callback throws a validation error if any configuration is invalid",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack create (via webpack()) multiple configurations without callback handles an empty array",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack create (via webpack()) with callback calls run and close and passes stats when watch is not set",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack create (via webpack()) with callback propagates run error to the callback",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack create (via webpack()) with callback calls watch with watchOptions when watch is true",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack create (via webpack()) with callback uses an empty object for watchOptions when none given",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack create (via webpack()) with callback returns null and passes validation error to the callback asynchronously",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack create (via webpack()) with callback returns a MultiCompiler for array options and runs it",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack create (via webpack()) with callback watches a MultiCompiler if any configuration has watch set, with per-config watchOptions",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack create (via webpack()) with callback does not watch a MultiCompiler if no configuration has watch set",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

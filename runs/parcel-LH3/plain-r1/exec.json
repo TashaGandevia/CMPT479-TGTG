@@ -1,0 +1,64 @@
+{
+  "id": "parcel-LH3",
+  "repo": "parcel",
+  "function": "findAllFilesUp",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "some_fail",
+  "passed": 9,
+  "failed": 1,
+  "pending": 0,
+  "assertion_failures": 1,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) collects files from the package root and relativizes them to the base dir",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) recurses into subdirectories",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) collects paths located above the base directory using ../",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) includes directories by default",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) excludes directories when includeDirectories is false",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) omits the leading ./ when leadingDotSlash is false",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   './index.js'\n-   'index.js'\n  ]\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) does not stat entries whose relative path is too long",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) does not descend into directories whose relative path is too long",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) returns an empty array when the root directory is empty of matches",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) rejects when reading the root directory fails",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

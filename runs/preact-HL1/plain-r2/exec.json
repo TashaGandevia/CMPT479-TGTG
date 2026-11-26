@@ -1,0 +1,80 @@
+{
+  "id": "preact-HL1",
+  "repo": "preact",
+  "function": "applyRef",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.5,
+  "status": "all_pass",
+  "passed": 12,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "applyRef sets current on an object ref",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef sets current to null on an object ref",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef calls a function ref with the value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef stores the returned cleanup function on ref._unmount",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef calls previous cleanup before calling ref again with a new value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef calls cleanup but not ref when value is null and a cleanup exists",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef does not call ref when value is undefined and a cleanup exists",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef calls ref with null when there is no cleanup function",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef sets _unmount to the (non-function) return value of ref",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef reports errors thrown by a function ref via options._catchError",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef reports errors thrown by a cleanup function and does not call ref",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef reports an error when the ref is null/undefined",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

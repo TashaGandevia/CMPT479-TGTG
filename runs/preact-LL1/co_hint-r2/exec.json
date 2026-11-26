@@ -1,0 +1,55 @@
+{
+  "id": "preact-LL1",
+  "repo": "preact",
+  "function": "initDevTools",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 1.1,
+  "status": "all_pass",
+  "passed": 7,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "initDevTools does nothing and does not throw when __PREACT_DEVTOOLS__ is not defined",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "initDevTools does nothing when __PREACT_DEVTOOLS__ is falsy",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "initDevTools calls attachPreact once when __PREACT_DEVTOOLS__ is defined",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "initDevTools passes version, options and Fragment/Component to attachPreact",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "initDevTools calls attachPreact each time initDevTools is invoked",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "initDevTools propagates errors thrown by attachPreact",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "initDevTools throws if __PREACT_DEVTOOLS__ is truthy but has no attachPreact",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

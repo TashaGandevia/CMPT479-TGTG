@@ -1,0 +1,21 @@
+{
+  "id": "parcel-HL1",
+  "condition": "plain",
+  "rep": 2,
+  "status": "ok",
+  "truncated": false,
+  "stop_reason": "end_turn",
+  "refusal_category": null,
+  "model": "claude-sonnet-5-5",
+  "response_model": "claude-sonnet-5-5",
+  "effort": "high",
+  "max_tokens": 16000,
+  "batch_id": "msgbatch_01UpE1rLUGUCBTF3X3hy24kd",
+  "custom_id": "parcel-HL1__plain__r2",
+  "submitted_at": "2026-11-26T17:21:52+00:00",
+  "collected_at": "2026-11-26T17:26:00+00:00",
+  "prompt_sha256": "1d3058c9c3721da22bf86722fa06a827d1857ccb95afb3525c3bcb514b8f28d0",
+  "input_tokens": 1209,
+  "output_tokens": 3390,
+  "code_fences": 2
+}

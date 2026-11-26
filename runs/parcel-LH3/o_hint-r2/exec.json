@@ -1,0 +1,80 @@
+{
+  "id": "parcel-LH3",
+  "repo": "parcel",
+  "function": "findAllFilesUp",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "some_fail",
+  "passed": 13,
+  "failed": 1,
+  "pending": 0,
+  "assertion_failures": 1,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) collects files in the root directory as relative paths with leading ./",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) omits the leading ./ when leadingDotSlash is false",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) recurses into subdirectories",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) includes directories by default",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) excludes directories when includeDirectories is false",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) still descends into directories when includeDirectories is false",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) does not stat or descend into entries whose relative path is too long",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) stats entries whose relative path is within the max length",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) strips extensions when the specifier has none",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) keeps extensions when includeExtension is true",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "[]",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) starts searching from the package root, not above it",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) computes paths relative to the given dir",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) returns at most two suggestions",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) returns an empty array for an empty directory",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

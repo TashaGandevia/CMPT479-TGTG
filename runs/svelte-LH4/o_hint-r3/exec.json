@@ -1,0 +1,85 @@
+{
+  "id": "svelte-LH4",
+  "repo": "svelte",
+  "function": "internal_set",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 13,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "internal_set returns the assigned value and updates source.v when value differs",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set returns the value and leaves the source untouched when value is equal",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set increments the write version when the value changes",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set records the previous value in old_values",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set does not touch old_values when value is equal",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set handles undefined and null transitions",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set treats a new object reference as a change for strict-equality sources",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set does not change for the same object reference with strict-equality sources",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set always treats objects as changed for mutable (safe_equals) sources",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set still treats equal primitives as unchanged for mutable sources",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set marks derived reactions as dirty when the value changes",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set does not mark reactions when the value is equal",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set successive sets update the value each time",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -1,0 +1,135 @@
+{
+  "id": "preact-LH3",
+  "repo": "preact",
+  "function": "createContext",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.7,
+  "status": "all_pass",
+  "passed": 23,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "createContext shape of the returned context returns a function with _id, _defaultValue, Provider and Consumer",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext shape of the returned context stores undefined default value when none provided",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext shape of the returned context Provider, _contextRef and Consumer.contextType all reference the context",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext shape of the returned context generates unique ids for each context",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext shape of the returned context increments the exported counter on each call",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext Consumer calls children with the context value and returns the result",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext Provider returns props.children",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext Provider sets up lifecycle helpers on first render",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext Provider getChildContext maps the context id to the provider instance",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext Provider does not re-initialize on subsequent renders",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext Provider keeps separate state per provider instance",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext shouldComponentUpdate forces and enqueues all subscribers when value changes",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext shouldComponentUpdate preserves existing bits on subscribers",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext shouldComponentUpdate does nothing when the value is unchanged",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext shouldComponentUpdate uses loose inequality (1 vs \"1\" is not a change)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext shouldComponentUpdate does not enqueue anything when there are no subscribers",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext shouldComponentUpdate does not return false (allows provider to update)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext shouldComponentUpdate subscribing the same component twice only enqueues it once per change",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext sub wraps the subscriber componentWillUnmount",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext sub unsubscribes on unmount and calls the original handler with component as this",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext sub works when the subscriber has no original componentWillUnmount",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext sub only removes the unmounted subscriber",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext provider componentWillUnmount clears subscriptions so later subscriber unmounts do not throw and still call the original",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

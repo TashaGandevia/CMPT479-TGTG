@@ -1,0 +1,168 @@
+{
+  "id": "node-restify-LH1",
+  "repo": "node-restify",
+  "function": "serverMethodFactory",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "some_fail",
+  "passed": 29,
+  "failed": 4,
+  "pending": 0,
+  "assertion_failures": 1,
+  "runtime_errors": 3,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when opts is undefined",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when opts is a number",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when opts is a function",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when no handler is given (string path)",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when no handler is given (object opts)",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when no handler is given (RegExp path)",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation does not call router.mount when validation fails",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws when a handler is not a function",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) mounting converts string path to opts and sets method",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) mounting passes RegExp path through as path",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) mounting uses opts.url as path when path is missing",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) mounting prefers opts.path over opts.url",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) mounting does not mutate the caller-supplied opts object",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) mounting overrides any method present in opts with the factory method",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) mounting preserves additional opts properties",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) mounting returns the route name from router.mount",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) mounting passes a chain to router.mount as second argument",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) mounting accepts multiple handlers as varargs",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "stub.firstCall.args[1].count is not a function",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) mounting accepts nested arrays of handlers",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "stub.firstCall.args[1].count is not a function",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) mounting accepts a mix of arrays and functions",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "stub.firstCall.args[1].count is not a function",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) mounting binds router via `this` (uses the server instance router)",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) HTTP methods server.get mounts with method GET",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) HTTP methods server.head mounts with method HEAD",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) HTTP methods server.post mounts with method POST",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) HTTP methods server.put mounts with method PUT",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) HTTP methods server.patch mounts with method PATCH",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) HTTP methods server.del mounts with method DELETE",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) HTTP methods server.opts mounts with method OPTIONS",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) with the real router returns the explicit route name",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) with the real router returns a non-empty string name for a string path",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) with the real router returns a non-empty string name for a RegExp path",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "path (string) is required",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) with the real router returns a name for a route registered via url",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) with the real router registers different names for different methods on same path",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

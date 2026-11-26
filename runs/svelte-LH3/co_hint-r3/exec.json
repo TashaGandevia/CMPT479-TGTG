@@ -1,0 +1,75 @@
+{
+  "id": "svelte-LH3",
+  "repo": "svelte",
+  "function": "child",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.6,
+  "status": "all_pass",
+  "passed": 11,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "child when not hydrating returns the first child of the node",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "child when not hydrating returns null when the node has no children",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "child when not hydrating does not modify the DOM or the hydrate node",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "child when not hydrating returns a text first child when is_text is true",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "child when hydrating returns the first child of hydrate_node and updates hydrate_node",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "child when hydrating uses hydrate_node rather than the node argument",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "child when hydrating creates and appends an empty text node when there is no child",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "child when hydrating creates and appends an empty text node when there is no child and is_text is true",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "child when hydrating inserts a new text node before a non-text first child when is_text is true",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "child when hydrating returns the existing text node when the first child is text and is_text is true",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "child when hydrating does not insert a text node when the first child is an element and is_text is false",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

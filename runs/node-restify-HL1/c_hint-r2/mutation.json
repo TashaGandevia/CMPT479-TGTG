@@ -1,0 +1,17 @@
+{
+  "id": "node-restify-HL1",
+  "repo": "node-restify",
+  "function": "proxyEventWhenListenerAdded",
+  "group": "HL",
+  "exit_code": 0,
+  "runtime_s": 1.6,
+  "mutants": 12,
+  "killed": 12,
+  "timeout": 0,
+  "survived": 0,
+  "no_coverage": 0,
+  "errors": 0,
+  "mutation_score": 100.0,
+  "scope_ok": true,
+  "status": "scored"
+}

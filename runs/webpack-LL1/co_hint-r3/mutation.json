@@ -1,0 +1,17 @@
+{
+  "id": "webpack-LL1",
+  "repo": "webpack",
+  "function": "processBlock",
+  "group": "LL",
+  "exit_code": 0,
+  "runtime_s": 104.9,
+  "mutants": 85,
+  "killed": 27,
+  "timeout": 17,
+  "survived": 40,
+  "no_coverage": 1,
+  "errors": 0,
+  "mutation_score": 51.76,
+  "scope_ok": true,
+  "status": "scored"
+}

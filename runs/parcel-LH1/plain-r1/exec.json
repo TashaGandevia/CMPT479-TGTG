@@ -1,0 +1,80 @@
+{
+  "id": "parcel-LH1",
+  "repo": "parcel",
+  "function": "getConfigKeyContentHash",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "some_fail",
+  "passed": 5,
+  "failed": 5,
+  "pending": 0,
+  "assertion_failures": 5,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "getConfigKeyContentHash hashes object values with hashObject",
+      "status": "passed"
+    },
+    {
+      "title": "getConfigKeyContentHash hashes primitive string values with hashString of the JSON",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ '993900ffc77563c9'\n- '7fa86191cb5433a3'\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "getConfigKeyContentHash hashes number and boolean values",
+      "status": "passed"
+    },
+    {
+      "title": "getConfigKeyContentHash returns different hashes for different values",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected \"actual\" to be strictly unequal to:\n\n'993900ffc77563c9'",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "getConfigKeyContentHash returns an empty string when the key is missing",
+      "status": "passed"
+    },
+    {
+      "title": "getConfigKeyContentHash returns an empty string when the key is null",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ '993900ffc77563c9'\n- ''\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "getConfigKeyContentHash returns an empty string when the config file does not exist",
+      "status": "passed"
+    },
+    {
+      "title": "getConfigKeyContentHash caches the hash and does not re-read the file",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ '993900ffc77563c9'\n- '19fc478ab0c5f95f'\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "getConfigKeyContentHash does not cache empty results",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ '993900ffc77563c9'\n- ''\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "getConfigKeyContentHash caches separately per config key",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

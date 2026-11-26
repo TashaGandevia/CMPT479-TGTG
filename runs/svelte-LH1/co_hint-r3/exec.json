@@ -1,0 +1,101 @@
+{
+  "id": "svelte-LH1",
+  "repo": "svelte",
+  "function": "init_array_prototype_warnings",
+  "runner": "vitest",
+  "exit_code": 1,
+  "runtime_s": 0.4,
+  "status": "some_fail",
+  "passed": 15,
+  "failed": 1,
+  "pending": 0,
+  "assertion_failures": 1,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "init_array_prototype_warnings patches the array prototype methods and registers a cleanup",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings cleanup restores the original methods",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings does not stack patches when called repeatedly",
+      "status": "failed",
+      "message": "AssertionError: expected \"indexOf\" to be called 1 times, but got 69 times\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/svelte/tgtg-tests/svelte-LH1.test.js:77:24\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:146:14\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:533:11\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:39:7)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1056:17)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)\n    at runFiles (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1262:5)\n    at startTests (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1271:3)",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "init_array_prototype_warnings indexOf returns correct results without warning when found",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings indexOf returns -1 without warning when absent",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings indexOf warns when a proxied element matches the item",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings indexOf respects from_index when looking for mismatches",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings indexOf respects from_index for the result",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings lastIndexOf returns correct results without warning when found",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings lastIndexOf returns -1 without warning when absent, including empty arrays",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings lastIndexOf warns when a proxied element matches the item",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings lastIndexOf respects from_index when looking for mismatches",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings includes returns true without warning when present",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings includes returns false without warning when absent",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings includes warns when a proxied element matches the item",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings includes respects from_index for the result",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

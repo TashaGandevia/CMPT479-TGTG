@@ -1,0 +1,80 @@
+{
+  "id": "svelte-LL2",
+  "repo": "svelte",
+  "function": "bind_current_time",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.5,
+  "status": "all_pass",
+  "passed": 12,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "bind_current_time requests an animation frame and registers a timeupdate listener",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time sets media.currentTime from the getter in the render effect",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time converts the getter value to a number",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time does not set currentTime when the value is NaN",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time calls set with currentTime on timeupdate when it changed",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time does not call set if currentTime equals the value written by the effect",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time does not re-set currentTime when the getter value equals the last known value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time keeps requesting animation frames while playing",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time does not request another frame while paused",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time raf loop reports currentTime changes via set",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time uses get as set when set is omitted",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time teardown cancels the animation frame and removes the listener",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -1,0 +1,17 @@
+{
+  "id": "prettier-HL2",
+  "repo": "prettier",
+  "function": "iterateCallArgumentsPath",
+  "group": "HL",
+  "exit_code": 0,
+  "runtime_s": 18.4,
+  "mutants": 27,
+  "killed": 27,
+  "timeout": 0,
+  "survived": 0,
+  "no_coverage": 0,
+  "errors": 0,
+  "mutation_score": 100.0,
+  "scope_ok": true,
+  "status": "scored"
+}

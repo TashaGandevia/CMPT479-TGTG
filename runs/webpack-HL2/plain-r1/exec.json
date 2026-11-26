@@ -1,0 +1,49 @@
+{
+  "id": "webpack-HL2",
+  "repo": "webpack",
+  "function": "groupByFlag",
+  "runner": "jest",
+  "exit_code": 1,
+  "runtime_s": 1.3,
+  "status": "some_fail",
+  "passed": 1,
+  "failed": 4,
+  "pending": 0,
+  "assertion_failures": 4,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "groupByFlag (via stats.toJson groupModulesByAttributes) groups modules sharing a flag into a group with the flag set to true",
+      "status": "failed",
+      "message": "Error: expect(received).toBeDefined()\n\nReceived: undefined\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-HL2.test.js:82:17)",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "groupByFlag (via stats.toJson groupModulesByAttributes) includes aggregated module group info (size) in the group",
+      "status": "failed",
+      "message": "Error: expect(received).toBeDefined()\n\nReceived: undefined\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-HL2.test.js:97:17)",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "groupByFlag (via stats.toJson groupModulesByAttributes) does not put modules without the flag into the group",
+      "status": "failed",
+      "message": "Error: expect(received).toBeDefined()\n\nReceived: undefined\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-HL2.test.js:109:17)",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "groupByFlag (via stats.toJson groupModulesByAttributes) does not create flag groups when groupModulesByAttributes is false",
+      "status": "failed",
+      "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 4\n+ Received  + 4\n\n  Array [\n-   \"./a.js\",\n-   \"./b.js\",\n-   \"./c.js\",\n-   \"./entry.js\",\n+   \"../../../../../../private/var/folders/2h/pqz6h8t92_18rss4hqbgbkwm0000gn/T/webpack-groupByFlag-VxX6Ya/a.js\",\n+   \"../../../../../../private/var/folders/2h/pqz6h8t92_18rss4hqbgbkwm0000gn/T/webpack-groupByFlag-VxX6Ya/b.js\",\n+   \"../../../../../../private/var/folders/2h/pqz6h8t92_18rss4hqbgbkwm0000gn/T/webpack-groupByFlag-VxX6Ya/c.js\",\n+   \"../../../../../../private/var/folders/2h/pqz6h8t92_18rss4hqbgbkwm0000gn/T/webpack-groupByFlag-VxX6Ya/entry.js\",\n  ]\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-HL2.test.js:126:17)",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "groupByFlag (via stats.toJson groupModulesByAttributes) does not create groups for flags that no module has",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

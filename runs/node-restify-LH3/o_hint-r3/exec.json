@@ -1,0 +1,68 @@
+{
+  "id": "node-restify-LH3",
+  "repo": "node-restify",
+  "function": "xor",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "all_pass",
+  "passed": 12,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "xor (via throttle) exactly one truthy option accepts only ip",
+      "status": "passed"
+    },
+    {
+      "title": "xor (via throttle) exactly one truthy option accepts only xff",
+      "status": "passed"
+    },
+    {
+      "title": "xor (via throttle) exactly one truthy option accepts only username",
+      "status": "passed"
+    },
+    {
+      "title": "xor (via throttle) exactly one truthy option treats explicit false values as falsy alongside one true",
+      "status": "passed"
+    },
+    {
+      "title": "xor (via throttle) exactly one truthy option accepts username true with ip and xff undefined",
+      "status": "passed"
+    },
+    {
+      "title": "xor (via throttle) no truthy options throws when none are given",
+      "status": "passed"
+    },
+    {
+      "title": "xor (via throttle) no truthy options throws when all are explicitly false",
+      "status": "passed"
+    },
+    {
+      "title": "xor (via throttle) more than one truthy option throws for ip and xff",
+      "status": "passed"
+    },
+    {
+      "title": "xor (via throttle) more than one truthy option throws for ip and username",
+      "status": "passed"
+    },
+    {
+      "title": "xor (via throttle) more than one truthy option throws for xff and username",
+      "status": "passed"
+    },
+    {
+      "title": "xor (via throttle) more than one truthy option throws when all three are true",
+      "status": "passed"
+    },
+    {
+      "title": "xor (via throttle) more than one truthy option throws when the two true options are separated by a false one",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

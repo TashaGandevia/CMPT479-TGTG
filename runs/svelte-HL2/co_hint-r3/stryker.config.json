@@ -1,0 +1,22 @@
+{
+  "testRunner": "vitest",
+  "mutate": [
+    "packages/svelte/src/compiler/phases/2-analyze/visitors/ArrowFunctionExpression.js:9-11"
+  ],
+  "disableTypeChecks": false,
+  "coverageAnalysis": "perTest",
+  "reporters": [
+    "clear-text",
+    "json"
+  ],
+  "jsonReporter": {
+    "fileName": "reports/tgtg/svelte-HL2.json"
+  },
+  "tempDirName": ".stryker-tmp",
+  "vitest": {
+    "configFile": "vitest.tgtg.config.mjs"
+  },
+  "plugins": [
+    "@stryker-mutator/vitest-runner"
+  ]
+}

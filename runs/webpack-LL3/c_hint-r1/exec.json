@@ -1,0 +1,76 @@
+{
+  "id": "webpack-LL3",
+  "repo": "webpack",
+  "function": "processQueue",
+  "runner": "jest",
+  "exit_code": 1,
+  "runtime_s": 0.5,
+  "status": "some_fail",
+  "passed": 10,
+  "failed": 1,
+  "pending": 0,
+  "assertion_failures": 1,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "processAsyncTree / processQueue calls callback immediately when items is empty",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processAsyncTree / processQueue processes items synchronously up to the concurrency limit (popping from the end)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processAsyncTree / processQueue calls callback once all items are processed synchronously",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processAsyncTree / processQueue calls callback synchronously if all items complete during the initial processQueue call... or after a tick",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processAsyncTree / processQueue never exceeds the concurrency limit",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processAsyncTree / processQueue processes items pushed by the processor",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processAsyncTree / processQueue processes pushed items synchronously pushed within processor and finishes",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processAsyncTree / processQueue passes the error to the callback and stops processing",
+      "status": "failed",
+      "message": "Error: expect(jest.fn()).toHaveBeenCalledTimes(expected)\n\nExpected number of calls: 1\nReceived number of calls: 3\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-LL3.test.js:126:21)",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "processAsyncTree / processQueue calls callback only once when multiple errors occur",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processAsyncTree / processQueue does not call callback while items are still in progress",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processAsyncTree / processQueue schedules processing of pushed items via process.nextTick when a slot is free",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

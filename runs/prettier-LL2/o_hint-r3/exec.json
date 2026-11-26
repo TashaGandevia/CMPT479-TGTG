@@ -1,0 +1,19 @@
+{
+  "id": "prettier-LL2",
+  "repo": "prettier",
+  "function": "setContentEnd",
+  "runner": "jest",
+  "exit_code": 1,
+  "runtime_s": 0.5,
+  "status": "load_error",
+  "passed": 0,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [],
+  "load_error": "  \u25cf Test suite failed to run\n\n    SyntaxError: The requested module '../src/index.js' does not provide an export named 'default'\n\n      at Runtime.linkAndEvaluateModule (node_modules/jest-runtime/build/index.js:684:5)\n",
+  "suite_error": null
+}

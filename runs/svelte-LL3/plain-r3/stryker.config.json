@@ -1,0 +1,22 @@
+{
+  "testRunner": "vitest",
+  "mutate": [
+    "packages/svelte/src/internal/client/runtime.js:686-699"
+  ],
+  "disableTypeChecks": false,
+  "coverageAnalysis": "perTest",
+  "reporters": [
+    "clear-text",
+    "json"
+  ],
+  "jsonReporter": {
+    "fileName": "reports/tgtg/svelte-LL3.json"
+  },
+  "tempDirName": ".stryker-tmp",
+  "vitest": {
+    "configFile": "vitest.tgtg.config.mjs"
+  },
+  "plugins": [
+    "@stryker-mutator/vitest-runner"
+  ]
+}

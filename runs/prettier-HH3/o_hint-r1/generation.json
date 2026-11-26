@@ -1,0 +1,21 @@
+{
+  "id": "prettier-HH3",
+  "condition": "o_hint",
+  "rep": 1,
+  "status": "ok",
+  "truncated": false,
+  "stop_reason": "end_turn",
+  "refusal_category": null,
+  "model": "claude-sonnet-5-5",
+  "response_model": "claude-sonnet-5-5",
+  "effort": "high",
+  "max_tokens": 16000,
+  "batch_id": "msgbatch_01UpE1rLUGUCBTF3X3hy24kd",
+  "custom_id": "prettier-HH3__o_hint__r1",
+  "submitted_at": "2026-11-26T17:21:52+00:00",
+  "collected_at": "2026-11-26T17:26:01+00:00",
+  "prompt_sha256": "0cbf134e71733bf6ce78ad9e0aa6b21982fc4458820912d631aab9a1f2e5b080",
+  "input_tokens": 479,
+  "output_tokens": 1384,
+  "code_fences": 2
+}

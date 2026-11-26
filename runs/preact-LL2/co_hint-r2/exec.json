@@ -1,0 +1,85 @@
+{
+  "id": "preact-LL2",
+  "repo": "preact",
+  "function": "render",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 13,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "render wraps the vnode in a Fragment stored on parentDom._children",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render calls diff with expected args on first render into an empty container",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render passes existing child nodes as excess DOM nodes and firstChild as oldDom",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render calls commitRoot with the same queues passed to diff and the new root",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render calls diff before commitRoot",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render uses the previous tree as oldVNode when re-rendering",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render does not use excess DOM nodes when re-rendering even if children exist",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render renders into document.documentElement when parentDom is document",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render calls options._root with vnode and parentDom when defined",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render passes the document.documentElement to options._root when given document",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render hydrates when vnode has the MODE_HYDRATE flag, ignoring previous tree",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render is not hydrating for vnodes without the hydrate flag",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render handles a null vnode",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

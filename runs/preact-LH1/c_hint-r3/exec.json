@@ -1,0 +1,85 @@
+{
+  "id": "preact-LH1",
+  "repo": "preact",
+  "function": "createEventProxy",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 13,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "createEventProxy (via setProperty) registers a proxy listener with the right event name and capture flag",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) uses a different proxy for capture listeners",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) calls the handler with the event and returns its result",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) marks the event with a numeric _dispatched value on first dispatch",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) gives each new event a larger _dispatched value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) passes the event through options.event when defined",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) does nothing when the element has no _listeners",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) ignores events that were dispatched before the handler was attached",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) calls the handler for already-dispatched events that started after attach",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) skips handlers attached on a bubbling ancestor during the same event",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) calls handlers attached before the event started when bubbling",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) invokes the updated handler without adding another listener",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) keeps capture and non-capture handlers separate",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

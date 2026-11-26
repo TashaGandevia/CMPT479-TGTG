@@ -1,0 +1,85 @@
+{
+  "id": "preact-LL3",
+  "repo": "preact",
+  "function": "_catchError",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 13,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "_catchError rethrows the error and resets the render count when there is no parent",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError rethrows when no ancestor has a component",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError handles error with getDerivedStateFromError and returns undefined",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError handles error with componentDidCatch and passes errorInfo",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError passes an empty object when errorInfo is not provided",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError does not treat the component as handling when it does not become dirty",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError ignores components that are not error boundaries",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError skips components already processing an exception",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError walks up to the nearest ancestor that handles the error",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError does not examine the component of the vnode passed in",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError replaces the error with one thrown by a boundary and passes it to the next",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError throws the replacement error when nobody handles it",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError calls both getDerivedStateFromError and componentDidCatch when present",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

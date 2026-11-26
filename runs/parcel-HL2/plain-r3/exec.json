@@ -1,0 +1,40 @@
+{
+  "id": "parcel-HL2",
+  "repo": "parcel",
+  "function": "usedSymbolsUpAmbiguous",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "some_fail",
+  "passed": 1,
+  "failed": 2,
+  "pending": 0,
+  "assertion_failures": 2,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "usedSymbolsUpAmbiguous (via propagateSymbols) records the resolved asset and symbol when the dependency resolves to a single asset",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    asset: 'child0',\n+   symbol: 'a'\n-   symbol: 'a$local'\n  }\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "usedSymbolsUpAmbiguous (via propagateSymbols) sets the symbol to undefined when the dependency points to multiple different assets",
+      "status": "passed"
+    },
+    {
+      "title": "usedSymbolsUpAmbiguous (via propagateSymbols) keeps the same value when propagated again with an identical resolution",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    asset: 'child0',\n+   symbol: 'a'\n-   symbol: 'a$local'\n  }\n",
+      "failure_kind": "assertion"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

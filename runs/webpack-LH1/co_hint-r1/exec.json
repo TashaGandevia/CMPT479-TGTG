@@ -1,0 +1,101 @@
+{
+  "id": "webpack-LH1",
+  "repo": "webpack",
+  "function": "create",
+  "runner": "jest",
+  "exit_code": 1,
+  "runtime_s": 0.6,
+  "status": "some_fail",
+  "passed": 15,
+  "failed": 1,
+  "pending": 0,
+  "assertion_failures": 1,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "webpack (create) without callback returns a Compiler for a single options object",
+      "status": "failed",
+      "message": "Error: expect(jest.fn()).not.toHaveBeenCalled()\n\nExpected number of calls: 0\nReceived number of calls: 1\n\n1: [Function anonymous], \"The externals-function should be defined like ({context, request}, cb) => { ... }\", \"DEP_WEBPACK_EXTERNALS_FUNCTION_PARAMETERS\"\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-LH1.test.js:27:26)\n    at Promise.finally.completed (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:1557:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:1497:10)\n    at _callCircusTest (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:1007:40)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at _runTest (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:947:3)\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:849:7\n    at _runTestsForDescribeBlock (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:862:11)\n    at _runTestsForDescribeBlock (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:857:11)\n    at _runTestsForDescribeBlock (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:857:11)\n    at run (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:761:3)\n    at runAndTransformResultsToJestFormat (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:1918:21)\n    at jestAdapter (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/runner.js:101:19)\n    at runTestInternal (/Users/tasha/Personal/CMPT479/TGTG/repos/",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "webpack (create) without callback returns a MultiCompiler for an array of options",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack (create) without callback applies the options to the created compiler",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack (create) without callback throws on invalid options",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack (create) without callback throws on invalid options inside an array",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack (create) without callback emits a deprecation when watch is set without a callback",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack (create) without callback emits a deprecation when any config in an array has watch set",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack (create) with callback calls compiler.watch with watchOptions when watch is true",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack (create) with callback defaults watchOptions to an empty object",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack (create) with callback calls MultiCompiler.watch with an array of watchOptions",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack (create) with callback runs and closes the compiler when watch is not set",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack (create) with callback passes the run error to the callback",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack (create) with callback passes the close error to the callback when run succeeds",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack (create) with callback runs a MultiCompiler when watch is not set",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack (create) with callback does not emit the watch-without-callback deprecation",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack (create) with callback reports invalid options asynchronously through the callback and returns null",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

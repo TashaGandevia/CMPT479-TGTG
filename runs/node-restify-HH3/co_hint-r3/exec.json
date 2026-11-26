@@ -1,0 +1,92 @@
+{
+  "id": "node-restify-HH3",
+  "repo": "node-restify",
+  "function": "serveFileFromStats",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "all_pass",
+  "passed": 18,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "serveFileFromStats (via serveStatic) serves an existing file with status 200 and body, then next(false)",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) sets Content-Length, Content-Type and Last-Modified headers",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) uses default maxAge of 3600 when not specified",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) uses the provided maxAge, including 0",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) appends charset to Content-Type when charSet option set",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) does not set charset when charSet option is absent",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) sets ETag header from opts.etag(stats, opts)",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) does not set ETag when opts.etag is not provided",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) does not call handledGzip for non-gzip responses",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) serves the .gz file and calls handledGzip when gzip is enabled and accepted",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) does not serve gz when it is not accepted by the client",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) works when res.handledGzip is not defined",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) calls next with a 404 error when the file does not exist",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) calls next with a 404 error when the path is a directory",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) calls next(false) without serving when connection state is close",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) calls next(false) on closed connection even when the file is missing",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) serves normally when connectionState reports a non-close state",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) serves normally when connectionState is not a function",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

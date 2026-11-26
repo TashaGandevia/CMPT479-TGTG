@@ -1,0 +1,65 @@
+{
+  "id": "svelte-HL1",
+  "repo": "svelte",
+  "function": "increment",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 9,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "increment increases the source value by 1",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "increment increments repeatedly",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "increment works with negative and fractional numbers",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "increment returns undefined",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "increment bumps the write version of the source",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "increment is readable through get()",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "increment does not affect other sources",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "increment causes dependent deriveds to recompute",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "increment follows JS \"+ 1\" semantics for non-numeric values",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

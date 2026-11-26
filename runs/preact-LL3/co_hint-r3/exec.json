@@ -1,0 +1,95 @@
+{
+  "id": "preact-LL3",
+  "repo": "preact",
+  "function": "_catchError",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.5,
+  "status": "all_pass",
+  "passed": 15,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "_catchError rethrows the error and resets render count when there is no parent",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError rethrows when no ancestor is an error boundary",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError handles error via getDerivedStateFromError and calls setState",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError returns undefined when handled",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError handles error via componentDidCatch with provided errorInfo",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError passes an empty object as errorInfo when none is given",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError does not treat a boundary as handling if component is not dirty afterwards",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError skips components that are already processing an exception",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError throws if the only boundary is processing an exception",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError starts at the parent, not the vnode itself",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError walks past vnodes without components",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError stops at the nearest handling boundary",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError forwards an error thrown by a boundary to the next boundary",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError throws the replacement error if a boundary throws and nobody handles it",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError calls both getDerivedStateFromError and componentDidCatch when both exist",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

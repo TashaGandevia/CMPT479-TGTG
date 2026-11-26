@@ -1,0 +1,64 @@
+{
+  "id": "parcel-HH1",
+  "repo": "parcel",
+  "function": "summarizeRequest",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "some_fail",
+  "passed": 5,
+  "failed": 3,
+  "pending": 0,
+  "assertion_failures": 2,
+  "runtime_errors": 1,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "summarizeRequest uses the provided code as content and its byte length as size",
+      "status": "passed"
+    },
+    {
+      "title": "summarizeRequest treats an empty string code as provided code",
+      "status": "passed"
+    },
+    {
+      "title": "summarizeRequest streams the file and uses stat size when no code is provided",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "fs.readFile is not a function",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "summarizeRequest reports isSource false for files inside node_modules",
+      "status": "passed"
+    },
+    {
+      "title": "summarizeRequest uses the realpath of the file to determine isSource",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly equal:\n\ntrue !== false\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "summarizeRequest reports isSource true when a node_modules symlink resolves to a source path",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly equal:\n\nfalse !== true\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "summarizeRequest returns only content, size and isSource",
+      "status": "passed"
+    },
+    {
+      "title": "summarizeRequest rejects if stat fails when reading from disk",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

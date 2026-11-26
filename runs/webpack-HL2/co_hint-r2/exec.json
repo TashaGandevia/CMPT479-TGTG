@@ -1,0 +1,49 @@
+{
+  "id": "webpack-HL2",
+  "repo": "webpack",
+  "function": "groupByFlag",
+  "runner": "jest",
+  "exit_code": 1,
+  "runtime_s": 0.6,
+  "status": "some_fail",
+  "passed": 1,
+  "failed": 4,
+  "pending": 0,
+  "assertion_failures": 4,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "groupByFlag (via stats.toJson groupModulesByAttributes) creates a group for modules with errors",
+      "status": "failed",
+      "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Array [\n-   \"./err1.js\",\n-   \"./err2.js\",\n+   \"../../../../../../private/var/folders/2h/pqz6h8t92_18rss4hqbgbkwm0000gn/T/webpack-groupbyflag-IENgom/err1.js\",\n+   \"../../../../../../private/var/folders/2h/pqz6h8t92_18rss4hqbgbkwm0000gn/T/webpack-groupbyflag-IENgom/err2.js\",\n  ]\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-HL2.test.js:86:24)",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "groupByFlag (via stats.toJson groupModulesByAttributes) creates a group for modules with warnings",
+      "status": "failed",
+      "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Array [\n-   \"./warn1.js\",\n-   \"./warn2.js\",\n+   \"../../../../../../private/var/folders/2h/pqz6h8t92_18rss4hqbgbkwm0000gn/T/webpack-groupbyflag-IENgom/warn1.js\",\n+   \"../../../../../../private/var/folders/2h/pqz6h8t92_18rss4hqbgbkwm0000gn/T/webpack-groupbyflag-IENgom/warn2.js\",\n  ]\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-HL2.test.js:95:24)",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "groupByFlag (via stats.toJson groupModulesByAttributes) does not put modules without the flag into the flag group",
+      "status": "failed",
+      "message": "Error: expect(received).toEqual(expected) // deep equality\n\nExpected: ArrayContaining [\"./plain1.js\", \"./plain2.js\"]\nReceived: [\"../../../../../../private/var/folders/2h/pqz6h8t92_18rss4hqbgbkwm0000gn/T/webpack-groupbyflag-IENgom/index.js\", \"../../../../../../private/var/folders/2h/pqz6h8t92_18rss4hqbgbkwm0000gn/T/webpack-groupbyflag-IENgom/plain1.js\", \"../../../../../../private/var/folders/2h/pqz6h8t92_18rss4hqbgbkwm0000gn/T/webpack-groupbyflag-IENgom/plain2.js\"]\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-HL2.test.js:111:21)",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "groupByFlag (via stats.toJson groupModulesByAttributes) includes aggregated size information from moduleGroup",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "groupByFlag (via stats.toJson groupModulesByAttributes) does not create flag groups when groupModulesByAttributes is false",
+      "status": "failed",
+      "message": "Error: expect(received).toEqual(expected) // deep equality\n\nExpected: ArrayContaining [\"./err1.js\", \"./warn1.js\"]\nReceived: [\"../../../../../../private/var/folders/2h/pqz6h8t92_18rss4hqbgbkwm0000gn/T/webpack-groupbyflag-IENgom/index.js\", \"../../../../../../private/var/folders/2h/pqz6h8t92_18rss4hqbgbkwm0000gn/T/webpack-groupbyflag-IENgom/warn1.js\", \"../../../../../../private/var/folders/2h/pqz6h8t92_18rss4hqbgbkwm0000gn/T/webpack-groupbyflag-IENgom/warn2.js\", \"../../../../../../private/var/folders/2h/pqz6h8t92_18rss4hqbgbkwm0000gn/T/webpack-groupbyflag-IENgom/err1.js\", \"../../../../../../private/var/folders/2h/pqz6h8t92_18rss4hqbgbkwm0000gn/T/webpack-groupbyflag-IENgom/err2.js\", \"../../../../../../private/var/folders/2h/pqz6h8t92_18rss4hqbgbkwm0000gn/T/webpack-groupbyflag-IENgom/plain1.js\", \"../../../../../../private/var/folders/2h/pqz6h8t92_18rss4hqbgbkwm0000gn/T/webpack-groupbyflag-IENgom/plain2.js\"]\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-HL2.test.js:130:20)",
+      "failure_kind": "assertion"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

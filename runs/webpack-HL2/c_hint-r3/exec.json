@@ -1,0 +1,50 @@
+{
+  "id": "webpack-HL2",
+  "repo": "webpack",
+  "function": "groupByFlag",
+  "runner": "jest",
+  "exit_code": 1,
+  "runtime_s": 0.6,
+  "status": "some_fail",
+  "passed": 0,
+  "failed": 5,
+  "pending": 0,
+  "assertion_failures": 5,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "groupByFlag (via groupModulesByAttributes) groups optional modules into a group flagged with optional: true",
+      "status": "failed",
+      "message": "Error: expect(received).toBeGreaterThan(expected)\n\nExpected: > 0\nReceived:   0\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-HL2.test.js:97:25)",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "groupByFlag (via groupModulesByAttributes) does not put non-optional modules into the optional group",
+      "status": "failed",
+      "message": "Error: expect(received).toBeGreaterThan(expected)\n\nExpected: > 0\nReceived:   0\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-HL2.test.js:122:25)",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "groupByFlag (via groupModulesByAttributes) reports a group size equal to the sum of its children sizes",
+      "status": "failed",
+      "message": "Error: expect(received).toBeGreaterThan(expected)\n\nExpected: > 0\nReceived:   0\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-HL2.test.js:142:25)",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "groupByFlag (via groupModulesByAttributes) groups modules with errors into a group flagged with errors: true",
+      "status": "failed",
+      "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Array [\n-   \"./bad1.js\",\n-   \"./bad2.js\",\n+   \"../../../../../../private/var/folders/2h/pqz6h8t92_18rss4hqbgbkwm0000gn/T/webpack-groupByFlag-nUtg7N/bad1.js\",\n+   \"../../../../../../private/var/folders/2h/pqz6h8t92_18rss4hqbgbkwm0000gn/T/webpack-groupByFlag-nUtg7N/bad2.js\",\n  ]\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-HL2.test.js:168:17)",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "groupByFlag (via groupModulesByAttributes) does not create attribute groups when groupModulesByAttributes is false",
+      "status": "failed",
+      "message": "Error: expect(received).toEqual(expected) // deep equality\n\nExpected: ArrayContaining [\"./opt1.js\", \"./opt2.js\", \"./a.js\"]\nReceived: [\"../../../../../../private/var/folders/2h/pqz6h8t92_18rss4hqbgbkwm0000gn/T/webpack-groupByFlag-WchrR3/index.js\", \"../../../../../../private/var/folders/2h/pqz6h8t92_18rss4hqbgbkwm0000gn/T/webpack-groupByFlag-WchrR3/a.js\", \"../../../../../../private/var/folders/2h/pqz6h8t92_18rss4hqbgbkwm0000gn/T/webpack-groupByFlag-WchrR3/opt1.js\", \"../../../../../../private/var/folders/2h/pqz6h8t92_18rss4hqbgbkwm0000gn/T/webpack-groupByFlag-WchrR3/opt2.js\"]\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-HL2.test.js:189:17)",
+      "failure_kind": "assertion"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

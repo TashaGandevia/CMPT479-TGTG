@@ -1,0 +1,21 @@
+{
+  "testRunner": "mocha",
+  "mutate": [
+    "lib/plugins/throttle.js:24-35"
+  ],
+  "disableTypeChecks": false,
+  "coverageAnalysis": "perTest",
+  "reporters": [
+    "clear-text",
+    "json"
+  ],
+  "jsonReporter": {
+    "fileName": "reports/tgtg/node-restify-LH3.json"
+  },
+  "tempDirName": ".stryker-tmp",
+  "mochaOptions": {
+    "spec": [
+      "tgtg-tests/node-restify-LH3.test.js"
+    ]
+  }
+}

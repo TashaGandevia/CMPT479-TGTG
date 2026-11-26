@@ -1,0 +1,80 @@
+{
+  "id": "preact-LL2",
+  "repo": "preact",
+  "function": "render",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.5,
+  "status": "all_pass",
+  "passed": 12,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "render stores a Fragment vnode wrapping the vnode on parentDom._children",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render calls diff with expected arguments on first render of an empty parent",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render passes existing child nodes as excess DOM nodes on first render",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render uses the previous tree as oldVNode when rendering again",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render does not reuse old tree and flags hydration when vnode has MODE_HYDRATE",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render replaces document with document.documentElement",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render invokes options._root with vnode and parentDom",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render calls options._root with documentElement when given document",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render calls commitRoot with the same queues passed to diff",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render calls commitRoot after diff",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render handles a null vnode",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render passes the parent namespaceURI to diff",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

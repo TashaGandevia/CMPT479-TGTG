@@ -1,0 +1,19 @@
+{
+  "id": "webpack-LL3",
+  "repo": "webpack",
+  "function": "processQueue",
+  "runner": "jest",
+  "exit_code": -6,
+  "runtime_s": 95.9,
+  "tests": [],
+  "passed": 0,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "load_error": null,
+  "suite_error": null,
+  "status": "crashed"
+}

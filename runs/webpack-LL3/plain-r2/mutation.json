@@ -1,0 +1,17 @@
+{
+  "id": "webpack-LL3",
+  "repo": "webpack",
+  "function": "processQueue",
+  "group": "LL",
+  "exit_code": 0,
+  "runtime_s": 90.0,
+  "mutants": 26,
+  "killed": 0,
+  "timeout": 23,
+  "survived": 3,
+  "no_coverage": 0,
+  "errors": 0,
+  "mutation_score": 88.46,
+  "scope_ok": true,
+  "status": "scored"
+}

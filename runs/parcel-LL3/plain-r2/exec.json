@@ -1,0 +1,64 @@
+{
+  "id": "parcel-LL3",
+  "repo": "parcel",
+  "function": "report",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 11,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "ReporterRunner.report calls every reporter with the event, options, logger and tracer",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner.report passes the same event object through when there are no diagnostics",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner.report sanitises diagnostics into a new event without mutating the original",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner.report catches reporter errors, records them and continues with the next reporter",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner.report records synchronous throws from reporters too",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner.report does not log reporter errors to the console for buildSuccess events",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner.report creates and ends a measurement for non-trace events",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner.report ends the measurement even when the reporter throws",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner.report does not measure trace events",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner.report does nothing when there are no reporters",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner.report runs reporters sequentially in order",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

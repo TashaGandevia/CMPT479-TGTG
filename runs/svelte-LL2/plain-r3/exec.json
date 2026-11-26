@@ -1,0 +1,95 @@
+{
+  "id": "svelte-LL2",
+  "repo": "svelte",
+  "function": "bind_current_time",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 15,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "bind_current_time requests an animation frame and listens to timeupdate on setup",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time calls set with the media currentTime when the callback runs and the value changed",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time does not call set again if currentTime did not change",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time calls set again when currentTime changes to a new value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time does not schedule another animation frame when media is paused",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time schedules another animation frame when media is playing, cancelling the previous one",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time runs the raf callback loop while playing and stops once paused",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time sets media.currentTime from get() in the render effect",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time converts the value returned by get() to a number",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time does not set media.currentTime when get() returns NaN-producing values",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time does not reassign currentTime if the value equals the last known value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time does not write back to media when the value came from the media itself",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time uses get as set when set is not provided",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time cleans up on teardown",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time teardown cancels the latest raf id",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

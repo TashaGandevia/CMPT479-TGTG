@@ -1,0 +1,17 @@
+{
+  "id": "prettier-HH1",
+  "repo": "prettier",
+  "function": "printCommentsSeparately",
+  "group": "HH",
+  "exit_code": 0,
+  "runtime_s": 4.6,
+  "mutants": 2,
+  "killed": 2,
+  "timeout": 0,
+  "survived": 0,
+  "no_coverage": 0,
+  "errors": 0,
+  "mutation_score": 100.0,
+  "scope_ok": true,
+  "status": "scored"
+}

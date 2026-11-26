@@ -1,0 +1,105 @@
+{
+  "id": "preact-LH3",
+  "repo": "preact",
+  "function": "createContext",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 17,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "createContext returns a Context function with expected static properties",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext Provider, _contextRef and Consumer.contextType all reference Context",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext generates unique ids for each context using the counter",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext stores undefined default value when none is given",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext Consumer calls children with the context value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext Provider returns props.children and sets up instance methods",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext getChildContext maps the context id to the provider instance",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext does not re-initialize on subsequent renders",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext enqueues a forced render of subscribers when value changes",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext does not enqueue renders when value is unchanged (loose equality)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext preserves existing bits when marking subscribers forced",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext sub wraps componentWillUnmount, calling the original",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext sub works when subscriber has no componentWillUnmount",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext unsubscribes a subscriber when it unmounts",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext subscribing the same component twice only enqueues it once",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext provider unmount clears subscribers so later subscriber unmount does not throw",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext separate provider instances keep independent subscriber sets",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

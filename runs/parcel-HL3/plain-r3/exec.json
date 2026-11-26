@@ -1,0 +1,60 @@
+{
+  "id": "parcel-HL3",
+  "repo": "parcel",
+  "function": "validateConfig",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "all_pass",
+  "passed": 10,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "validateConfig (image transformer) delegation to validateSchema.diagnostic calls validateSchema.diagnostic once",
+      "status": "passed"
+    },
+    {
+      "title": "validateConfig (image transformer) delegation to validateSchema.diagnostic passes data and filePath in the second argument",
+      "status": "passed"
+    },
+    {
+      "title": "validateConfig (image transformer) delegation to validateSchema.diagnostic passes the origin and message",
+      "status": "passed"
+    },
+    {
+      "title": "validateConfig (image transformer) delegation to validateSchema.diagnostic passes a schema object as the first argument",
+      "status": "passed"
+    },
+    {
+      "title": "validateConfig (image transformer) delegation to validateSchema.diagnostic propagates errors thrown by validateSchema.diagnostic",
+      "status": "passed"
+    },
+    {
+      "title": "validateConfig (image transformer) delegation to validateSchema.diagnostic returns undefined",
+      "status": "passed"
+    },
+    {
+      "title": "validateConfig (image transformer) real schema validation does not throw for an empty config object",
+      "status": "passed"
+    },
+    {
+      "title": "validateConfig (image transformer) real schema validation throws for a non-object config (string)",
+      "status": "passed"
+    },
+    {
+      "title": "validateConfig (image transformer) real schema validation throws for a non-object config (number)",
+      "status": "passed"
+    },
+    {
+      "title": "validateConfig (image transformer) real schema validation includes the error message in the thrown error",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -1,0 +1,80 @@
+{
+  "id": "preact-LL2",
+  "repo": "preact",
+  "function": "render",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 12,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "render stores a Fragment vnode wrapping the vnode on parentDom._children",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render calls diff once with the expected arguments on first render",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render passes existing DOM children as excess DOM nodes and firstChild as oldDom",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render calls commitRoot with the same queues passed to diff and the new root vnode",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render calls commitRoot after diff",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render reuses the previous tree as the old vnode when rendering again",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render ignores previous tree and passes hydrate flag when vnode has MODE_HYDRATE",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render does not hydrate when the vnode flags lack MODE_HYDRATE",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render uses document.documentElement when parentDom is document",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render invokes options._root with vnode and parentDom",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render invokes options._root with the documentElement when given document",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render handles a null vnode (unmount) using the previous tree",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

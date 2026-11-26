@@ -1,0 +1,110 @@
+{
+  "id": "svelte-LH1",
+  "repo": "svelte",
+  "function": "init_array_prototype_warnings",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 18,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "init_array_prototype_warnings patches the array prototype methods and registers a cleanup",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings cleanup restores the original methods",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings does not stack patches when called repeatedly",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings indexOf returns the index and does not warn when the item is found",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings indexOf returns -1 without warning when nothing matches",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings indexOf warns when an element is a proxy of the searched item",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings indexOf warns only once even with multiple matching proxies",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings indexOf respects from_index when checking for mismatches",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings lastIndexOf returns the last index without warning when found",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings lastIndexOf respects an explicit from_index",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings lastIndexOf returns -1 without warning when nothing matches",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings lastIndexOf warns when an element is a proxy of the searched item",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings lastIndexOf respects from_index when checking for mismatches",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings includes returns true without warning when found",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings includes keeps native NaN semantics",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings includes returns false without warning when nothing matches",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings includes warns when an element is a proxy of the searched item",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings does not warn after cleanup",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

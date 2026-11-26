@@ -1,0 +1,100 @@
+{
+  "id": "parcel-HL4",
+  "repo": "parcel",
+  "function": "mergeDependencies",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "all_pass",
+  "passed": 20,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "mergeDependencies returns undefined",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies copies other properties from b onto a",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies does not modify b",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies meta merges b.meta into a.meta, preserving a keys not in b",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies meta keeps the same a.meta object (mutates in place)",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies meta does not replace a.meta with b.meta",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies symbols merges symbols from b into a",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies symbols does nothing for symbols if a.symbols is missing",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies symbols leaves a.symbols unchanged if b.symbols is missing",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies needsStableName sets to true if b.needsStableName is true",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies needsStableName keeps true on a if b.needsStableName is false",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies needsStableName stays false if both are false",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies isEntry sets to true if b.isEntry is true",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies isEntry keeps true on a if b.isEntry is false",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies isEntry stays false if both are false",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies isOptional becomes false if b is not optional and a is optional",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies isOptional stays true if both are optional",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies isOptional stays false if a is not optional and b is optional",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies isOptional stays false if neither is optional",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies isOptional treats undefined b.isOptional as not optional",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

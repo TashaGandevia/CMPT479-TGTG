@@ -1,0 +1,72 @@
+{
+  "id": "parcel-LL1",
+  "repo": "parcel",
+  "function": "loadPluginConfig",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.7,
+  "status": "some_fail",
+  "passed": 11,
+  "failed": 1,
+  "pending": 0,
+  "assertion_failures": 1,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "loadPluginConfig returns without changing config when the plugin has no loadConfig",
+      "status": "passed"
+    },
+    {
+      "title": "loadPluginConfig stores the result of loadConfig on config.result",
+      "status": "passed"
+    },
+    {
+      "title": "loadPluginConfig awaits an async loadConfig",
+      "status": "passed"
+    },
+    {
+      "title": "loadPluginConfig sets config.result to undefined if loadConfig returns nothing",
+      "status": "passed"
+    },
+    {
+      "title": "loadPluginConfig calls loadConfig once with config, options, logger and tracer",
+      "status": "passed"
+    },
+    {
+      "title": "loadPluginConfig calls loadConfig as a method on the plugin",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- {\n-   loadConfig: [Function: loadConfig]\n- }\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "loadPluginConfig exposes option values to the plugin",
+      "status": "passed"
+    },
+    {
+      "title": "loadPluginConfig tracks accessed options in config.invalidateOnOptionChange",
+      "status": "passed"
+    },
+    {
+      "title": "loadPluginConfig does not add options to invalidateOnOptionChange if none are accessed",
+      "status": "passed"
+    },
+    {
+      "title": "loadPluginConfig wraps a synchronously thrown error in a ThrowableDiagnostic",
+      "status": "passed"
+    },
+    {
+      "title": "loadPluginConfig wraps an async rejection in a ThrowableDiagnostic",
+      "status": "passed"
+    },
+    {
+      "title": "loadPluginConfig wraps a non-Error thrown value in a ThrowableDiagnostic",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

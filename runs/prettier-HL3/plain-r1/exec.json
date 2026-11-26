@@ -1,0 +1,65 @@
+{
+  "id": "prettier-HL3",
+  "repo": "prettier",
+  "function": "validateImportExport",
+  "runner": "jest",
+  "exit_code": 0,
+  "runtime_s": 0.6,
+  "status": "all_pass",
+  "passed": 9,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "validateImportExport (via embed) returns a function for import nodes and uses the babel parser",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "validateImportExport (via embed) does not throw when all body nodes are ImportDeclaration",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "validateImportExport (via embed) does not throw for export default and named export declarations",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "validateImportExport (via embed) does not throw for an empty body",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "validateImportExport (via embed) throws with the 'import' type in the message when a node is invalid",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "validateImportExport (via embed) throws with the 'export' type in the message when a node is invalid",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "validateImportExport (via embed) throws an Error instance",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "validateImportExport (via embed) throws when the invalid node is first",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "validateImportExport (via embed) propagates the validation error through the textToDoc callback",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

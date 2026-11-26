@@ -1,0 +1,96 @@
+{
+  "id": "svelte-LH4",
+  "repo": "svelte",
+  "function": "internal_set",
+  "runner": "vitest",
+  "exit_code": 1,
+  "runtime_s": 0.4,
+  "status": "some_fail",
+  "passed": 14,
+  "failed": 1,
+  "pending": 0,
+  "assertion_failures": 1,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "internal_set returns the value passed in when it differs from the current value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set returns the value passed in when it equals the current value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set updates source.v when the value differs",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set does not touch the write version when value is equal",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set does not record old value when value is equal",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set increases the write version when value changes",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set records the previous value in old_values when not destroying an effect",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set records the value before the most recent change on repeated sets",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set treats NaN as equal to NaN (no update)",
+      "status": "failed",
+      "message": "AssertionError: expected 9 to be +0 // Object.is equality\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/svelte/tgtg-tests/svelte-LH4.test.js:72:16\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:146:14\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:533:11\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:39:7)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1056:17)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)\n    at runFiles (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1262:5)\n    at startTests (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1271:3)",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "internal_set updates when switching between objects",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set does not update for the same object with a strict-equality source",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set always updates for object values with a safe_equals (mutable) source",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set still treats primitives as equal for mutable sources",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set reruns dependent render effects after a change is flushed",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set does not rerun dependent effects when value is equal",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

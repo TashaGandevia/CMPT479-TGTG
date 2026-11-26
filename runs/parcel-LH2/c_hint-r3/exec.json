@@ -1,0 +1,60 @@
+{
+  "id": "parcel-LH2",
+  "repo": "parcel",
+  "function": "findGlobRoot",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.2,
+  "status": "all_pass",
+  "passed": 10,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "findGlobRoot (via getRootDir) returns the directory unchanged when there is no glob",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) strips the glob segment and everything after it",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) uses the first (leftmost) glob segment when there are several",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) ignores globs in the file name, only the directory is examined",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) handles brace globs in a directory segment",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) handles relative paths with a glob",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) returns an empty string when the glob is the first segment of a relative path",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) returns an empty string when the first segment after the root is a glob",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) applies the glob root before computing the common root of several files",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) falls back to process.cwd() when there are no files",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

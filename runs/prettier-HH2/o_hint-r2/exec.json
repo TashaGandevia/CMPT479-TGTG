@@ -1,0 +1,65 @@
+{
+  "id": "prettier-HH2",
+  "repo": "prettier",
+  "function": "printFlowEnumBody",
+  "runner": "jest",
+  "exit_code": 0,
+  "runtime_s": 0.8,
+  "status": "all_pass",
+  "passed": 9,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "printFlowEnumBody is exported as a function",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "printFlowEnumBody prints `of string` for explicitly typed string enums",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "printFlowEnumBody prints `of number` for explicitly typed number enums",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "printFlowEnumBody prints `of boolean` for explicitly typed boolean enums",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "printFlowEnumBody always prints `of symbol` for symbol enums",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "printFlowEnumBody does not print an `of` clause when the type is implicit",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "printFlowEnumBody does not print an `of` clause for implicit defaulted members",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "printFlowEnumBody prints unknown members (`...`) in the body",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "printFlowEnumBody works for declared enums with explicit type",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

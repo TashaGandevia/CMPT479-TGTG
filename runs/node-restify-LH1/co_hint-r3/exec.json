@@ -1,0 +1,136 @@
+{
+  "id": "node-restify-LH1",
+  "repo": "node-restify",
+  "function": "serverMethodFactory",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "all_pass",
+  "passed": 29,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when opts is undefined",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when opts is a number",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when opts is a function",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when no handler is given (string path)",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when no handler is given (object opts)",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when no handler is given (RegExp path)",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) delegation to router.mount returns the name of the mounted route",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) delegation to router.mount calls mount once with `this` router",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) delegation to router.mount converts a string path into opts with path and method",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) delegation to router.mount converts a RegExp path into opts",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) delegation to router.mount passes through object opts properties",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) delegation to router.mount does not mutate the caller-supplied opts object",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) delegation to router.mount falls back to opts.url when opts.path is missing",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) delegation to router.mount prefers opts.path over opts.url",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) delegation to router.mount overrides a method given in opts with the factory method",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) delegation to router.mount passes a chain as second argument to mount",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) delegation to router.mount accepts multiple handlers",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) delegation to router.mount accepts nested arrays of handlers",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) delegation to router.mount does not call mount when validation fails",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) delegation to router.mount server.get mounts with method GET",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) delegation to router.mount server.post mounts with method POST",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) delegation to router.mount server.put mounts with method PUT",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) delegation to router.mount server.patch mounts with method PATCH",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) delegation to router.mount server.del mounts with method DELETE",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) delegation to router.mount server.head mounts with method HEAD",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) delegation to router.mount server.opts mounts with method OPTIONS",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) with the real router returns a string route name",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) with the real router uses the supplied route name",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) with the real router returns different names for different routes",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

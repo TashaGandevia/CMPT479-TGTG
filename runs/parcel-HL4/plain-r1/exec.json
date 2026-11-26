@@ -1,0 +1,104 @@
+{
+  "id": "parcel-HL4",
+  "repo": "parcel",
+  "function": "mergeDependencies",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "all_pass",
+  "passed": 21,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "mergeDependencies returns undefined and mutates only the first argument",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies copies other properties from b onto a",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies keeps properties of a that are not present in b",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies merges meta, with b values overriding a values",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies keeps the same meta object on a (merges in place)",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies merges symbols from b into a, overriding same keys",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies does not modify a.symbols when b has no symbols",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies does not create symbols on a when a has none",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies does not overwrite a.symbols with b.symbols",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies does not copy meta/symbols/flags by reference assignment from b",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies needsStableName becomes true if b.needsStableName is true",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies needsStableName stays true if a is true and b is false",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies needsStableName stays false if both are false",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies isEntry becomes true if b.isEntry is true",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies isEntry stays true if a is true and b is false",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies isEntry stays false if both are false",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies isOptional stays true only when both are optional",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies isOptional becomes false if a is optional but b is not",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies isOptional stays false if a is not optional but b is",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies isOptional stays false if neither is optional",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies isOptional becomes false if b.isOptional is undefined",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

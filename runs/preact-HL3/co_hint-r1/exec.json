@@ -1,0 +1,65 @@
+{
+  "id": "preact-HL3",
+  "repo": "preact",
+  "function": "startTransition",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.5,
+  "status": "all_pass",
+  "passed": 9,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "startTransition invokes the callback exactly once",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "startTransition invokes the callback synchronously",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "startTransition calls the callback with no arguments",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "startTransition returns undefined regardless of callback return value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "startTransition propagates errors thrown by the callback",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "startTransition throws a TypeError when callback is not a function",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "startTransition supports nested transitions in order",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "startTransition runs each call independently",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "startTransition does not defer state updates made inside the callback",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

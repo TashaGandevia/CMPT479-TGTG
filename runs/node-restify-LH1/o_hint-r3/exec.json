@@ -1,0 +1,116 @@
+{
+  "id": "node-restify-LH1",
+  "repo": "node-restify",
+  "function": "serverMethodFactory",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "some_fail",
+  "passed": 20,
+  "failed": 2,
+  "pending": 0,
+  "assertion_failures": 2,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when opts is undefined",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when opts is a number",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when opts is a function",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when no handler is given (string path)",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when no handler is given (object opts)",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when no handler is given (RegExp path)",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) return value returns the route name as a string for a string path",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) return value returns the custom name when provided in opts",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) return value accepts a RegExp path",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "path (string) is required",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) return value accepts opts with url instead of path",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) arguments passed to router.mount returns route.name from router.mount",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) arguments passed to router.mount wraps string path into opts with path and method",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) arguments passed to router.mount wraps RegExp path into opts",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) arguments passed to router.mount sets the correct HTTP method for each route method",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) arguments passed to router.mount overrides a method specified in opts",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) arguments passed to router.mount uses url as path when path is missing",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) arguments passed to router.mount prefers path over url",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) arguments passed to router.mount does not mutate the caller-supplied opts object",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) arguments passed to router.mount passes a chain as the second argument to mount",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) handler invocation (integration) runs variadic and nested-array handlers in order",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) handler invocation (integration) routes using url property in opts",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) handler invocation (integration) routes using a RegExp path",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "path (string) is required",
+      "failure_kind": "assertion"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -1,0 +1,80 @@
+{
+  "id": "node-restify-HH3",
+  "repo": "node-restify",
+  "function": "serveFileFromStats",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "all_pass",
+  "passed": 15,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "static plugin: serveFileFromStats (via serveStatic) serves an existing file with 200, headers and body",
+      "status": "passed"
+    },
+    {
+      "title": "static plugin: serveFileFromStats (via serveStatic) uses default maxAge of 3600 when not specified",
+      "status": "passed"
+    },
+    {
+      "title": "static plugin: serveFileFromStats (via serveStatic) uses provided maxAge",
+      "status": "passed"
+    },
+    {
+      "title": "static plugin: serveFileFromStats (via serveStatic) respects maxAge of 0 (not replaced by default)",
+      "status": "passed"
+    },
+    {
+      "title": "static plugin: serveFileFromStats (via serveStatic) appends charset to Content-Type when charSet set",
+      "status": "passed"
+    },
+    {
+      "title": "static plugin: serveFileFromStats (via serveStatic) does not append charset when charSet not set",
+      "status": "passed"
+    },
+    {
+      "title": "static plugin: serveFileFromStats (via serveStatic) sets ETag from opts.etag when provided",
+      "status": "passed"
+    },
+    {
+      "title": "static plugin: serveFileFromStats (via serveStatic) does not set ETag when opts.etag is absent",
+      "status": "passed"
+    },
+    {
+      "title": "static plugin: serveFileFromStats (via serveStatic) calls next with a 404 error when file does not exist",
+      "status": "passed"
+    },
+    {
+      "title": "static plugin: serveFileFromStats (via serveStatic) calls next with a 404 error when path is a directory",
+      "status": "passed"
+    },
+    {
+      "title": "static plugin: serveFileFromStats (via serveStatic) calls next(false) without serving if connection is closed",
+      "status": "passed"
+    },
+    {
+      "title": "static plugin: serveFileFromStats (via serveStatic) does not bail when connectionState is not \"close\"",
+      "status": "passed"
+    },
+    {
+      "title": "static plugin: serveFileFromStats (via serveStatic) serves the .gz file when gzip enabled and accepted",
+      "status": "passed"
+    },
+    {
+      "title": "static plugin: serveFileFromStats (via serveStatic) serves gzip without error when res.handledGzip is missing",
+      "status": "passed"
+    },
+    {
+      "title": "static plugin: serveFileFromStats (via serveStatic) serves the plain file and skips handledGzip when gzip not accepted",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

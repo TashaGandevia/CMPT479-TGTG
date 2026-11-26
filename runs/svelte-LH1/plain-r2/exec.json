@@ -1,0 +1,105 @@
+{
+  "id": "svelte-LH1",
+  "repo": "svelte",
+  "function": "init_array_prototype_warnings",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 17,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "init_array_prototype_warnings patches the array prototype methods and registers a cleanup function",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings cleanup restores the original methods",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings does not stack patches when called multiple times",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings indexOf returns the index and does not warn when the item is found",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings indexOf returns -1 and does not warn when item is genuinely missing",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings indexOf warns when a proxied value in the array matches the item",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings indexOf respects from_index when searching for mismatches",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings indexOf warns only once per call",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings lastIndexOf returns the index and does not warn when found",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings lastIndexOf returns -1 without warning when item is genuinely missing",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings lastIndexOf warns when a proxied value matches the item",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings lastIndexOf respects from_index",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings lastIndexOf does not warn when mismatching element is after from_index",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings includes returns true and does not warn when found",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings includes returns false without warning when genuinely missing",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings includes warns when a proxied value matches the item",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings includes still finds NaN like the original",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

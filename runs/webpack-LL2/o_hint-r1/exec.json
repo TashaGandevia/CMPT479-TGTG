@@ -1,0 +1,71 @@
+{
+  "id": "webpack-LL2",
+  "repo": "webpack",
+  "function": "processQueue",
+  "runner": "jest",
+  "exit_code": 1,
+  "runtime_s": 0.6,
+  "status": "some_fail",
+  "passed": 9,
+  "failed": 1,
+  "pending": 0,
+  "assertion_failures": 1,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "buildChunkGraph processQueue connects modules to the chunk and the entry module to the entrypoint",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "buildChunkGraph processQueue assigns pre-order indices in depth-first order",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "buildChunkGraph processQueue assigns post-order indices with dependencies before dependents",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "buildChunkGraph processQueue sets chunk group order indices consistent with the module graph",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "buildChunkGraph processQueue assigns unique, contiguous indices to every module",
+      "status": "failed",
+      "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 3\n+ Received  + 3\n\n  Array [\n    0,\n+   null,\n+   null,\n+   null,\n    1,\n    2,\n    3,\n-   4,\n-   5,\n-   6,\n  ]\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-LL2.test.js:146:15)",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "buildChunkGraph processQueue terminates on circular dependencies and visits each module once",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "buildChunkGraph processQueue places async modules into a separate chunk",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "buildChunkGraph processQueue skips modules already available from parent chunk in async chunks",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "buildChunkGraph processQueue handles multiple entries sharing a module",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "buildChunkGraph processQueue handles a module that is both a dependency and an entry of another chunk",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

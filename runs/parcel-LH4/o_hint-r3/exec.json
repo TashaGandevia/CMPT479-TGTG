@@ -1,0 +1,64 @@
+{
+  "id": "parcel-LH4",
+  "repo": "parcel",
+  "function": "createClientPipeTransport",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "some_fail",
+  "passed": 9,
+  "failed": 1,
+  "pending": 0,
+  "assertion_failures": 1,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "createClientPipeTransport (via createServer) resolves with an object exposing a close function",
+      "status": "passed"
+    },
+    {
+      "title": "createClientPipeTransport (via createServer) accepts client connections on the given pipe",
+      "status": "passed"
+    },
+    {
+      "title": "createClientPipeTransport (via createServer) calls setup with a message connection for each client connection",
+      "status": "passed"
+    },
+    {
+      "title": "createClientPipeTransport (via createServer) listens on the connection so requests get responses",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly equal:\n\nundefined !== 5\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "createClientPipeTransport (via createServer) responds with an error for unknown methods",
+      "status": "passed"
+    },
+    {
+      "title": "createClientPipeTransport (via createServer) rejects when the pipe cannot be listened on",
+      "status": "passed"
+    },
+    {
+      "title": "createClientPipeTransport (via createServer) rejects when the pipe is already in use",
+      "status": "passed"
+    },
+    {
+      "title": "createClientPipeTransport (via createServer) close() resolves and stops accepting connections",
+      "status": "passed"
+    },
+    {
+      "title": "createClientPipeTransport (via createServer) close() resolves after clients disconnect",
+      "status": "passed"
+    },
+    {
+      "title": "createClientPipeTransport (via createServer) close() rejects when the server is already closed",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

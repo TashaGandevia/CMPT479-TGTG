@@ -1,0 +1,25 @@
+{
+  "testRunner": "jest",
+  "mutate": [
+    "lib/util/processAsyncTree.js:51-63"
+  ],
+  "disableTypeChecks": false,
+  "coverageAnalysis": "perTest",
+  "reporters": [
+    "clear-text",
+    "json"
+  ],
+  "jsonReporter": {
+    "fileName": "reports/tgtg/webpack-LL3.json"
+  },
+  "tempDirName": ".stryker-tmp",
+  "jest": {
+    "configFile": "jest.config.js",
+    "config": {
+      "testMatch": [
+        "<rootDir>/tgtg-tests/webpack-LL3.test.js"
+      ]
+    }
+  },
+  "concurrency": 2
+}

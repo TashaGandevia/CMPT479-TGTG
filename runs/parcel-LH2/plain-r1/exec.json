@@ -1,0 +1,76 @@
+{
+  "id": "parcel-LH2",
+  "repo": "parcel",
+  "function": "findGlobRoot",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.2,
+  "status": "all_pass",
+  "passed": 14,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "findGlobRoot (via getRootDir) returns the directory unchanged when it contains no glob",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) strips a trailing globstar directory",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) strips a trailing single-star directory",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) strips everything from the first glob segment onward",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) uses the earliest glob segment when several are present",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) treats brace patterns as globs",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) treats bracket patterns as globs",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) does not consider the file name, only the directory",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) returns an empty string when the first segment of a relative dir is a glob",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) returns the empty root portion when the glob is right after the root",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) applies the glob root before computing the common directory",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) computes the common root of globbed paths from different branches",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) computes the common root of several globbed paths",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) falls back to process.cwd() when no files are given",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

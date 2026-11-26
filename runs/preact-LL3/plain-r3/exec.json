@@ -1,0 +1,85 @@
+{
+  "id": "preact-LL3",
+  "repo": "preact",
+  "function": "_catchError",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 13,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "_catchError rethrows the error and resets render count when there are no parents",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError rethrows when no ancestor has a component",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError does not consider the component of the vnode itself, only parents",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError handles error via getDerivedStateFromError",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError handles error via componentDidCatch and passes errorInfo",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError passes an empty object as errorInfo when not provided",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError calls both getDerivedStateFromError and componentDidCatch when both exist",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError continues to the next ancestor when component is not marked dirty",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError rethrows when no component handles the error",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError skips components that are already processing an exception",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError replaces the error with one thrown by a boundary and passes it up",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError throws the latest error if a boundary throws and nobody handles it",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError does not call further ancestors once the error is handled",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

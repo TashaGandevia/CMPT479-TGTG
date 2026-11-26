@@ -1,0 +1,152 @@
+```js
+import assert from 'assert';
+import AssetGraph from '../packages/core/core/src/AssetGraph.js';
+import {propagateSymbols} from '../packages/core/core/src/SymbolPropagation.js';
+
+const env = {
+  context: 'browser',
+  isLibrary: false,
+  shouldScopeHoist: true,
+  sourceType: 'module',
+};
+
+function makeAsset(id, filePath, symbols) {
+  return {
+    id,
+    filePath,
+    type: 'js',
+    symbols,
+    sideEffects: true,
+    meta: {},
+    env,
+    bundleBehavior: null,
+    isBundleSplittable: true,
+    uniqueKey: null,
+    query: null,
+    pipeline: null,
+  };
+}
+
+function makeDep(id, specifier, symbols, extra = {}) {
+  return {
+    id,
+    specifier,
+    specifierType: 'esm',
+    priority: 0,
+    bundleBehavior: null,
+    needsStableName: false,
+    isOptional: false,
+    isEntry: false,
+    loc: undefined,
+    env,
+    meta: {},
+    sourceAssetId: undefined,
+    sourcePath: undefined,
+    sourceAssetType: 'js',
+    symbols,
+    pipeline: null,
+    ...extra,
+  };
+}
+
+function depNode(value) {
+  return {
+    id: value.id,
+    type: 'dependency',
+    value,
+    deferred: false,
+    excluded: false,
+    usedSymbolsDown: new Set(),
+    usedSymbolsUp: new Map(),
+    usedSymbolsUpDirtyDown: true,
+    usedSymbolsUpDirtyUp: true,
+    usedSymbolsDownDirty: true,
+  };
+}
+
+function assetNode(value) {
+  return {
+    id: value.id,
+    type: 'asset',
+    value,
+    usedSymbols: new Set(),
+    hasDeferred: false,
+    usedSymbolsDownDirty: true,
+    usedSymbolsUpDirty: true,
+    requested: false,
+  };
+}
+
+function groupNode(id, filePath) {
+  return {
+    id,
+    type: 'asset_group',
+    value: {filePath, env, query: null, pipeline: null, isURL: false},
+    deferred: false,
+    usedSymbolsDownDirty: true,
+  };
+}
+
+// Builds: entryDep -> entryGroup -> entry(asset) -> dep(foo) -> group -> assets
+function buildGraph(targetAssets) {
+  const graph = new AssetGraph();
+  const add = node => graph.addNodeByContentKey(node.id, node);
+
+  const root = add({id: '@@root', type: 'root', value: null});
+  graph.setRootNodeId(root);
+
+  const entryDepValue = makeDep('entry-dep', './entry.js', undefined, {
+    isEntry: true,
+  });
+  const entryDep = depNode(entryDepValue);
+  const entryGroup = groupNode('entry-group', 'entry.js');
+  const entry = assetNode(
+    makeAsset('entry-asset', 'entry.js', new Map()),
+  );
+
+  const importDepValue = makeDep(
+    'import-dep',
+    './target.js',
+    new Map([['foo', {local: '$entry$import$foo', loc: null, isWeak: false}]]),
+    {sourceAssetId: 'entry-asset', sourcePath: 'entry.js'},
+  );
+  const importDep = depNode(importDepValue);
+  const targetGroup = groupNode('target-group', 'target.js');
+
+  const ids = {
+    entryDep: add(entryDep),
+    entryGroup: add(entryGroup),
+    entry: add(entry),
+    importDep: add(importDep),
+    targetGroup: add(targetGroup),
+  };
+
+  graph.addEdge(root, ids.entryDep);
+  graph.addEdge(ids.entryDep, ids.entryGroup);
+  graph.addEdge(ids.entryGroup, ids.entry);
+  graph.addEdge(ids.entry, ids.importDep);
+  graph.addEdge(ids.importDep, ids.targetGroup);
+
+  const changed = new Set(['entry-asset']);
+  for (const value of targetAssets) {
+    const node = assetNode(value);
+    const id = add(node);
+    graph.addEdge(ids.targetGroup, id);
+    changed.add(value.id);
+  }
+
+  return {graph, importDep, changed};
+}
+
+function run(graph, changed) {
+  return propagateSymbols({
+    options: {projectRoot: '/', mode: 'production'},
+    assetGraph: graph,
+    changedAssetsPropagation: changed,
+    assetGroupsWithRemovedParents: new Set(),
+    previousErrors: undefined,
+  });
+}
+
+describe('usedSymbolsUpAmbiguous (via propagateSymbols)', () => {
+  it('resolves a symbol to the single asset that exports it', () => {

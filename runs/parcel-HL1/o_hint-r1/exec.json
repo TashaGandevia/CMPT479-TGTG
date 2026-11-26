@@ -1,0 +1,76 @@
+{
+  "id": "parcel-HL1",
+  "repo": "parcel",
+  "function": "traverseAll",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "all_pass",
+  "passed": 14,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "traverseAll (via remapAstLocations) does nothing when the program is null/undefined",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) visits the root node itself",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) visits nodes in pre-order (parent before children)",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) traverses array children in order and keys in VISITOR_KEYS order",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) skips null/undefined children and array holes without throwing",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) visits nodes of unknown types but does not descend into them",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) only follows keys listed in VISITOR_KEYS",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) still traverses children of nodes that have no loc",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) does not look up nodes whose loc has no start",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) passes start line and column of each node to findClosestMapping",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) applies the visitor to every node, remapping locations",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) sets loc to null for nodes without a mapping and keeps traversing",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) sets loc to null when the mapping has no original position",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) handles a large, deeply nested tree",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

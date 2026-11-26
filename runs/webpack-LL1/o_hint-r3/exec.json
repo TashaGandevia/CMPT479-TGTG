@@ -1,0 +1,70 @@
+{
+  "id": "webpack-LL1",
+  "repo": "webpack",
+  "function": "processBlock",
+  "runner": "jest",
+  "exit_code": 0,
+  "runtime_s": 0.6,
+  "status": "all_pass",
+  "passed": 10,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "buildChunkGraph processBlock adds all statically referenced modules to the entry chunk",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "buildChunkGraph processBlock creates a separate chunk for modules behind an async block",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "buildChunkGraph processBlock skips modules already available from the parent chunk in async chunks",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "buildChunkGraph processBlock places a module used only in an async chunk into that chunk",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "buildChunkGraph processBlock traverses nested async blocks",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "buildChunkGraph processBlock handles multiple async blocks in one module",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "buildChunkGraph processBlock handles circular dependencies without looping",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "buildChunkGraph processBlock does not include modules from inactive (dead) connections",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "buildChunkGraph processBlock assigns pre-order indices in the order of imports",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "buildChunkGraph processBlock assigns async chunk groups as children of the parent group",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

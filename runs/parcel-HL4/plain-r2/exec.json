@@ -1,0 +1,108 @@
+{
+  "id": "parcel-HL4",
+  "repo": "parcel",
+  "function": "mergeDependencies",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "all_pass",
+  "passed": 22,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "mergeDependencies returns undefined",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies copies other properties from b onto a",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies does not mutate b",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies meta merges b.meta into a.meta, with b winning on conflicts",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies meta mutates the existing a.meta object rather than replacing it",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies meta leaves a.meta unchanged when b.meta is empty",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies symbols merges symbols from b into a",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies symbols overrides a symbol with the same key using the value from b",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies symbols keeps a.symbols when b has no symbols",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies symbols does not create symbols on a when a has none",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies symbols mutates the existing a.symbols map",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies needsStableName sets a.needsStableName to true if b.needsStableName is true",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies needsStableName keeps a.needsStableName true if b.needsStableName is false",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies needsStableName stays false if both are false",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies isEntry sets a.isEntry to true if b.isEntry is true",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies isEntry keeps a.isEntry true if b.isEntry is false",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies isEntry stays false if both are false",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies isOptional stays optional only if both are optional",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies isOptional becomes non-optional if b is not optional",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies isOptional stays non-optional if a is not optional and b is optional",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies isOptional stays non-optional if neither is optional",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies isOptional treats undefined isOptional on b as not optional",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

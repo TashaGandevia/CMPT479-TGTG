@@ -1,0 +1,60 @@
+{
+  "id": "parcel-HH1",
+  "repo": "parcel",
+  "function": "summarizeRequest",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "some_fail",
+  "passed": 4,
+  "failed": 3,
+  "pending": 0,
+  "assertion_failures": 2,
+  "runtime_errors": 1,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "summarizeRequest uses provided code as content and computes its byte size without reading the file",
+      "status": "passed"
+    },
+    {
+      "title": "summarizeRequest reads the file from disk when no code is provided",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "fs.stat is not a function",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "summarizeRequest marks a regular project file as source",
+      "status": "passed"
+    },
+    {
+      "title": "summarizeRequest does not mark files inside node_modules as source",
+      "status": "passed"
+    },
+    {
+      "title": "summarizeRequest does not mark files as source when the real path differs (symlink)",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly equal:\n\ntrue !== false\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "summarizeRequest returns only content, size and isSource",
+      "status": "passed"
+    },
+    {
+      "title": "summarizeRequest rejects when the file cannot be read",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "The input did not match the regular expression /ENOENT/. Input:\n\n'TypeError: fs.stat is not a function'\n",
+      "failure_kind": "assertion"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

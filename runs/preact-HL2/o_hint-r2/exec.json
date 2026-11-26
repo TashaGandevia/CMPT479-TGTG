@@ -1,0 +1,100 @@
+{
+  "id": "preact-HL2",
+  "repo": "preact",
+  "function": "setStyle",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 16,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "setStyle (via setProperty with name \"style\") assigns regular style properties directly on the style object",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setStyle (via setProperty with name \"style\") uses style.setProperty for custom properties (keys starting with \"-\")",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setStyle (via setProperty with name \"style\") uses style.setProperty for vendor-prefixed dashed keys too",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setStyle (via setProperty with name \"style\") sets a regular property to empty string when value is null",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setStyle (via setProperty with name \"style\") sets a regular property to empty string when value is undefined",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setStyle (via setProperty with name \"style\") passes empty string to setProperty for custom property with null value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setStyle (via setProperty with name \"style\") passes empty string to setProperty for custom property with undefined value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setStyle (via setProperty with name \"style\") clears regular properties that are removed from the old style object",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setStyle (via setProperty with name \"style\") clears custom properties that are removed from the old style object",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setStyle (via setProperty with name \"style\") clears all old properties when new value is null",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setStyle (via setProperty with name \"style\") updates a changed value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setStyle (via setProperty with name \"style\") does not touch properties whose values are unchanged",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setStyle (via setProperty with name \"style\") does not re-set unchanged custom properties",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setStyle (via setProperty with name \"style\") handles mixed regular and custom properties in one update",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setStyle (via setProperty with name \"style\") resets cssText when old value was a string and applies new object values",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setStyle (via setProperty with name \"style\") sets cssText when value is a string and does not use setStyle",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

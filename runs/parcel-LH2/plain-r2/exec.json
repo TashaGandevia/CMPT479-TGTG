@@ -1,0 +1,84 @@
+{
+  "id": "parcel-LH2",
+  "repo": "parcel",
+  "function": "findGlobRoot",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.2,
+  "status": "some_fail",
+  "passed": 14,
+  "failed": 1,
+  "pending": 0,
+  "assertion_failures": 1,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "findGlobRoot (via getRootDir) leaves a directory without glob characters unchanged",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) cuts the directory at a single * segment",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) cuts the directory at a ** segment",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) ignores glob characters in the file name",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) cuts at the first glob segment when there are several",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) handles brace patterns",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) handles ? patterns",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly equal:\n\n'/a/dir?' !== '/a'\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) handles character class patterns",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) handles a glob in a relative path",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) returns an empty string when the first relative segment is a glob",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) returns an empty string when the glob is directly under the root",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) uses the glob root when computing the common dir of several files",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) computes the common dir of files with different globs",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) falls back to the filesystem root when only the root is shared",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) returns process.cwd() when there are no files",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

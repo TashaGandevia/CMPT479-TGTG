@@ -1,0 +1,64 @@
+{
+  "id": "parcel-LL2",
+  "repo": "parcel",
+  "function": "registerCoreWithSerializer",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "all_pass",
+  "passed": 11,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "registerCoreWithSerializer is a function",
+      "status": "passed"
+    },
+    {
+      "title": "registerCoreWithSerializer does not throw when called",
+      "status": "passed"
+    },
+    {
+      "title": "registerCoreWithSerializer is idempotent: calling it repeatedly does not throw",
+      "status": "passed"
+    },
+    {
+      "title": "registerCoreWithSerializer returns undefined",
+      "status": "passed"
+    },
+    {
+      "title": "registerCoreWithSerializer does not register unrelated classes",
+      "status": "passed"
+    },
+    {
+      "title": "registerCoreWithSerializer registered classes registers AssetGraph with the serializer",
+      "status": "passed"
+    },
+    {
+      "title": "registerCoreWithSerializer registered classes registers Config with the serializer",
+      "status": "passed"
+    },
+    {
+      "title": "registerCoreWithSerializer registered classes registers BundleGraph with the serializer",
+      "status": "passed"
+    },
+    {
+      "title": "registerCoreWithSerializer registered classes registers Graph with the serializer",
+      "status": "passed"
+    },
+    {
+      "title": "registerCoreWithSerializer registered classes registers ParcelConfig with the serializer",
+      "status": "passed"
+    },
+    {
+      "title": "registerCoreWithSerializer registered classes registers RequestGraph with the serializer",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

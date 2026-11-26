@@ -1,0 +1,80 @@
+{
+  "id": "node-restify-LL1",
+  "repo": "node-restify",
+  "function": "updateReject",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "some_fail",
+  "passed": 5,
+  "failed": 5,
+  "pending": 0,
+  "assertion_failures": 5,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "cpuUsageThrottle updateReject should call pidusage with the current process pid on creation",
+      "status": "passed"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject should update _cpu and _reject on valid stats",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'undefined'\n- 'number'\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject should yield a negative _reject when cpu is below the limit",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "The expression evaluated to a falsy value:\n\n  assert.ok(plugin._cpu < LIMIT)\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject should reschedule itself after a successful stat",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "The expression evaluated to a falsy value:\n\n  assert.ok(plugin._timeout)\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject should reschedule and keep state when pidusage errors",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "The expression evaluated to a falsy value:\n\n  assert.ok(plugin._timeout)\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject should ignore stats with a non-numeric cpu",
+      "status": "passed"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject should ignore stats with NaN cpu and still reschedule",
+      "status": "passed"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject should ignore a missing stat",
+      "status": "passed"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject should compute _timeoutDelta and update _timeoutStart",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly equal:\n\nundefined !== NaN\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject should not change _timeoutDelta when stats are invalid",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

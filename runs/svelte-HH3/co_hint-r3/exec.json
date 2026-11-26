@@ -1,0 +1,65 @@
+{
+  "id": "svelte-HH3",
+  "repo": "svelte",
+  "function": "update_derived",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.7,
+  "status": "all_pass",
+  "passed": 9,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "update_derived returns the old value and sets value + 1 by default",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived supports negative delta",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived supports arbitrary delta",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived handles bigint values by converting delta to bigint",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived handles bigint with custom delta",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived works with a stateful derived getter/setter",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived throws a TypeError when mixing bigint value with non-integer delta",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived does not set value if reading throws",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived concatenates for string values (value + number)",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

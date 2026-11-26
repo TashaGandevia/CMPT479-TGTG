@@ -1,0 +1,19 @@
+{
+  "id": "preact-HH1",
+  "repo": "preact",
+  "function": "render",
+  "runner": "vitest",
+  "exit_code": 1,
+  "runtime_s": 0.5,
+  "status": "load_error",
+  "passed": 0,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [],
+  "load_error": "Cannot access '__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED' before initialization",
+  "suite_error": null
+}

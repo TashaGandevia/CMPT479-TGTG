@@ -36,7 +36,9 @@ try {
         message: String(err && err.message).slice(0, 2000),
     }));
 } catch (err) {
-    // Syntax errors and bad requires land here, so the file never loaded
-    result.loadError = `${err.name}: ${err.message}`.slice(0, 2000);
+    // Syntax errors and bad requires land here, so the file never loaded.
+    // Some loaders throw a plain string instead of an Error, so keep whatever was thrown
+    const text = err instanceof Error ? `${err.name}: ${err.message}` : String(err);
+    result.loadError = text.slice(0, 2000);
     finish();
 }

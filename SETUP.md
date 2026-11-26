@@ -163,3 +163,58 @@ Once the pilot passes, the rest of the work runs through `pipeline/`. See [`pipe
 - **All 6 reconstructed commits are correct.** Every repo matches above 98% of the paper's functions. The lowest is parcel at 98.5%, and the small gaps are functions that shifted by a line or two.
 - **All 96 sampled functions match exactly (96/96).** The sample and the commits are consistent with the original analysis, so no functions need to be swapped.
 - **Method:** last commit before the 3 March 2026 analysis timestamp, verified by file:line matching against `functions.csv`.
+
+## Extra setup for stage 4 and Stryker (Nov 26)
+
+**prettier:** create `repos/prettier/jest.tgtg.config.mjs` so tests run with the same Jest runner as Stryker (`pipeline/repos.json` points to it):
+
+```js
+import base from "./jest.config.js";
+
+export default {
+  ...base,
+  runner: "jest-runner",
+  testEnvironment: "@stryker-mutator/jest-runner/jest-env/node",
+  setupFiles: [],
+  snapshotSerializers: [],
+};
+```
+
+**parcel:** the native Rust module doesn't compile at our commit (`a7cad94` is mid-refactor upstream), so install the prebuilt one into `node_modules` without changing `package.json` or `yarn.lock`. From `repos/parcel`:
+
+```bash
+mkdir -p ../../results/parcel-native node_modules/@parcel/rust-darwin-arm64
+npm pack @parcel/rust-darwin-arm64@2.16.3 --pack-destination ../../results/parcel-native
+tar -xzf ../../results/parcel-native/parcel-rust-darwin-arm64-2.16.3.tgz -C node_modules/@parcel/rust-darwin-arm64 --strip-components=1
+rm -f node_modules/.cache/@babel/register/.babel.*.json   # clear any cached "Cannot find module" from earlier runs
+```
+
+Check: `node -e "require('@parcel/babel-register'); require('./packages/core/core/src/Dependency.js'); console.log('loaded ok')"` prints `loaded ok`. On an Intel Mac, use `@parcel/rust-darwin-x64` instead.
+
+**preact:** `dist/` is never built, so `repos/preact/vitest.tgtg.config.mjs` maps preact's package names to `src/` (the same aliases as preact's own `vitest.config.mjs`). Both `run_tests.py` and `run_stryker.py` use this file:
+
+```js
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.dirname(fileURLToPath(import.meta.url));
+const at = (p) => path.join(root, p);
+
+export default {
+	resolve: {
+		alias: [
+			{ find: /^preact$/, replacement: at("src/index.js") },
+			{ find: /^preact\/hooks$/, replacement: at("hooks/src/index.js") },
+			{ find: /^preact\/compat$/, replacement: at("compat/src/index.js") },
+			{ find: /^preact\/test-utils$/, replacement: at("test-utils/src/index.js") },
+			{ find: /^preact\/debug$/, replacement: at("debug/src/index.js") },
+			{ find: /^preact\/devtools$/, replacement: at("devtools/src/index.js") },
+			{ find: /^preact\/jsx-runtime$/, replacement: at("jsx-runtime/src/index.js") },
+		],
+	},
+	test: {
+		include: ["tgtg-tests/**/*.test.js"],
+		environment: "node",
+	},
+};
+```

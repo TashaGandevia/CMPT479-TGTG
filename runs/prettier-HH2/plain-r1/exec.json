@@ -1,0 +1,80 @@
+{
+  "id": "prettier-HH2",
+  "repo": "prettier",
+  "function": "printFlowEnumBody",
+  "runner": "jest",
+  "exit_code": 0,
+  "runtime_s": 1.1,
+  "status": "all_pass",
+  "passed": 12,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "printFlowEnumBody is exported as a function",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "printFlowEnumBody does not print an `of` clause for an implicit-type string enum",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "printFlowEnumBody does not print an `of` clause for a plain enum without members' types",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "printFlowEnumBody prints `of string` for an explicit string enum",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "printFlowEnumBody prints `of number` for an explicit number enum",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "printFlowEnumBody prints `of boolean` for an explicit boolean enum",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "printFlowEnumBody always prints `of symbol` for a symbol enum",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "printFlowEnumBody prints an empty body with an explicit type",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "printFlowEnumBody prints an empty body without explicit type",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "printFlowEnumBody prints unknown members marker",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "printFlowEnumBody works for exported enums",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "printFlowEnumBody is idempotent",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -1,0 +1,75 @@
+{
+  "id": "preact-LL2",
+  "repo": "preact",
+  "function": "render",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.7,
+  "status": "all_pass",
+  "passed": 11,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "render wraps the vnode in a Fragment stored on parentDom._children",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render calls diff once with the expected arguments for a first render into an empty parent",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render passes existing child nodes as excess DOM children on first render",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render reuses the previous tree on subsequent renders",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render ignores the previous tree and sets the hydrating flag in hydrate mode",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render does not treat a null vnode as hydrating",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render uses document.documentElement when rendering into document",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render calls options._root with the vnode and parent when defined",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render calls options._root with documentElement when rendering to document",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render commits the root with the same queues given to diff",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render calls commitRoot after diff",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

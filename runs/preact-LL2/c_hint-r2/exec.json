@@ -1,0 +1,85 @@
+{
+  "id": "preact-LL2",
+  "repo": "preact",
+  "function": "render",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.5,
+  "status": "all_pass",
+  "passed": 13,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "render stores a Fragment wrapping the vnode on parentDom._children",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render calls diff with expected arguments on first render of an empty container",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render passes existing child nodes as excessDomChildren on first render",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render reuses the previous tree when rendering again into the same container",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render ignores the old tree and flags hydration when vnode has MODE_HYDRATE",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render does not hydrate when the vnode has no hydrate flag",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render handles a null vnode",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render renders into document.documentElement when parentDom is document",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render calls options._root with vnode and parentDom before diffing",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render passes the replaced documentElement to options._root for document",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render does not throw when options._root is not set",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render flushes effects with commitRoot after diff using the same queues",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render uses fresh queues for each render call",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -1,0 +1,50 @@
+{
+  "id": "prettier-HL3",
+  "repo": "prettier",
+  "function": "validateImportExport",
+  "runner": "jest",
+  "exit_code": 0,
+  "runtime_s": 0.5,
+  "status": "all_pass",
+  "passed": 6,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "validateImportExport via embed passes a callback as __onHtmlBindingRoot with babel parser for import",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "validateImportExport via embed does not throw when all nodes are import/export declarations",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "validateImportExport via embed does not throw for an empty body",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "validateImportExport via embed throws with 'import' in the message for invalid nodes in an import",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "validateImportExport via embed throws with 'export' in the message for invalid nodes in an export",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "validateImportExport via embed throws if a single node is not an allowed type",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

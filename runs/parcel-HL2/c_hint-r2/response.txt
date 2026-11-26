@@ -1,0 +1,51 @@
+```js
+import assert from 'assert';
+import AssetGraph from '../packages/core/core/src/AssetGraph.js';
+import {propagateSymbols} from '../packages/core/core/src/SymbolPropagation.js';
+
+const ENTRY_KEY = 'entry-asset';
+const ROOT_KEY = '@@root';
+
+function makeAsset(id, filePath, symbols, sideEffects) {
+  return {
+    id,
+    filePath,
+    symbols,
+    sideEffects,
+    type: 'js',
+    bundleBehavior: null,
+    isBundleSplittable: true,
+    meta: {},
+    env: {},
+  };
+}
+
+function makeAssetNode(asset) {
+  return {
+    id: asset.id,
+    type: 'asset',
+    value: asset,
+    usedSymbols: new Set(),
+    usedSymbolsDownDirty: true,
+    usedSymbolsUpDirty: true,
+    requested: true,
+  };
+}
+
+function makeGroupNode(id, filePath) {
+  return {
+    id,
+    type: 'asset_group',
+    value: {filePath, env: {}},
+    usedSymbolsDownDirty: true,
+    usedSymbolsUpDirty: true,
+  };
+}
+
+function makeDepNode(id, dep) {
+  return {
+    id,
+    type: 'dependency',
+    value: dep,
+    deferred: false,
+    excluded:

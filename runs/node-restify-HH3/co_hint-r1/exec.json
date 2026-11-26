@@ -1,0 +1,76 @@
+{
+  "id": "node-restify-HH3",
+  "repo": "node-restify",
+  "function": "serveFileFromStats",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "all_pass",
+  "passed": 14,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "serveFileFromStats (via serveStatic) calls next(false) without serving when connection is closed",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) serves normally when connectionState is not \"close\"",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) passes ResourceNotFoundError when file does not exist",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) passes ResourceNotFoundError when path is a directory",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) serves an existing file with proper headers and body",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) uses custom maxAge, including 0",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) appends charset to Content-Type when charSet option set",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) sets ETag header when etag option is provided",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) does not set ETag when etag option is absent",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) serves .gz file and calls handledGzip when gzip enabled",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) does not call handledGzip for non-gzip serving",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) serves gzip without error when res.handledGzip is absent",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) falls back to uncompressed file when .gz is missing",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) serves a fixed file when options.file is given",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

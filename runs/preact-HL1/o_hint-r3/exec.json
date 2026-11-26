@@ -1,0 +1,95 @@
+{
+  "id": "preact-HL1",
+  "repo": "preact",
+  "function": "applyRef",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.5,
+  "status": "all_pass",
+  "passed": 15,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "applyRef sets current on object refs",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef sets current to null on object refs",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef calls function refs with the value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef stores the cleanup function returned by a function ref",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef stores undefined when function ref returns nothing",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef calls function ref with null when no cleanup exists",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef calls function ref with undefined when no cleanup exists",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef calls the previous cleanup and then the ref again for a non-null value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef calls the cleanup but not the ref when value is null",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef calls the cleanup but not the ref when value is undefined",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef does not treat a non-function _unmount as cleanup",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef reports errors thrown by function refs via options._catchError",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef reports errors thrown by the cleanup and does not call the ref",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef reports errors when the ref is not assignable (null ref)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef reports errors when assigning current throws",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

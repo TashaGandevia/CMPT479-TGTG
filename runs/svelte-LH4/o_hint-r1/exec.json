@@ -1,0 +1,100 @@
+{
+  "id": "svelte-LH4",
+  "repo": "svelte",
+  "function": "internal_set",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 16,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "internal_set updates the value of the source when it differs",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set returns the value that was passed in when changed",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set returns the passed value even when the source is considered equal",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set does not bump the write version when the value is equal",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set does not record old value when the value is equal",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set bumps the write version when the value changes",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set write version keeps increasing across successive changes",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set records the previous value in old_values",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set records the most recent previous value on repeated sets",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set treats a different object reference as a change for strict equality sources",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set does not change when the same object reference is set on a strict source",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set treats NaN as a change on a strict equality source (NaN !== NaN)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set treats the same object as changed for mutable (safe_equals) sources",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set does not change a mutable source when primitives are equal",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set works with state() created sources",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set can set null and undefined values",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -1,0 +1,80 @@
+{
+  "id": "preact-HH2",
+  "repo": "preact",
+  "function": "invokeOrReturn",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.7,
+  "status": "all_pass",
+  "passed": 12,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "invokeOrReturn (via useState) returns a non-function initial state as-is",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "invokeOrReturn (via useState) returns falsy non-function initial values unchanged",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "invokeOrReturn (via useState) invokes a function initial state and uses its return value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "invokeOrReturn (via useState) calls function initial state with undefined as argument",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "invokeOrReturn (via useState) does not call lazy initial function again on rerender",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "invokeOrReturn (via useState) setter with a non-function value sets that value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "invokeOrReturn (via useState) setter with an object value returns the same reference",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "invokeOrReturn (via useState) setter with null / 0 / false / empty string sets those values",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "invokeOrReturn (via useState) setter with a function calls it with the current state",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "invokeOrReturn (via useState) uses the function return value as new state, without invoking it further",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "invokeOrReturn (via useState) functional updates chain on the latest state",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "invokeOrReturn (via useState) function updater can return undefined",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -1,0 +1,52 @@
+{
+  "id": "parcel-LL1",
+  "repo": "parcel",
+  "function": "loadPluginConfig",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "all_pass",
+  "passed": 8,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "loadPluginConfig returns without changing the config when the plugin has no loadConfig",
+      "status": "passed"
+    },
+    {
+      "title": "loadPluginConfig stores the value returned by loadConfig in config.result",
+      "status": "passed"
+    },
+    {
+      "title": "loadPluginConfig awaits an async loadConfig",
+      "status": "passed"
+    },
+    {
+      "title": "loadPluginConfig passes config, options, logger and tracer to loadConfig",
+      "status": "passed"
+    },
+    {
+      "title": "loadPluginConfig records accessed options in config.invalidateOnOptionChange",
+      "status": "passed"
+    },
+    {
+      "title": "loadPluginConfig does not record options that were not accessed",
+      "status": "passed"
+    },
+    {
+      "title": "loadPluginConfig wraps a synchronous error in a ThrowableDiagnostic with the plugin origin",
+      "status": "passed"
+    },
+    {
+      "title": "loadPluginConfig wraps a rejected promise in a ThrowableDiagnostic",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

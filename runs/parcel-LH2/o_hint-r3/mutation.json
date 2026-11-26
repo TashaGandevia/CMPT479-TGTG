@@ -1,0 +1,17 @@
+{
+  "id": "parcel-LH2",
+  "repo": "parcel",
+  "function": "findGlobRoot",
+  "group": "LH",
+  "exit_code": 0,
+  "runtime_s": 2.7,
+  "mutants": 11,
+  "killed": 11,
+  "timeout": 0,
+  "survived": 0,
+  "no_coverage": 0,
+  "errors": 0,
+  "mutation_score": 100.0,
+  "scope_ok": true,
+  "status": "scored"
+}

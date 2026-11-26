@@ -1,0 +1,91 @@
+```js
+import assert from 'assert';
+import {propagateSymbols} from '../packages/core/core/src/SymbolPropagation.js';
+import AssetGraph from '../packages/core/core/src/AssetGraph.js';
+
+const ENV = {
+  context: 'browser',
+  engines: {},
+  includeNodeModules: true,
+  outputFormat: 'esmodule',
+  sourceType: 'module',
+  isLibrary: false,
+  shouldOptimize: false,
+  shouldScopeHoist: true,
+  sourceMap: null,
+  loc: null,
+};
+
+const LIB_ASSET_ID = 'lib-asset';
+
+function assetNode(id, symbols) {
+  return {
+    id,
+    type: 'asset',
+    value: {
+      id,
+      filePath: id + '.js',
+      type: 'js',
+      env: ENV,
+      symbols,
+      sideEffects: true,
+      isBundleSplittable: true,
+      meta: {},
+      bundleBehavior: null,
+    },
+    usedSymbols: new Set(),
+    hasDeferred: false,
+    usedSymbolsDownDirty: true,
+    usedSymbolsUpDirty: true,
+  };
+}
+
+function groupNode(id) {
+  return {
+    id,
+    type: 'asset_group',
+    value: {filePath: id + '.js', env: ENV, side_effects: true},
+    deferred: false,
+    usedSymbolsDownDirty: true,
+  };
+}
+
+function depNode(id, value) {
+  return {
+    id,
+    type: 'dependency',
+    value: {
+      id,
+      specifier: id,
+      specifierType: 'esm',
+      priority: 'sync',
+      env: ENV,
+      meta: {},
+      isOptional: false,
+      needsStableName: false,
+      bundleBehavior: null,
+      ...value,
+    },
+    deferred: false,
+    excluded: false,
+    usedSymbolsDown: new Set(),
+    usedSymbolsUp: new Map(),
+    usedSymbolsDownDirty: true,
+    usedSymbolsUpDirtyDown: true,
+    usedSymbolsUpDirtyUp: true,
+  };
+}
+
+// root -> entryDep -> entryGroup -> entryAsset -> libDep -> libGroup -> libAsset
+// entryAsset imports `foo` from libAsset.
+function build(oldUsedSymbolsUp) {
+  let graph = new AssetGraph();
+
+  let entryDep = depNode('entry-dep', {
+    isEntry: true,
+    sourceAssetId: null,
+    symbols: null,
+  });
+  let entryGroup = groupNode('entry-group');
+  let entryAsset = assetNode('entry-asset', new Map());
+  let libDep = depNode('lib-dep', {

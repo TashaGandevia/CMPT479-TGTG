@@ -1,0 +1,90 @@
+{
+  "id": "preact-HH3",
+  "repo": "preact",
+  "function": "updateHookState",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.5,
+  "status": "all_pass",
+  "passed": 14,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "updateHookState (via useReducer / useState) returns true when the component has no hooks list",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) returns true when there are no pending values and props are the same",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) returns true and commits the value when a pending value differs",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) returns false when the pending value equals the current value and props are the same",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) returns true when props changed even if the pending value is unchanged",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) processes all hooks and returns true if any one changed",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) returns false when several hooks have pending values that are all unchanged",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) works through useState",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) works with functional updates through useState",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) with a previous shouldComponentUpdate delegates to it with the same arguments and context",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) with a previous shouldComponentUpdate returns true if previous returns false but hook state requires update",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) with a previous shouldComponentUpdate returns true if previous returns true even when hook state does not require update",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) with a previous shouldComponentUpdate returns false if both previous and hook state say no update",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) with a previous shouldComponentUpdate does not call previous when component has no hooks list",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -1,0 +1,72 @@
+{
+  "id": "webpack-LL3",
+  "repo": "webpack",
+  "function": "processQueue",
+  "runner": "jest",
+  "exit_code": 1,
+  "runtime_s": 0.9,
+  "status": "some_fail",
+  "passed": 8,
+  "failed": 2,
+  "pending": 0,
+  "assertion_failures": 2,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "processAsyncTree / processQueue calls callback immediately when there are no items",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processAsyncTree / processQueue processes items synchronously up to the concurrency limit",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processAsyncTree / processQueue pops items from the end of the queue (LIFO order)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processAsyncTree / processQueue calls callback once when all items finish synchronously",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processAsyncTree / processQueue calls callback synchronously if processors complete... only after tick",
+      "status": "failed",
+      "message": "Error: expect(jest.fn()).not.toHaveBeenCalled()\n\nExpected number of calls: 0\nReceived number of calls: 1\n\n1: called with 0 arguments\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-LL3.test.js:62:24)\n    at Promise.finally.completed (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:1557:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:1497:10)\n    at _callCircusTest (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:1007:40)\n    at _runTest (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:947:3)\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:849:7\n    at _runTestsForDescribeBlock (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:862:11)\n    at _runTestsForDescribeBlock (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:857:11)\n    at run (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:761:3)\n    at runAndTransformResultsToJestFormat (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:1918:21)\n    at jestAdapter (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/runner.js:101:19)\n    at runTestInternal (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-runner/build/index.js:275:16)\n    at runTest (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-runner/build/index.js:343:7)",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "processAsyncTree / processQueue processes items pushed by the processor",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processAsyncTree / processQueue does not finish while processing is still pending",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processAsyncTree / processQueue starts queued items after a running one completes",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processAsyncTree / processQueue calls callback with error and stops processing further",
+      "status": "failed",
+      "message": "Error: expect(jest.fn()).toHaveBeenCalledTimes(expected)\n\nExpected number of calls: 1\nReceived number of calls: 3\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-LL3.test.js:138:21)",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "processAsyncTree / processQueue does not call callback twice after an error",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

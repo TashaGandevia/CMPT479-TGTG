@@ -1,0 +1,17 @@
+{
+  "id": "webpack-LH1",
+  "repo": "webpack",
+  "function": "create",
+  "group": "LH",
+  "exit_code": 0,
+  "runtime_s": 103.1,
+  "mutants": 23,
+  "killed": 14,
+  "timeout": 4,
+  "survived": 2,
+  "no_coverage": 2,
+  "errors": 1,
+  "mutation_score": 81.82,
+  "scope_ok": true,
+  "status": "scored"
+}
