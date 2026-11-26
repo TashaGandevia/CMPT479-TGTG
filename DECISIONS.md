@@ -59,7 +59,7 @@ These came out of the proposal and the pilot. Nobody objected, so they're consid
 |---|---|---|
 | Colin | A | Within the timeframe given, commercial models are not only easier to test, but significantly more accessible and relatable for the audience of the paper |
 | Tasha | A with B as a stretch | Two models would be better for comparisons but it's also a lot more work with such a tight timeline |
-| Gurleen | | |
+| Gurleen | A | I think one model keeps the comparison between conditions clean. A second model would double the runs, and with our timeline that's a lot. It could be future work |
 
 **Agreed choice:** A
 
@@ -86,7 +86,7 @@ These came out of the proposal and the pilot. Nobody objected, so they're consid
 |---|---|---|
 | Colin | 3 repeats, fixed token limit, same for every condition | The proposal is realistic and is a solid enough consistent benchmark to get what we want |
 | Tasha | 3 repeats, fixed token limit, same for every condition | Allows for us to see any outliers and rerun as needed with three tests |
-| Gurleen | | |
+| Gurleen | 3 repeats, fixed token limit, same for every condition | Three repeats match the proposal and let us spot outliers without the extra cost of five. Using the same settings for every condition keeps the comparison fair |
 
 **Agreed choice:** 3 repeats per function per condition, the same settings for every condition, model default sampling (no temperature).
 
@@ -114,7 +114,7 @@ so nothing is saved and they're sent again in the next batch. How many is report
 |---|---|---|
 | Colin | Whatever is necessary for the context to be processable/compilable | While this may introduce bias, many instances of code assistance does NOT require full repository access, and this is especially an issue for models that cost and scale for code viewing such as Claude. Tradeoff is of course that this introduces bias. But we also have to take into account that if we are to use commercial models, that this is an inherent limitation |
 | Tasha | C, with a per-repo setup line from the pilot (module system, test framework, how-to import | Identical for all three conditions and doesn't bias anything |
-| Gurleen | | |
+| Gurleen | C | I think C gives the model enough to write a test that can run, and it's the same in every condition, so it doesn't favour the hints. Unexported helpers may lower execution success, but that's a known limitation |
 
 **Agreed choice:** C. Colin's "whatever is needed to compile" fits C.
 
@@ -143,7 +143,7 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 |---|---|---|
 | Colin | A (default), B (fallback) | When possible, this should be assumed by default. The developer has a responsibility to provide some level of context to the LLM, and this encompasses the earlier question of viewability of the LLM |
 | Tasha | A. Shared context and not a hint.| Prevent bias or favouring for the guided condition. |
-| Gurleen | | |
+| Gurleen | | || Gurleen | A | The entry point is shared context, so it goes in all four conditions. Without it, failures would mostly show how well the model guesses how to reach the function |
 
 **Agreed choice:** A: Name the entry point in the prompt.
 
@@ -177,7 +177,7 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 |---|---|---|
 | Colin | B | We want predictability. The purpose of the hint is to identify meaningful areas of improvement, so we want to keep dimensions which are important |
 | Tasha | B, threshold < 0.5, max 3 dimensions | Doesn't arbitrarily drop important dimensions (like Observability for `pauseStream`). We can match the generic prompt to the average hint length |
-| Gurleen | | |
+| Gurleen | B, threshold < 0.5, max 3 | It's an automatic rule that's easy to explain, so nobody has to hand-pick hints per function |
 
 **Agreed choice:** B, with a floor.
 
@@ -206,7 +206,7 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 |---|---|---|
 | Colin | A | If we can do this, probably should for the sake of the project's scope |
 | Tasha | A, all 96 functions | Gives a clean three-way comparison, and Stryker time (~2 h) makes the extra runs manageable |
-| Gurleen | | |
+| Gurleen | A | Every function gets the same setup, which is simpler than splitting it by group |
 
 **Agreed choice:** A
 
@@ -222,7 +222,7 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 |---|---|---|
 | Colin | A | It's simpler to implement and also assumes less for RQ2 because each experiment only gets one attempt. Less variables to consider for bias, and prompts are often most important first time |
 | Tasha | A, one shot | Keeps RQ2 clean, since execution success reflects the prompt alone and not a repair step |
-| Gurleen | | |
+| Gurleen | A | One call per test is simpler and faster to run, and there's no repair loop to build |
 
 **Agreed choice:** A
 
@@ -239,7 +239,7 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 |---|---|---|
 | Colin | A | Most realistic estimate here that assumes the least bias and also is still easy to implement. B is cherry-picking, and C can end up being potentially misleading |
 | Tasha | A, average over passing runs, and report how many of the 3 passed | Uses all the data and matches the proposal, without the stats problems of treating runs separately |
-| Gurleen | | |
+| Gurleen | A | Averaging is the simplest way to combine 3 runs and it's easy to explain |
 
 **Agreed choice:** A: mean mutation score over the passing runs, plus how many of the 3 runs passed.
 
@@ -258,7 +258,7 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 |---|---|---|
 | Colin | A | We don't have the luxury to switch to a more universal version especially if it adds extra time for something that already passes on every pilot |
 | Tasha | A, stay on Node 26 | All 6 pilots already pass on it. We'll record the version and tag environment-caused errors |
-| Gurleen | | |
+| Gurleen | A | The pilots already pass on Node 26, so switching would just cost time |
 
 **Agreed choice:** A: stay on Node 26.
 
@@ -278,7 +278,7 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 |---|---|---|
 | Colin | A | Typescript applications compile to JS code regardless. Still, this may be worth considering later down in the line, but we are strapped for time |
 | Tasha | A, JavaScript only | Already sampled and verified, and adding TypeScript repos this close to the deadline is too risky. We can mention it as future work |
-| Gurleen | | |
+| Gurleen | A | Skipping TypeScript saves time, and it can be future work |
 
 **Agreed choice:** A, JavaScript only. Decided by the team without the instructor's input, given the deadline. TypeScript repos are mentioned as future work.
 
@@ -298,7 +298,7 @@ A suite that passed stage 4 but fails Stryker's first run (`dry_run_failed`, usu
 |---|---|---|
 | Colin | | |
 | Tasha | A | Already how `run_stryker.py --all` works and matches "passing suite" in the comparison rule. B is future work |
-| Gurleen | | |
+| Gurleen | A | It's the simplest option, since only suites that pass get scored, and the script already does that |
 
 **Agreed choice:** A: only `all_pass` suites are mutation-tested.
 
@@ -319,7 +319,7 @@ A suite that passed stage 4 but fails Stryker's first run (`dry_run_failed`, usu
 |---|---|---|
 | Colin | | |
 | Tasha | One generic prompt per group, also guided − generic, Holm | Matches each group's hint length; guided − generic is the whole point of the generic condition; Holm keeps chance results out |
-| Gurleen | | |
+| Gurleen | One generic prompt per group, also guided − generic, Holm | I think one generic text per group is simple to set up, and Holm is a standard fix that's easy to apply |
 
 **Agreed choice:**
 - **Generic prompt length:** one generic text per CTS group, within 15% of that group's mean hint length (checked by `build_prompts.py --dry-run`).
@@ -353,7 +353,7 @@ A suite that passed stage 4 but fails Stryker's first run (`dry_run_failed`, usu
 |---|---|---|
 | Colin | | |
 | Tasha | | |
-| Gurleen | | |
+| Gurleen | A + ii | The same sentence for every function is easy to build and check, with no writing per function |
 
 **Agreed choice:** A + ii (Nov 25).
 - **Hint text:** the same barrier sentence for every function that's low on that dimension (the original C and O sentences from `pipeline/hints.py`).
@@ -390,7 +390,7 @@ A suite that passed stage 4 but fails Stryker's first run (`dry_run_failed`, usu
 |---|---|--|
 | Colin | | |
 | Tasha | Wilcoxon set, two-sided, Holm per RQ | Simple paired tests that match `analyze.py`; each test maps to one RQ |
-| Gurleen | | |
+| Gurleen | Wilcoxon set, two-sided, Holm per RQ | Wilcoxon is a simple test, and one group of tests per RQ is easy to follow |
 
 **Agreed choice:** the Wilcoxon set (Nov 26).
 
