@@ -3,7 +3,7 @@
 This file tracks the methodology decisions for TGTG. The goal is to lock everything in **before** we generate any tests, so the results can't influence our choices (and so we can point to this file if anyone asks).
 
 Decisions are frozen when the prompts are committed and generation starts (planned **November 26th**).
-Until then, #1, #3 and #11 are **Tentative** and #13 and #14 are **Proposed**. All are open to objections.
+Until then, #1, #3, #11, and #13 are **Tentative** and #14 is **Proposed**. All are open to objections.
 
 > **Scope change (Nov 25):** after discussing with Dr. Alimadadi, the study now looks only at **controllability (C) and observability (O)**: hints about C, about O, and about both. The sample, conditions and analysis changed; see **#0**. Sections the redesign replaced are marked **Archived** and kept for the record.
 
@@ -326,7 +326,7 @@ A suite that passed stage 4 but fails Stryker's first run (`dry_run_failed`, usu
 - **Correction:** Holm within each RQ. For RQ1 that's the 12 main tests (8 Wilcoxon, 4 Mann–Whitney). Per-repo, leave-one-repo-out and weighted checks are robustness checks and aren't corrected.
 
 ## 13. Prompt conditions and hint content
-### Status: Proposed
+### Status: Tentative
 
 | Condition | "Testing notes" section |
 |---|---|
@@ -354,7 +354,13 @@ A suite that passed stage 4 but fails Stryker's first run (`dry_run_failed`, usu
 | Tasha | | |
 | Gurleen | | |
 
-**Agreed choice:**
+**Agreed choice:** A + ii (Nov 25).
+- **Hint text:** the same barrier sentence for every function that's low on that dimension (the original C and O sentences from `pipeline/hints.py`).
+- **No barrier:** "No major controllability barriers were found." (and the same for observability).
+- **C+O:** one intro line, a bullet per barrier the function has, then one "none found" line for the other dimension (e.g. "No major observability barriers were found.").
+- **Length:** reported by `hints.py --dry-run`, not forced to match. With option ii, the "none found" lines are much shorter than barrier hints by design.
+- **Names:** `plain`, `c_hint`, `o_hint`, `co_hint`.
+- Written to `data/hints_co.csv` by `pipeline/hints.py`.
 
 ## 14. Analysis plan
 ### Status: Proposed
@@ -362,7 +368,7 @@ A suite that passed stage 4 but fails Stryker's first run (`dry_run_failed`, usu
 **Research questions (draft; README to match):**
 - **RQ1:** Does a C hint, an O hint, or both raise the **mutation score** over plain, on functions with that barrier?
 - **RQ2:** Same question for **execution success**.
-- **RQ3 (specificity):** Does a hint help more on functions **with** the matching barrier than on functions without it?
+- **RQ3 (specificity):** Is a hint's gain over plain larger on functions with the matching barrier than on functions without it (where the hint says none was found)?
 
 **Hypotheses, stated before generation:** C hints mainly help execution success (setup and mocking); O hints mainly help mutation score (what to assert on); C+O is at least as good as either hint alone on functions low in both.
 
@@ -432,3 +438,4 @@ A suite that passed stage 4 but fails Stryker's first run (`dry_run_failed`, usu
 | November 20th | 2, 4, 12 | Recorded the entry-point lookup (38 functions, 1 fallback) and the truncation file; added the demo example to #12 | Tasha |
 | November 25th | 1, 2, 3, 4, 11, 12 | Before the scope change: model set to `claude-sonnet-5-5` via the Batch API (replaced `claude-opus-5-5` for cost; effort `high`); max tokens 8,000 → 16,000; refusals and `no_code` count as failed, API-side failures are re-sent; option C context with the entry point's code (≤ 80 lines); `all_pass` only; per-group generic text, guided − generic, Holm | Tasha |
 | November 25th | 0, 4, 5, 6, 12, 13, 14, 15 | Scope narrowed to C and O after discussing with Dr. Alimadadi: 4 conditions (plain, C, O, C+O), generic dropped; #5, #6 and #12 archived; #13 and #14 proposed; new 72-function C × O sample with extra filters, verified 72/72 (#15); 27 hand-traced entry points with an on-require case, notes kept internal (#4) | Tasha |
+| November 25th | 13, 14 | Hints set to A + ii (same barrier sentence; honest "none found" line); C+O merges both; RQ3 reworded as an effect-size comparison | Tasha |
