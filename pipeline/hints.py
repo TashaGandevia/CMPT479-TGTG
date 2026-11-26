@@ -1,79 +1,58 @@
-"""Stage 1: work out why each sampled function is hard to test.
+"""Stage 1: write the C, O and C+O hint for every sampled function.
 
-Applies the DECISIONS.md #5 rule to the CTS scores in the sample and writes
-data/hints.csv. Hints only describe barriers, never what the function should
-do, and only the guided prompt uses them.
+DECISIONS.md #13 (option A + ii): each hint uses the same barrier sentence for
+every function that's low on that dimension, and an honest "no major ...
+barriers were found" line for functions that aren't. Hints only describe
+barriers, never what the function should do.
+
+Writes data/hints_co.csv. The original CTS hints (data/hints.csv, #5) are
+archived and no longer used.
 
 Usage (from TGTG/):
   python3 pipeline/hints.py --dry-run   # print the summary, write nothing
-  python3 pipeline/hints.py             # write data/hints.csv
+  python3 pipeline/hints.py             # write data/hints_co.csv
 """
 import argparse
 import csv
-from collections import Counter
+from collections import defaultdict
+from statistics import mean
 
-from common import ROOT, load_sample
+from common import CELLS, ROOT, load_sample
 
-OUT = ROOT / "data" / "hints.csv"
-THRESHOLD = 0.5   # #5: a dimension below this counts as a barrier
-MAX_DIMS = 3      # #5: keep at most this many
-NO_BARRIERS = "No major testing barriers were found."
+OUT = ROOT / "data" / "hints_co.csv"
+INTRO = "This function may be hard to test because:"
 
-# Same column -> label mapping as scripts/sample_functions.py, so the
-# alphabetical tie-break works the same way the sampler's did
-DIMENSIONS = {
-    "C_norm": "Controllability",
-    "O_norm": "Observability",
-    "BC_norm": "Branching complexity",
-    "AC_norm": "Async complexity",
-    "EC_norm": "Event-driven complexity",
-    "EL_norm": "Encapsulation (hidden state)",
-    "SEI_norm": "Side effects",
-}
+# The sample's c_level / o_level columns say which barriers a function has
+# (L = low score = hard to test), so the hint follows the cell it was drawn in
+DIMENSIONS = {"c_level": "Controllability", "o_level": "Observability"}
 
-# One sentence per dimension, based on the paper's definitions. Each one
-# describes the barrier only, never the expected behaviour, so the guided
-# prompt can't leak what the right answer is.
+# Same sentences as the original hints (option A), based on the paper's
+# definitions. They describe the barrier only, never the expected behaviour,
+# so a hint can't leak what the right answer is.
 BARRIERS = {
     "Controllability": "its behaviour depends on things a test can't set through its parameters "
                        "(globals, closure variables or hard-coded dependencies).",
     "Observability": "its effects are hard to see from outside: it returns little or nothing "
                      "and may change state that a test can't read directly.",
-    "Branching complexity": "it has many branches, loops or nested conditions, so reaching "
-                            "every path takes several different inputs.",
-    "Async complexity": "it uses asynchronous code (promises, await, callbacks or timers), so a "
-                        "test has to wait for or control when that work finishes.",
-    "Event-driven complexity": "it relies on events or listeners, so a test has to trigger "
-                               "those events and check what happens after them.",
-    "Encapsulation (hidden state)": "it reads or writes hidden state (closure variables, "
-                                    "module-level singletons or private fields), so earlier "
-                                    "calls can affect later ones.",
-    "Side effects": "it has side effects (such as the file system, network, DOM, timers or "
-                    "randomness) that a test may need to isolate.",
 }
 
 
-def pick_dimensions(row):
-    """Return [(label, score)] for the hint, following the #5 rule."""
-    # Sorting (score, label) puts the weakest first and breaks ties alphabetically
-    scored = sorted((float(row[col]), label) for col, label in DIMENSIONS.items() if row[col] != "")
-    if not scored:
-        return []
-    below = [(label, s) for s, label in scored if s < THRESHOLD][:MAX_DIMS]
-    if below:
-        return below
-    # Floor: nothing is below 0.5, so use the single weakest dimension,
-    # unless every dimension is a perfect 1.0 (then there's no barrier at all)
-    weakest_score, weakest_label = scored[0]
-    return [(weakest_label, weakest_score)] if weakest_score < 1.0 else []
+def hint_text(row, dims):
+    """The text for one condition: a bullet per barrier the function has, then
+    one honest line for the dimensions it doesn't have trouble with (option ii)."""
+    weak = [d for d in dims if row[col_for(d)] == "L"]
+    fine = [d for d in dims if row[col_for(d)] == "H"]
+    lines = []
+    if weak:
+        lines.append(INTRO)
+        lines += [f"- {d}: {BARRIERS[d]}" for d in weak]
+    if fine:
+        lines.append(f"No major {' or '.join(d.lower() for d in fine)} barriers were found.")
+    return "\n".join(lines)
 
 
-def hint_text(dims):
-    """The exact text that goes into the guided prompt."""
-    if not dims:
-        return NO_BARRIERS
-    lines = [f"- {label}: {BARRIERS[label]}" for label, _ in dims]
-    return "This function may be hard to test because:\n" + "\n".join(lines)
+def col_for(dim):
+    return next(col for col, label in DIMENSIONS.items() if label == dim)
 
 
 def main():
@@ -84,22 +63,24 @@ def main():
 
     out_rows = []
     for row in load_sample():
-        dims = pick_dimensions(row)
         out_rows.append({
             "id": row["id"], "project": row["project"], "function": row["function"],
-            "group": row["group"], "n_dims": len(dims),
-            "dimensions": "; ".join(label for label, _ in dims),
-            "scores": "; ".join(f"{score:.4f}" for _, score in dims),
-            "hint": hint_text(dims),
+            "group": row["group"], "c_level": row["c_level"], "o_level": row["o_level"],
+            "c_hint": hint_text(row, ["Controllability"]),
+            "o_hint": hint_text(row, ["Observability"]),
+            "co_hint": hint_text(row, ["Controllability", "Observability"]),
         })
 
-    # Summary: how many dimensions each group gets, and how long the hints are
-    # (the generic-advice prompt gets matched to the average length)
-    for (group, n), k in sorted(Counter((r["group"], r["n_dims"]) for r in out_rows).items()):
-        print(f"{group:<5} {n} dimension(s): {k} functions")
-    words = [len(r["hint"].split()) for r in out_rows]
-    print(f"hint length: mean {sum(words) / len(words):.1f} words, min {min(words)}, max {max(words)}")
-    print("no-barrier functions:", [r["id"] for r in out_rows if r["n_dims"] == 0] or "none")
+    # Summary: mean hint length per condition and cell, so the team can see how
+    # far apart the barrier hints and the "none found" lines are (#13)
+    lengths = defaultdict(list)
+    for r in out_rows:
+        for cond in ("c_hint", "o_hint", "co_hint"):
+            lengths[(cond, r["group"])].append(len(r[cond].split()))
+    print("mean words per hint:")
+    print(f"{'':<9}" + "".join(f"{cell:>6}" for cell in CELLS))
+    for cond in ("c_hint", "o_hint", "co_hint"):
+        print(f"{cond:<9}" + "".join(f"{mean(lengths[(cond, cell)]):>6.0f}" for cell in CELLS))
 
     if args.dry_run:
         return

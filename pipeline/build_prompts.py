@@ -1,17 +1,18 @@
-"""Stage 2: build the plain, generic and guided prompt for every function.
+"""Stage 2: build the plain, C-hint, O-hint and C+O-hint prompt for every function.
 
-All three prompts share the same setup, code and entry point (DECISIONS.md
-#3 and #4). The only difference is one "Testing notes" section:
+All four prompts share the same setup, code and entry point (DECISIONS.md
+#3 and #4). The only difference is one "Testing notes" section (#13):
   plain    no notes
-  generic  general testing advice, one text per CTS group (#12)
-  guided   the CTS hint from data/hints.csv (#5)
+  c_hint   the controllability hint from data/hints_co.csv
+  o_hint   the observability hint
+  co_hint  both
 
 Writes prompts/<id>/<condition>.txt and prompts/manifest.csv. The prompts get
 committed before any generation, so nothing can be tweaked after seeing results.
 
 Usage (from TGTG/):
-  python3 pipeline/build_prompts.py --dry-run          # check lengths, write nothing
-  python3 pipeline/build_prompts.py --show preact-L1   # print one function's 3 prompts
+  python3 pipeline/build_prompts.py --dry-run          # check the build, write nothing
+  python3 pipeline/build_prompts.py --show preact-LL1  # print one function's 4 prompts
   python3 pipeline/build_prompts.py                    # write prompts/
 """
 import argparse
@@ -24,32 +25,14 @@ from textwrap import dedent
 from common import CONDITIONS, REPOS, ROOT, load_repo_config, load_sample
 
 OUT = ROOT / "prompts"
-HINTS = ROOT / "data" / "hints.csv"
-ENTRY_POINTS = ROOT / "data" / "entry_points.csv"
+HINTS = ROOT / "data" / "hints_co.csv"
+# Only exported / entry_point / entry_file go into the prompt. The notes column
+# holds our hand-traced call chains and is deliberately NOT sent to the LLM
+# (it overlaps with the controllability hint; see DECISIONS.md #4).
+ENTRY_POINTS = ROOT / "data" / "entry_points_co.csv"   # keyed by C x O sample IDs
 TEST_DIR = "tgtg-tests"     # the folder run_tests.py places the test in
 MAX_HEADER_LINES = 80       # stops a long import list from dominating the prompt
-LENGTH_TOLERANCE = 0.15     # generic text must be within 15% of the group's mean hint (#12)
 ENTRY_MAX_LINES = 80        # longer entry points only show their first line
-
-# DECISIONS #12: one generic text per CTS group, matched to that group's mean
-# hint length. Same shape as the hints (intro line + bullets) but nothing
-# specific to the function. Frozen with the prompts, so no edits after generation.
-GENERIC = {
-    "high": (
-        "Some general advice for writing these tests:\n"
-        "- Check results: assert on return values and on any state the code changes, "
-        "not only that it runs without throwing."
-    ),
-    "low": (
-        "Some general advice for writing these tests:\n"
-        "- Check results: assert on return values and on any state the code changes, "
-        "not only that it runs without throwing.\n"
-        "- Cover different cases: use a range of inputs, including edge cases and "
-        "invalid values.\n"
-        "- Keep tests independent: give each test fresh inputs so one test can't "
-        "affect another."
-    ),
-}
 
 RUNNER_NAMES = {"mocha": "Mocha", "jest": "Jest", "vitest": "Vitest"}
 
@@ -180,14 +163,24 @@ def reach_text(row, ep):
     name, file = row["function"], row["file"]
     if ep is None:
         return f"`{name}` is exported from `{file}`, so the test can import it directly."
+    if ep["exported"] == "on require":
+        # Module-level IIFE (only node-restify-LL2): it runs when the file is first
+        # required, and the module exports what it returns, not the function itself.
+        # Has to come before the fallback check, since its entry_point is blank.
+        return (f"`{name}` is not exported. It runs when `{ep['entry_file']}` is first "
+                f"required, and the module exports its return value. Test it by "
+                f"requiring that module.")
     if not ep["entry_point"]:
-        # Fallback (only parcel-L2): no public entry point, so the model decides
+        # Fallback (only parcel-L2 in the original sample): no public entry point,
+        # so the model decides
         return f"`{name}` is not exported and has no public entry point. Choose how the test reaches it."
     if ep["exported"].startswith("as "):
+        # Exported under another name (original sample only)
         return (f"`{name}` is exported from `{ep['entry_file']}` under the name "
                 f"`{ep['entry_point']}`. Import it by that name.")
     return (f"`{name}` is not exported. Test it through {name_list(ep['entry_point'])}, "
             f"which `{ep['entry_file']}` exports.")
+
 
 def entry_source(lines, name):
     """The entry point's code, so the model can see how it calls the target
@@ -201,6 +194,7 @@ def entry_source(lines, name):
             j = statement_end(lines, i, limit=ENTRY_MAX_LINES)
             return "".join(lines[i:j]).rstrip() if j else line.rstrip() + " ... }"
     return None
+
 
 def build_all():
     """Return {(id, condition): prompt text}, the hints and a list of warnings."""
@@ -222,7 +216,7 @@ def build_all():
         if row["function"] not in source.splitlines()[0]:
             warnings.append(f"{fid}: `{row['function']}` not on the first line of its range")
         if hints[fid]["group"] != row["group"]:
-            warnings.append(f"{fid}: group in hints.csv doesn't match the sample")
+            warnings.append(f"{fid}: group in hints_co.csv doesn't match the sample")
 
         # How to reach it (#4), plus the entry point's code (#3 option C), the same
         # in every condition. Skipped for "exported as" rows (the entry is the
@@ -242,31 +236,19 @@ def build_all():
                       setup=setup_text(repo, cfgs[repo], fid, file),
                       header=header_lines(lines, row["start"], row["end"]),
                       source=source, reach=reach)
-        # The only part that changes between conditions
-        notes = {"plain": None, "generic": GENERIC[row["group"]], "guided": hints[fid]["hint"]}
+        # The only part that changes between conditions (#13)
+        notes = {"plain": None, "c_hint": hints[fid]["c_hint"],
+                 "o_hint": hints[fid]["o_hint"], "co_hint": hints[fid]["co_hint"]}
         for cond in CONDITIONS:
             block = f"\n## Testing notes\n{notes[cond]}\n" if notes[cond] else ""
             prompts[(fid, cond)] = TEMPLATE.format(notes=block, **shared)
     return prompts, hints, warnings
 
-def check_lengths(hints):
-    """#12: each group's generic text should be about as long as its hints."""
-    ok = True
-    for group in ("low", "high"):
-        words = [len(h["hint"].split()) for h in hints.values() if h["group"] == group]
-        target, generic = mean(words), len(GENERIC[group].split())
-        off = abs(generic - target) / target
-        ok &= off <= LENGTH_TOLERANCE
-        verdict = "OK" if off <= LENGTH_TOLERANCE else "ADJUST the generic text"
-        print(f"{group:<5} hints: mean {target:.1f} words (min {min(words)}, max {max(words)}) | "
-              f"generic: {generic} words ({off:.0%} off) -> {verdict}")
-    return ok
-
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dry-run", action="store_true", help="print the checks, write nothing")
-    ap.add_argument("--show", metavar="ID", help="print the 3 prompts for one function, write nothing")
+    ap.add_argument("--show", metavar="ID", help="print the 4 prompts for one function, write nothing")
     args = ap.parse_args()
 
     prompts, hints, warnings = build_all()
@@ -276,16 +258,13 @@ def main():
             print(f"\n{'=' * 30} {args.show} / {cond} {'=' * 30}\n{prompts[(args.show, cond)]}")
         return
 
-    lengths_ok = check_lengths(hints)
     for cond in CONDITIONS:
         words = [len(p.split()) for (_, c), p in prompts.items() if c == cond]
-        print(f"{cond:<8} {len(words)} prompts, mean {mean(words):.0f} words, max {max(words)}")
+        print(f"{cond:<9} {len(words)} prompts, mean {mean(words):.0f} words, max {max(words)}")
     print("warnings:", "\n  " + "\n  ".join(warnings) if warnings else "none")
 
     if args.dry_run:
         return
-    if not lengths_ok:
-        raise SystemExit("generic text isn't length-matched (#12); fix GENERIC before writing prompts")
 
     manifest = []
     for (fid, cond), text in sorted(prompts.items()):

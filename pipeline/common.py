@@ -7,13 +7,16 @@ import csv
 import json
 import re
 from pathlib import Path
+from collections import Counter
 
 ROOT = Path(__file__).resolve().parent.parent   # TGTG/
-SAMPLE = ROOT / "data" / "tgtg_sample.csv"
+SAMPLE = ROOT / "data" / "tgtg_sample_co.csv"     # C x O redesign: 72 functions, 18 per cell
+PILOT_SAMPLE = ROOT / "data" / "tgtg_sample.csv"  # original CTS sample; the 6 pilot functions come from it
+CELLS = ("LL", "LH", "HL", "HH")                  # <C level><O level>, L = hard to test, H = easy
 REPOS = ROOT / "repos"
 RUNS = ROOT / "runs"
 RESULTS = ROOT / "results"
-CONDITIONS = ["plain", "generic", "guided"]
+CONDITIONS = ["plain", "c_hint", "o_hint", "co_hint"]   # DECISIONS.md #13
 REPEATS = 3   # DECISIONS.md #2: 3 generations per function per condition
 
 # A uid looks like "lib/plugins/pre/pause.js:13:0-48:1:pauseStream"
@@ -26,21 +29,25 @@ def load_repo_config():
         return json.load(fh)
 
 
-def load_sample():
-    """Read the 96 rows in CSV order and add id, start and end.
+def load_sample(path=SAMPLE):
+    """Read the sample rows in CSV order and add id, start and end.
 
-    IDs are <repo>-<L|H><n>, numbered in file order, so they never change
-    as long as the sample CSV stays frozen.
+    IDs are <repo>-<group><n>, numbered in file order, so they never change as
+    long as the sample CSV stays frozen. In the C x O sample the group is the
+    two-letter cell, giving IDs like prettier-LH2. The original CTS sample
+    (low/high) keeps its old IDs like prettier-L1, which the pilot and
+    self-test checks still use.
     """
     rows, counters = [], {}
-    with open(SAMPLE, newline="", encoding="utf-8") as fh:
+    with open(path, newline="", encoding="utf-8") as fh:
         for row in csv.DictReader(fh):
             m = UID_RE.match(row["uid"])
             if not m:
                 raise ValueError(f"can't parse uid {row['uid']!r}")
             key = (row["project"], row["group"])
             counters[key] = counters.get(key, 0) + 1
-            row["id"] = f"{row['project']}-{row['group'][0].upper()}{counters[key]}"
+            tag = row["group"] if row["group"] in CELLS else row["group"][0].upper()
+            row["id"] = f"{row['project']}-{tag}{counters[key]}"
             row["start"], row["end"] = int(m["start"]), int(m["end"])
             rows.append(row)
     return rows
@@ -52,10 +59,11 @@ def run_dir(fid, condition, rep=1):
 
 
 if __name__ == "__main__":
-    # Sanity check: 96 unique IDs, and each uid's line range matches the "lines" column
+    # Sanity check: unique IDs, cell sizes, and each uid's line range matches "lines"
     rows = load_sample()
     ids = [r["id"] for r in rows]
     print(f"{len(rows)} rows, {len(set(ids))} unique ids")
+    print("per group:", dict(Counter(r["group"] for r in rows)))
     bad = [r["id"] for r in rows if r["end"] - r["start"] + 1 != int(r["lines"])]
     print("line-range mismatches:", bad or "none")
     repos = load_repo_config()

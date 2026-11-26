@@ -2,31 +2,49 @@
 
 This file tracks the methodology decisions for TGTG. The goal is to lock everything in **before** we generate any tests, so the results can't influence our choices (and so we can point to this file if anyone asks).
 
-Decisions are frozen when the prompts are committed and generation starts (planned **Nov 25th**). 
-Until then, #1, #3, #11 and #12 are **Tentative** and open to objections.
+Decisions are frozen when the prompts are committed and generation starts (planned **November 26th**).
+Until then, #1, #3, #11, and #13 are **Tentative** and #14 is **Proposed**. All are open to objections.
+
+> **Scope change (Nov 25):** after discussing with Dr. Alimadadi, the study now looks only at **controllability (C) and observability (O)**: hints about C, about O, and about both. The sample, conditions and analysis changed; see **#0**. Sections the redesign replaced are marked **Archived** and kept for the record.
 
 **Status key:**
 
-| Status | Meaning |
-|---|---|
+| Status        | Meaning |
+|---------------|---|
 | **Tentative** | We've agreed for now, but it can still change before the freeze |
-| **Proposed** | A suggestion that hasn't been agreed yet |
-| **Waiting** | Depends on someone outside the team (e.g. the instructor) |
-| **Final** | Frozen. Changes need a change-log entry and can't happen after generation starts |
+| **Proposed**  | A suggestion that hasn't been agreed yet |
+| **Waiting**   | Depends on someone outside the team (e.g. the instructor) |
+| **Final**     | Frozen. Changes need a change-log entry and can't happen after generation starts |
+| **Archived**  | No longer applies after a later decision; kept so the history stays visible |
+
+## 0. Scope change: controllability and observability only
+### Status: Final
+
+**Why:** Dr. Alimadadi recommended narrowing the 7 CTS dimensions to 2–3 hint types (controllability, observability, and both together) and grounding the method in similar studies.
+
+| Area | Before | Now | See |
+|---|---|---|---|
+| Hint content | The 1–3 weakest of 7 dimensions | Fixed per condition: C, O, or C+O | #13 |
+| Conditions | plain, generic, guided | plain, C hint, O hint, C+O hint | #13 |
+| Generic-advice prompt | Separated "longer prompt" from "CTS info" | Dropped; matched vs. mismatched hints do that job | #13, #14 |
+| Sample | 96 functions, low vs. high CTS | 72 functions in 4 C × O cells, 3 per repo per cell | #15 |
+| Analysis | guided − plain per CTS group | Each hint vs. plain on the functions it targets, plus matched vs. mismatched | #14 |
+| Requests | 96 × 3 conditions × 3 repeats = 864 | 72 × 4 × 3 = 864 (unchanged) | #2 |
+
+**Unchanged:** repositories, model and settings (#1, #2), context shown (#3), entry-point approach (#4), one shot (#7), combining repeats (#8), Node (#9), JavaScript only (#10), `all_pass` only (#11), mutation scope and the comparison rule.
 
 ## Earlier decisions (from the proposal and pilot)
 
-These came out of the proposal and the pilot. Nobody objected, so they're Final.
+These came out of the proposal and the pilot. Nobody objected, so they're considered Final.
 
-| Decision | Current choice | Status    | Date |
-|---|---|-----------|---|
-| Repositories | 6 (prettier, parcel, svelte, webpack, node-restify, preact) | Final     | Nov 6 |
-| Sample | 96 functions, 8 low + 8 high per repo, seed 479 | Final | Nov 6 |
+| Decision | Current choice | Status | Date |
+|---|---|---|---|
+| Repositories | 6 (prettier, parcel, svelte, webpack, node-restify, preact) | Final | Nov 6 |
+| Sample | ~~96 functions, 8 low + 8 high per repo, seed 479~~ → 72 functions in C × O cells (#15) | Archived | Nov 6 → Nov 25 |
 | Few-mutant functions | Keep them in the sample; report mutant counts; weighted robustness check | Final | Nov 6 |
 | Stryker configs | One per repo, based on the pilot configs | Final | Nov 8 |
 | Mutation scope | Only the target function's line range, only the generated test file | Final | Proposal |
-| Comparison rule | Primary: functions where both conditions pass. Secondary: failed = 0 | Final | Proposal |
-
+| Comparison rule | Primary: functions where both the hint condition and plain pass. Secondary: failed = 0 | Final | Proposal |
 
 ## 1. Which LLM(s)?
 ### Status: Tentative
@@ -81,6 +99,8 @@ and counted as a failed suite (not re-run), so every condition is treated the sa
 Both count as failed suites, like `truncated`. Requests the API itself fails (`errored`, `expired`, `canceled`) aren't the model's answer, 
 so nothing is saved and they're sent again in the next batch. How many is reported.
 
+**Request count (redesign):** 72 functions × 4 conditions × 3 repeats = 864 requests, the same as the original design (96 × 3 × 3).
+
 ## 3. What code does the LLM see?
 ### Status: Tentative
 
@@ -98,17 +118,15 @@ so nothing is saved and they're sent again in the next batch. How many is report
 
 **Agreed choice:** C. Colin's "whatever is needed to compile" fits C.
 
-Every prompt (all three conditions) contains, in this order:
+Every prompt (all four conditions) contains, in this order:
 1. A per-repo setup block: test runner, `import` vs `require`, where the test file is saved, which mocking library to use
 2. The file's top-level imports and exports (exported functions and classes show only their signature)
 3. The function's source, with its file path and line range
-4. How to reach it (from `data/entry_points.csv`, #4), plus the entry point's code when it's defined at the top level of its file (up to 80 lines; longer ones show only the first line)
+4. How to reach it (from `data/entry_points_co.csv`, #4), plus the entry point's code when it's defined at the top level of its file (up to 80 lines; longer ones show only the first line)
 
 Built by `pipeline/build_prompts.py`. The prompts are saved in `prompts/<id>/<condition>.txt`, with a SHA-256 hash of each in `prompts/manifest.csv` so `generate.py` can record which frozen prompt it sent.
 
 **Known limitation:** helpers in the same file that aren't exported (e.g. `printChild` for `printChildren`) aren't shown. This is the same in every condition, but it may lower execution success overall.
-
-Built by `pipeline/build_prompts.py`.
 
 ## 4. Private functions: how does the LLM reach them?
 ### Status: Final
@@ -129,14 +147,25 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 
 **Agreed choice:** A: Name the entry point in the prompt.
 
-- The entry point is shared context, not part of the hint, so it appears in **all three** conditions (plain, generic, guided).
-- Entry points were looked up by hand and saved in `data/entry_points.csv` (columns: `id`, `function`, `exported`, `entry_point`, `entry_file`, `notes`). It lists **38 functions**: 35 not exported from their file, and 3 exported under another name (`print` → `printEstree`, `registerUnhandledError` → `register`, `await_block` → `await`).
-- **Fallback (no public entry point exists):** the prompt says the function isn't exported, and the LLM decides how to reach it. **One function uses it:** `parcel-L2` (`hmrApply`), a browser runtime script with no exports that's only reached from the HMR WebSocket handler. It's reported in the paper.
-- **The 7 webpack chunk-graph functions** (`webpack-L1`, `L3`–`L6`, `L8`, `H6`) are nested inside `buildChunkGraph`, which needs a real `Compilation` object. Their entry point is `webpack()`, which is how the pilot tested webpack.
-- **Entry-point code:** the prompt also shows the entry point's code (#3). It can't be found for 2 functions, which only name the entry point: `node-restify-H1` (`createResponse` isn't defined at the top level) and `preact-L6` (`render` is re-exported from `src/index.js`). For `webpack-H8`, it shows the local `var group = console.group || dummy;`. The exported `group` is built from that variable and appears in the imports-and-exports block.
+- The entry point is shared context, not part of the hint, so it appears in **all four** conditions (plain, C hint, O hint, C+O hint).
+- **C × O sample (current):** entry points are in `data/entry_points_co.csv` (columns: `id`, `function`, `exported`, `entry_point`, `entry_file`, `notes`; keyed by the new IDs, e.g. `prettier-LL1`). It lists **27 functions**: 26 not exported from their file and 1 reached on require. The other 45 are exported from their own file. 4 rows carried over from the original sample (`webpack-LL1`, `node-restify-LL1`, `node-restify-HH3`, `preact-HH2`). Every chain was traced by hand (entry point → … → function) and recorded in `notes`. `scripts/check_entry_points.py` checks the IDs, that each entry point is exported, and that every function without a row is exported.
+- **Require-time function (`exported = on require`):** `node-restify-LL2` (`exportStaticProvider`) is a module-level IIFE in `lib/dtrace.js`. It runs when the file is first required, and the module exports its return value. The prompt says to test it by requiring the module. It deliberately doesn't mention clearing the require cache: that's a controllability tip, and it would leak the C hint into every condition.
+- **No fallback functions:** bundle-runtime code like `hmrApply` is now excluded by the sampler (#15), so no function uses the "choose how to reach it" fallback.
+- **Nested chunk-graph functions:** `webpack-LL1` and `webpack-LL2` are nested inside `buildChunkGraph`; their entry point is `webpack()`, as in the pilot.
+- **Stats-grouping functions:** `webpack-HL2` (`groupByFlag`) and `webpack-HH2` (`moduleGroup`) only run when stats are generated with module grouping; their entry point is `webpack → stats.toJson()`. The same file has a second `groupByFlag` (for assets); the prompt's file and line range point to the right one.
+- **Entry-point code** gets re-checked when the prompts are rebuilt. Any function where it can't be found will be listed here.
+- **Notes column stays internal (Nov 25):** the `notes` column holds the hand-traced call chain for each row (with line numbers). It's for the team to check and audit reachability, and is **not** sent to the LLM. Only `exported`, `entry_point` and `entry_file` shape the prompt's reach sentence. Several notes describe how to trigger a function (e.g. "runs at import", "re-queued with process.nextTick"), which overlaps with the controllability hint. Putting them in every condition would leak part of the C hint into the plain prompt. If a built prompt turns out not to say how to trigger its function, we add a short factual trigger to `entry_point` (like `webpack → stats.toJson()`) and log it here as an amendment.
+- **Original CTS sample (archived, kept for the record):** the bullets below describe `data/entry_points.csv` for the original 96 functions.
+    - Entry points were looked up by hand and saved in `data/entry_points.csv`. It lists **38 functions**: 35 not exported from their file, and 3 exported under another name (`print` → `printEstree`, `registerUnhandledError` → `register`, `await_block` → `await`).
+    - **Fallback (no public entry point exists):** the prompt says the function isn't exported, and the LLM decides how to reach it. **One function uses it:** `parcel-L2` (`hmrApply`), a browser runtime script with no exports that's only reached from the HMR WebSocket handler.
+    - **The 7 webpack chunk-graph functions** (`webpack-L1`, `L3`–`L6`, `L8`, `H6`) are nested inside `buildChunkGraph`, which needs a real `Compilation` object. Their entry point is `webpack()`, which is how the pilot tested webpack.
+    - **Entry-point code:** the prompt also shows the entry point's code (#3). It can't be found for 2 functions, which only name the entry point: `node-restify-H1` (`createResponse` isn't defined at the top level) and `preact-L6` (`render` is re-exported from `src/index.js`). For `webpack-H8`, it shows the local `var group = console.group || dummy;`. The exported `group` is built from that variable and appears in the imports-and-exports block.
+- **Amendment (Nov 26, before generation):** after reading the built prompts, 4 rows didn't say how to trigger their function, so a short factual trigger was added to `entry_point` (the #4 rule above): `preact-LH1` (a dispatched DOM event via an event prop), `webpack-HL2` and `webpack-HH2` (`stats.toJson({ groupModulesByAttributes: true })`), and `node-restify-LH1` (`server.get()` and the other route methods).
 
 ## 5. Which CTS dimensions go into the hint?
-### Status: Final
+### Status: Archived (Nov 25), replaced by #13
+
+> The hint no longer depends on which dimensions are weakest. Each condition gives a fixed type of hint (C, O, or C+O). The rule below applied to the original 96-function sample.
 
 | Option | Pros | Cons |
 |---|---|---|
@@ -164,7 +193,9 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 **Effect on the sample:** low-CTS hints have 1–3 dimensions; the tie-break only matters for `updateReject` (four dimensions at 0).
 
 ## 6. Generic-advice condition: all functions or just some?
-### Status: Final
+### Status: Archived (Nov 25), replaced by #13
+
+> The generic-advice condition is dropped. Its job (separating "a longer, testing-focused prompt" from "the testability information") is now done by comparing matched and mismatched hints (#14).
 
 | Option | Pros | Cons |
 |---|---|---|
@@ -243,7 +274,6 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 | **A. JavaScript only** (what we have now) | Already sampled and verified | Only 6 repos |
 | **B. Add TypeScript repos** | More repos | Re-sampling and new pilots, with the deadline coming up fast |
 
-
 | Name | Preference | Why |
 |---|---|---|
 | Colin | A | Typescript applications compile to JS code regardless. Still, this may be worth considering later down in the line, but we are strapped for time |
@@ -273,7 +303,9 @@ A suite that passed stage 4 but fails Stryker's first run (`dry_run_failed`, usu
 **Agreed choice:** A: only `all_pass` suites are mutation-tested.
 
 ## 12. Prompt and analysis details
-### Status: Tentative
+### Status: Archived (Nov 25), replaced by #14
+
+> The generic-prompt length rule and the guided − generic comparison no longer apply. **Holm within each RQ carries over** to #14.
 
 | Question | Options | Suggested |
 |---|---|---|
@@ -294,6 +326,107 @@ A suite that passed stage 4 but fails Stryker's first run (`dry_run_failed`, usu
 - **Comparisons:** guided − plain (primary) and guided − generic.
 - **Correction:** Holm within each RQ. For RQ1 that's the 12 main tests (8 Wilcoxon, 4 Mann–Whitney). Per-repo, leave-one-repo-out and weighted checks are robustness checks and aren't corrected.
 
+## 13. Prompt conditions and hint content
+### Status: Tentative
+
+| Condition | "Testing notes" section |
+|---|---|
+| `plain` | none |
+| `c_hint` | controllability only |
+| `o_hint` | observability only |
+| `co_hint` | both |
+
+**Fully crossed:** every function gets all four prompts, including hints about a barrier it doesn't have (e.g. an O hint on a function that's only low on C). That's what makes the matched vs. mismatched comparison in #14 possible.
+
+**Carried over:** hints describe barriers, never expected behaviour; everything else in the prompt is identical across conditions (#3, #4).
+
+**Open questions:**
+
+| Question | Options | Suggested |
+|---|---|---|
+| **Hint detail** | A. General description of the dimension (same text for every function) · B. Function-specific facts from the analyzer's sub-measures (e.g. "reads module variable `cache`", "returns nothing; writes `this.state`") | B, as long as each fact names a barrier, not what the output should be |
+| **What does a hint say when the function has no barrier on that dimension?** (e.g. C hint on a C-high function) | A. A fixed line: "No major controllability barriers were found." · B. Describe what the analyzer measured anyway (e.g. "All inputs come through parameters; it reads no globals or imports") | B: keeps hint lengths similar across cells, so matched vs. mismatched is a fair length control. With A, a mismatched hint is barely longer than plain. |
+| **Length matching** | Match the average C and O hint lengths (±15%, checked by `build_prompts.py --dry-run`) · no matching | Match on average |
+| **Condition names** (code and `runs/` folders) | `plain`, `c_hint`, `o_hint`, `co_hint` | As listed |
+
+| Name | Preference | Why |
+|---|---|---|
+| Colin | | |
+| Tasha | | |
+| Gurleen | | |
+
+**Agreed choice:** A + ii (Nov 25).
+- **Hint text:** the same barrier sentence for every function that's low on that dimension (the original C and O sentences from `pipeline/hints.py`).
+- **No barrier:** "No major controllability barriers were found." (and the same for observability).
+- **C+O:** one intro line, a bullet per barrier the function has, then one "none found" line for the other dimension (e.g. "No major observability barriers were found.").
+- **Length:** reported by `hints.py --dry-run`, not forced to match. With option ii, the "none found" lines are much shorter than barrier hints by design.
+- **Names:** `plain`, `c_hint`, `o_hint`, `co_hint`.
+- Written to `data/hints_co.csv` by `pipeline/hints.py`.
+
+## 14. Analysis plan
+### Status: Proposed
+
+**Research questions (draft; README to match):**
+- **RQ1:** Does a C hint, an O hint, or both raise the **mutation score** over plain, on functions with that barrier?
+- **RQ2:** Same question for **execution success**.
+- **RQ3 (specificity):** Is a hint's gain over plain larger on functions with the matching barrier than on functions without it (where the hint says none was found)?
+
+**Hypotheses, stated before generation:** C hints mainly help execution success (setup and mocking); O hints mainly help mutation score (what to assert on); C+O is at least as good as either hint alone on functions low in both.
+
+**Main comparisons** (paired Wilcoxon signed-rank, one value per function, per #8):
+
+| Comparison | Functions | n |
+|---|---|---|
+| C hint − plain | C-low (LL + LH) | 36 |
+| O hint − plain | O-low (LL + HL) | 36 |
+| C+O − plain | LL | 18 |
+| C+O − C hint, and C+O − O hint | LL | 18 |
+
+**Specificity (RQ3):** Mann–Whitney U on (C hint − plain) for C-low vs. C-high functions; the same for O.
+
+**Correction:** Holm within each RQ (carried over from #12).
+
+**Robustness checks (not corrected):** per repo, leave-one-repo-out, weighting by mutant count, and HH as a no-barrier check.
+
+**Alternative considered:** one model with C hint × O hint × C level × O level (e.g. an aligned rank transform ANOVA). It uses all the data at once, but it's harder to explain and doesn't match `analyze.py`. Suggested: the Wilcoxon set above.
+
+| Name | Preference | Why |
+|---|---|---|
+| Colin | | |
+| Tasha | | |
+| Gurleen | | |
+
+**Agreed choice:**
+
+## 15. Sampling for the C × O design
+### Status: Final
+
+**Rule** (`scripts/sample_functions.py --mode co`, seed 479; the original `--mode cts` still reproduces `tgtg_sample.csv` exactly):
+
+- **C cut-offs** from the whole corpus: low ≤ 0.5556 (bottom 20%), high ≥ 0.8778 (top 20%)
+- **O cut-offs:** low = exactly 0, high = exactly 1. O is nearly binary in the released data (~46% of all functions score 0, ~50% score 1), so a percentile cut-off doesn't work.
+- **Cells:** `LL`, `LH`, `HL`, `HH` (first letter C, second letter O; L = hard to test)
+- **Draw:** 3 per repo per cell, each (repo, cell) pool shuffled with its own seed. Short cells are topped up round-robin from prettier → parcel → svelte.
+- **Extra filters (co mode only):** generated files (svelte error/warning messages, prettier builtin-plugin lists, parcel's napi loader): 272 · CLI and dev tooling (`cli/`, `packages/dev/`, `@parcel/create-react-app`): 56 · bundle-runtime code (`packages/runtimes/`, webpack `hot/`): 17 · functions that return a value without a `return` statement (concise arrows, generators): 18
+
+**Result:** 72 functions, 18 per cell, 5 top-ups (prettier LL, parcel LH, svelte LH, prettier HL, parcel HL). 72/72 found at the verified commits.
+
+| Repo | LL pool / taken | LH | HL | HH |
+|---|---|---|---|---|
+| prettier | 12 / 4 | 265 / 3 | 10 / 4 | 150 / 3 |
+| parcel | 12 / 3 | 72 / 4 | 11 / 4 | 67 / 3 |
+| svelte | 82 / 3 | 107 / 4 | 127 / 3 | 327 / 3 |
+| webpack | 4 / 3 | 1 / 1 | 4 / 3 | 17 / 3 |
+| node-restify | 2 / 2 | 5 / 3 | 1 / 1 | 4 / 3 |
+| preact | 5 / 3 | 6 / 3 | 11 / 3 | 21 / 3 |
+
+**Known limitations:**
+- **Analyzer quirk:** `Observability.ts` only counts `return` statements, so concise arrows and generators score O = 0 even though they return values. These were excluded. It also counts returns inside nested functions toward the outer function, which may raise O for some functions; those weren't filtered. Worth raising with Dr. Alimadadi.
+- **"O-low" mostly means "returns nothing,"** given how O is scored.
+- **The other five dimensions aren't controlled.** They're recorded in the sample and reported as covariates.
+- **Small pools:** node-restify and webpack contribute their whole pool in short cells, so there's no random draw there.
+- 2 of webpack's 3 LL functions are in `buildChunkGraph`. HL has several 3-line functions (few mutants). `prettier-LL3` (`assertRaw`) is a dev-only self-check.
+
 ---
 
 ## Change log
@@ -304,8 +437,6 @@ A suite that passed stage 4 but fails Stryker's first run (`dry_run_failed`, usu
 | November 20th | 2, 4, 5, 9, 10 | Added the details: max tokens, entry-point fallback, the full hint rule, exact Node version, TypeScript decided by the team | Tasha        |
 | November 20th | 8, 11, 12 | Clarified #8; proposed #11 (which suites get mutation-tested) and #12 (prompt and analysis details); earlier decisions marked Final | Tasha        |
 | November 20th | 2, 4, 12 | Recorded the entry-point lookup (38 functions, 1 fallback) and the truncation file; added the demo example to #12 | Tasha |
-| November 25th | 1, 3, 11, 12 | Set as Tentative: `claude-opus-5-5` (effort medium); option C context; `all_pass` only; per-group generic text, guided − generic, Holm. Open to objections until Nov 26 | Tasha |
-| November 25th | 2 | Max tokens 8,000 → 16,000, before any generation (thinking tokens count toward the limit) | Tasha |
-| November 25th | 3, 4 | Prompts also show the entry point's code (≤ 80 lines); 2 functions only name it; webpack-H8 note; same-file helpers listed as a limitation | Tasha |
-| November 25th | 1, 2 | Model changed to `claude-sonnet-5-5` via the Batch API (cost); effort `high`; refusals counted as failed with no model fallback | Tasha |
-| November 25th | 2 | Added `no_code`; API-side failures are re-sent, not counted | Tasha |
+| November 25th | 1, 2, 3, 4, 11, 12 | Before the scope change: model set to `claude-sonnet-5-5` via the Batch API (replaced `claude-opus-5-5` for cost; effort `high`); max tokens 8,000 → 16,000; refusals and `no_code` count as failed, API-side failures are re-sent; option C context with the entry point's code (≤ 80 lines); `all_pass` only; per-group generic text, guided − generic, Holm | Tasha |
+| November 25th | 0, 4, 5, 6, 12, 13, 14, 15 | Scope narrowed to C and O after discussing with Dr. Alimadadi: 4 conditions (plain, C, O, C+O), generic dropped; #5, #6 and #12 archived; #13 and #14 proposed; new 72-function C × O sample with extra filters, verified 72/72 (#15); 27 hand-traced entry points with an on-require case, notes kept internal (#4) | Tasha |
+| November 25th | 13, 14 | Hints set to A + ii (same barrier sentence; honest "none found" line); C+O merges both; RQ3 reworded as an effect-size comparison | Tasha |

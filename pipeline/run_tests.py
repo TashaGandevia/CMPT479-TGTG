@@ -18,7 +18,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from common import CONDITIONS, REPEATS, REPOS, RESULTS, ROOT, load_repo_config, load_sample, run_dir
+from common import CONDITIONS, REPEATS, REPOS, RESULTS, ROOT, PILOT_SAMPLE, SAMPLE, load_repo_config, load_sample, run_dir
 
 TEST_DIR = "tgtg-tests"
 TIMEOUT_S = 180
@@ -248,7 +248,10 @@ def main():
     ap.add_argument("--all", action="store_true", help="run every generated test in runs/")
     args = ap.parse_args()
 
-    rows_by_id = {r["id"]: r for r in load_sample()}
+    # The pilot and self-test checks test the harness, not the experiment, so they
+    # keep using the original sample, where the 6 pilot functions and their IDs live.
+    sample_path = PILOT_SAMPLE if (args.selftest or args.pilot) else SAMPLE
+    rows_by_id = {r["id"]: r for r in load_sample(sample_path)}
     configs = load_repo_config()
     if args.selftest:
         self_check(rows_by_id, configs)

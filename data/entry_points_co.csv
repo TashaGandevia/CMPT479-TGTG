@@ -1,0 +1,28 @@
+id,function,exported,entry_point,entry_file,notes
+prettier-LL1,breakTies,no,attachComments,src/main/comments/attach.js,attachComments → breakTies (lines 231 and 249)
+prettier-LL2,setContentEnd,no,postprocess,src/language-js/parse/postprocess/index.js,default export; postprocess → onEnter visitor → setContentEnd (line 85)
+prettier-LL3,assertRaw,no,postprocess,src/language-js/parse/postprocess/index.js,default export; postprocess → onLeave visitor → assertRaw (line 199); only runs when NODE_ENV is not production (dev-only self-check marked c8 ignore)
+prettier-HL3,validateImportExport,no,embed,src/language-markdown/embed.js,default export; embed → __onHtmlBindingRoot callback → validateImportExport (line 73)
+parcel-LL3,report,no,ReporterRunner,packages/core/core/src/ReporterRunner.js,class method (new ReporterRunner(...).report(event)); also called from the constructor (lines 48-86) and from the exported top-level report() via instance.report (line 157); the file exports a different top-level report()
+parcel-LH2,findGlobRoot,no,getRootDir,packages/core/utils/src/getRootDir.js,default export; getRootDir → findGlobRoot (line 12)
+parcel-LH3,findAllFilesUp,no,findAlternativeFiles,packages/core/utils/src/alternatives.js,findAlternativeFiles → findAllFilesUp (line 126); line 93 is recursion
+parcel-LH4,createClientPipeTransport,no,createServer,packages/reporters/lsp-reporter/src/ipc.js,createServer → createClientPipeTransport (line 46)
+parcel-HL1,traverseAll,no,remapAstLocations,packages/transformers/babel/src/remapAstLocations.js,remapAstLocations → traverseAll (line 15); lines 64 and 67 are recursion
+parcel-HL2,usedSymbolsUpAmbiguous,no,propagateSymbols,packages/core/core/src/SymbolPropagation.js,nested inside propagateSymbols; propagateSymbols → callback (line 257) → usedSymbolsUpAmbiguous (lines 398 and 417)
+svelte-LL3,reconnect,no,get,packages/svelte/src/internal/client/runtime.js,get → reconnect (line 666) for disconnected deriveds; line 696 is recursion
+webpack-LL1,processBlock,no,webpack,lib/webpack.js,nested inside buildChunkGraph; webpack → buildChunkGraph → processBlock (was webpack-L6)
+webpack-LL2,processQueue,no,webpack,lib/webpack.js,nested inside buildChunkGraph; webpack → buildChunkGraph → processQueue (defined line 833 and called line 1145)
+webpack-LL3,processQueue,no,processAsyncTree,lib/util/processAsyncTree.js,nested inside processAsyncTree; processAsyncTree → processQueue (line 65) then re-queued with process.nextTick (lines 31 and 47)
+webpack-LH1,create,no,webpack,lib/webpack.js,nested inside webpack(); webpack → create (lines 195 and 215)
+webpack-HL2,groupByFlag,no,webpack → stats.toJson({ groupModulesByAttributes: true }),lib/webpack.js,inside MODULES_GROUPERS in lib/stats/DefaultStatsFactoryPlugin.js (line 2278; a different groupByFlag for assets is at line 2123); webpack → stats.toJson() → MODULES_GROUPERS → groupByFlag (lines 2306-2323) when stats use groupModulesByAttributes or groupModulesByCacheStatus
+webpack-HH2,moduleGroup,no,webpack → stats.toJson({ groupModulesByAttributes: true }),lib/webpack.js,inside MODULES_GROUPERS in lib/stats/DefaultStatsFactoryPlugin.js; webpack → stats.toJson() → MODULES_GROUPERS → createGroup → moduleGroup (lines 2289-2444) when stats group modules
+node-restify-LL1,updateReject,no,cpuUsageThrottlePlugin,lib/plugins/cpuUsageThrottle.js,(was node-restify-L6)
+node-restify-LL2,exportStaticProvider,on require,,lib/dtrace.js,module-level IIFE: runs when lib/dtrace.js is first required; module.exports is its return value (the DTrace provider); required by lib/server.js and lib/request.js
+node-restify-LH1,serverMethodFactory,no,createServer → server.get() / server.post() / other route methods,lib/index.js,runs at module load in lib/server.js (lines 442-520) to build server.get/head/post/put/patch/del/opts; reached by createServer() then calling those methods
+node-restify-LH3,xor,no,throttle,lib/plugins/throttle.js,throttle → xor (line 251)
+node-restify-HL1,proxyEventWhenListenerAdded,no,createServer,lib/index.js,createServer → new Server (lib/index.js line 84) → proxyEventWhenListenerAdded (lib/server.js line 246 in the Server constructor)
+node-restify-HH3,serveFileFromStats,no,serveStatic,lib/plugins/static.js,(was node-restify-L5)
+preact-LH1,createEventProxy,no,setProperty → an event prop such as onClick → a dispatched DOM event,src/diff/props.js,runs at import (lines 167-168); the proxies it returns are attached by setProperty (lines 80 and 89) and run when a DOM event fires
+preact-HL2,setStyle,no,setProperty,src/diff/props.js,setProperty → setStyle (lines 51 and 59)
+preact-HH2,invokeOrReturn,no,useState; useReducer,hooks/src/index.js,(was preact-H1)
+preact-HH3,updateHookState,no,useReducer; useState,hooks/src/index.js,nested inside useReducer; useReducer → updateHookState (line 221) and set as shouldComponentUpdate (line 266); useState calls useReducer
