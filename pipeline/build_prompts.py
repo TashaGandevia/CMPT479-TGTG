@@ -25,6 +25,9 @@ from common import CONDITIONS, REPOS, ROOT, load_repo_config, load_sample
 
 OUT = ROOT / "prompts"
 HINTS = ROOT / "data" / "hints.csv"
+# Only exported / entry_point / entry_file go into the prompt. The notes column
+# holds our hand-traced call chains and is deliberately NOT sent to the LLM
+# (it overlaps with the controllability hint; see DECISIONS.md #4).
 ENTRY_POINTS = ROOT / "data" / "entry_points_co.csv"   # keyed by C x O sample IDs
 TEST_DIR = "tgtg-tests"     # the folder run_tests.py places the test in
 MAX_HEADER_LINES = 80       # stops a long import list from dominating the prompt
@@ -180,14 +183,24 @@ def reach_text(row, ep):
     name, file = row["function"], row["file"]
     if ep is None:
         return f"`{name}` is exported from `{file}`, so the test can import it directly."
+    if ep["exported"] == "on require":
+        # Module-level IIFE (only node-restify-LL2): it runs when the file is first
+        # required, and the module exports what it returns, not the function itself.
+        # Has to come before the fallback check, since its entry_point is blank.
+        return (f"`{name}` is not exported. It runs when `{ep['entry_file']}` is first "
+                f"required, and the module exports its return value. Test it by "
+                f"requiring that module.")
     if not ep["entry_point"]:
-        # Fallback (only parcel-L2): no public entry point, so the model decides
+        # Fallback (only parcel-L2 in the original sample): no public entry point,
+        # so the model decides
         return f"`{name}` is not exported and has no public entry point. Choose how the test reaches it."
     if ep["exported"].startswith("as "):
+        # Exported under another name (original sample only)
         return (f"`{name}` is exported from `{ep['entry_file']}` under the name "
                 f"`{ep['entry_point']}`. Import it by that name.")
     return (f"`{name}` is not exported. Test it through {name_list(ep['entry_point'])}, "
             f"which `{ep['entry_file']}` exports.")
+
 
 def entry_source(lines, name):
     """The entry point's code, so the model can see how it calls the target

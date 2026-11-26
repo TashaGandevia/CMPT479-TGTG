@@ -49,6 +49,8 @@ def main():
             continue
         if s["function"] != e["function"]:
             problems.append(f"{fid}: row says {e['function']!r}, sample says {s['function']!r}")
+        if e["exported"] == "on require":
+            continue   # runs at require time, no function entry point (node-restify-LL2)
         if not e["entry_point"]:
             problems.append(f"{fid}: no entry point (fallback / special case, check on purpose)")
             continue
