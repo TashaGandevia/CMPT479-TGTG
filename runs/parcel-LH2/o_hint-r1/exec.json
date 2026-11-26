@@ -1,0 +1,76 @@
+{
+  "id": "parcel-LH2",
+  "repo": "parcel",
+  "function": "findGlobRoot",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.2,
+  "status": "all_pass",
+  "passed": 14,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "findGlobRoot (via getRootDir) returns the full directory when there is no glob",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) truncates the directory at a glob segment",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) truncates at a globstar segment",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) truncates at the first glob segment when there are several",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) truncates at a brace glob segment",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) truncates at a character class glob segment",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) does not treat a glob in the file name as part of the directory",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) works with relative paths containing a glob",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) works with relative paths without a glob",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) applies glob truncation before computing the common root of multiple files",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) computes the common root of globbed files in different branches",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) computes the common directory for non-glob files",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) falls back to the filesystem root when files only share the root",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) returns process.cwd() when no files are given",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -1,0 +1,50 @@
+{
+  "id": "webpack-HL2",
+  "repo": "webpack",
+  "function": "groupByFlag",
+  "runner": "jest",
+  "exit_code": 0,
+  "runtime_s": 0.6,
+  "status": "all_pass",
+  "passed": 6,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "groupByFlag (via stats.toJson groupModulesByAttributes) does not create flag groups when groupModulesByAttributes is false",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "groupByFlag (via stats.toJson groupModulesByAttributes) groups modules with errors into a group flagged errors: true",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "groupByFlag (via stats.toJson groupModulesByAttributes) includes aggregated size information in the group (moduleGroup)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "groupByFlag (via stats.toJson groupModulesByAttributes) does not place modules without the flag into the errors group",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "groupByFlag (via stats.toJson groupModulesByAttributes) uses a non-excluding group (children present, no filteredChildren)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "groupByFlag (via stats.toJson groupModulesByAttributes) keeps ungrouped modules available in the output",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}
