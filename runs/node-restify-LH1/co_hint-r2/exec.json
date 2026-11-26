@@ -1,0 +1,140 @@
+{
+  "id": "node-restify-LH1",
+  "repo": "node-restify",
+  "function": "serverMethodFactory",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "some_fail",
+  "passed": 24,
+  "failed": 3,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 3,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "serverMethodFactory (via server route methods) HTTP method mapping server.get mounts with method GET",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) HTTP method mapping server.post mounts with method POST",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) HTTP method mapping server.put mounts with method PUT",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) HTTP method mapping server.patch mounts with method PATCH",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) HTTP method mapping server.del mounts with method DELETE",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) HTTP method mapping server.head mounts with method HEAD",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) HTTP method mapping server.opts mounts with method OPTIONS",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when called with no arguments",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when opts is a number",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when opts is a function",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when handler is missing (string path)",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when handler is missing (object opts)",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when handler is missing (RegExp path)",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) opts normalisation wraps a string path into opts.path",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) opts normalisation wraps a RegExp into opts.path",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) opts normalisation uses opts.path from an object",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) opts normalisation falls back to opts.url when path is absent",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) opts normalisation prefers opts.path over opts.url",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) opts normalisation overrides a method supplied in opts",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) opts normalisation does not mutate the caller's opts object",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) handlers passes a chain containing all variadic handlers",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "chain.count is not a function",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) handlers flattens nested arrays of handlers",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "stub.firstCall.args[1].count is not a function",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) handlers accepts a single array of handlers",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "stub.firstCall.args[1].count is not a function",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) handlers invokes router.mount with the server as `this` router",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) return value returns the route name from router.mount",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) return value returns the explicit name given in opts with real router",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) return value returns a non-empty string name for a real route",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

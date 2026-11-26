@@ -1,0 +1,70 @@
+{
+  "id": "svelte-LH4",
+  "repo": "svelte",
+  "function": "internal_set",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 10,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "internal_set returns the assigned value and updates source.v when the value differs",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set returns the value even when it is equal to the current one",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set does not bump the write version or record old value when value is equal",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set records the previous value in old_values when changed",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set increments the write version on change",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set treats a same-object assignment as a change for sources using safe_equals",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set treats a same-primitive assignment as no change for mutable sources",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set marks dependent derived reactions as dirty",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set does not mark reactions when value is unchanged",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set handles setting to undefined and null",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

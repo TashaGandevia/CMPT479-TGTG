@@ -1,0 +1,105 @@
+{
+  "id": "preact-HL1",
+  "repo": "preact",
+  "function": "applyRef",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 17,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "applyRef object refs sets current to the given value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef object refs sets current to null when value is null",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef object refs sets current to undefined when value is undefined",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef object refs reports error via options._catchError when ref is null",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef object refs reports error if setting current throws",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef function refs calls the function with the value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef function refs calls the function with null on first call (no cleanup yet)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef function refs stores returned cleanup function on ref._unmount",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef function refs stores undefined in _unmount when ref returns nothing",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef function refs calls previous cleanup before calling ref again with a new value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef function refs calls cleanup but not ref when value is null and cleanup exists",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef function refs calls cleanup but not ref when value is undefined and cleanup exists",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef function refs treats a non-function return value as no cleanup",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef function refs treats falsy non-null values like 0 as real values",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef function refs reports error with vnode if the ref function throws",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef function refs reports error if cleanup throws and does not call ref again",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef function refs does not call _catchError on success",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -1,0 +1,44 @@
+{
+  "id": "parcel-HL3",
+  "repo": "parcel",
+  "function": "validateConfig",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "all_pass",
+  "passed": 6,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "image transformer validateConfig delegates to validateSchema.diagnostic with data, filePath, origin and message",
+      "status": "passed"
+    },
+    {
+      "title": "image transformer validateConfig passes the same schema object on every call",
+      "status": "passed"
+    },
+    {
+      "title": "image transformer validateConfig returns undefined when validation passes",
+      "status": "passed"
+    },
+    {
+      "title": "image transformer validateConfig propagates errors thrown by validateSchema.diagnostic",
+      "status": "passed"
+    },
+    {
+      "title": "image transformer validateConfig accepts an empty config object with the real schema",
+      "status": "passed"
+    },
+    {
+      "title": "image transformer validateConfig throws for a config that is not an object with the real schema",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

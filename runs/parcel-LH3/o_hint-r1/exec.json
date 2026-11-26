@@ -1,0 +1,72 @@
+{
+  "id": "parcel-LH3",
+  "repo": "parcel",
+  "function": "findAllFilesUp",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "some_fail",
+  "passed": 11,
+  "failed": 1,
+  "pending": 0,
+  "assertion_failures": 1,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) collects files in the package root directory and suggests close matches",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) recurses into subdirectories and collects nested files",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) collects directories when includeDirectories is true",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) does not collect top-level directories when includeDirectories is false",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) still descends into directories when they are not collected",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) omits the leading ./ when leadingDotSlash is false",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- 'utils'\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) does not stat or descend into entries whose relative path is too long",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) ignores entries that are neither files nor directories",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) starts from the package root rather than the requesting directory",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) does not read directories above the package root",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) strips extensions from suggestions when specifier has none, and keeps them otherwise",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) returns at most two suggestions",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -1,0 +1,56 @@
+{
+  "id": "parcel-HH1",
+  "repo": "parcel",
+  "function": "summarizeRequest",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "some_fail",
+  "passed": 7,
+  "failed": 1,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 1,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "summarizeRequest uses provided code as content and computes its byte size",
+      "status": "passed"
+    },
+    {
+      "title": "summarizeRequest computes size in bytes, not characters, for multi-byte code",
+      "status": "passed"
+    },
+    {
+      "title": "summarizeRequest handles empty code string as provided code",
+      "status": "passed"
+    },
+    {
+      "title": "summarizeRequest reads from the file system when no code is given",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "fs.readFile is not a function",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "summarizeRequest marks files inside node_modules as not source",
+      "status": "passed"
+    },
+    {
+      "title": "summarizeRequest marks files not in node_modules as source",
+      "status": "passed"
+    },
+    {
+      "title": "summarizeRequest returns only content, size and isSource",
+      "status": "passed"
+    },
+    {
+      "title": "summarizeRequest rejects when stat fails and no code is given",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -113,6 +113,8 @@ The C × O draw also skips generated files, CLI and dev tooling, bundle-runtime 
 | **TypeScript excluded** | We may miss newer, TypeScript-heavy code | Decided by the team (JavaScript only) given the deadline; listed as future work |
 | **Filter choices are judgment calls** | Changing filters could, in principle, shape the results | All filters are written in the sampler script, documented, and fixed **before** any tests are generated or results are seen |
 | **Functions with very few mutants** | Short functions (e.g. a 3-line function with 1 mutant) can only score 0% or 100%, which adds noise to paired tests | Kept in the sample. Mutant counts are reported with every score, and the paired tests are repeated with functions weighted by mutant count as a robustness check |
+| **parcel's native module is from a release** | Our parcel commit is mid-refactor and its Rust bindings don't compile, so the 2.16.3 release binary is used | parcel's JS only calls 4 long-standing native functions (`Hash`, `Resolver`, `hashBuffer`, `hashString`); the binary is the same for every condition, and leave-one-repo-out checks parcel's influence |
+
 
 ## Project files
 

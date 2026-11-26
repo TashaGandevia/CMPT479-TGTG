@@ -1,0 +1,85 @@
+{
+  "id": "prettier-HL1",
+  "repo": "prettier",
+  "function": "defineShortcut",
+  "runner": "jest",
+  "exit_code": 0,
+  "runtime_s": 0.7,
+  "status": "all_pass",
+  "passed": 13,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "defineShortcut defines a getter that returns the computed value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "defineShortcut defines a non-enumerable property",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "defineShortcut is present via Object.getOwnPropertyNames and `in`",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "defineShortcut calls the getter lazily and on each access",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "defineShortcut calls the getter with `this` bound to the object",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "defineShortcut creates an accessor descriptor with no setter, not configurable",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "defineShortcut ignores assignment (non-strict) or throws in strict mode, value unchanged",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "defineShortcut supports symbol keys",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "defineShortcut throws when redefining the same key (non-configurable) with a different getter",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "defineShortcut throws when the target is not an object",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "defineShortcut throws when the target is frozen",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "defineShortcut returns undefined",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "defineShortcut propagates errors thrown by the getter on access",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

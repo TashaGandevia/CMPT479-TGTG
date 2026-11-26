@@ -1,0 +1,100 @@
+{
+  "id": "node-restify-LH2",
+  "repo": "node-restify",
+  "function": "requestExpiry",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "some_fail",
+  "passed": 16,
+  "failed": 2,
+  "pending": 0,
+  "assertion_failures": 2,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "requestExpiry option validation throws if opts is not an object",
+      "status": "passed"
+    },
+    {
+      "title": "requestExpiry option validation throws if absoluteHeader is not a string",
+      "status": "passed"
+    },
+    {
+      "title": "requestExpiry option validation throws if startHeader missing without absoluteHeader",
+      "status": "passed"
+    },
+    {
+      "title": "requestExpiry option validation throws if timeoutHeader missing without absoluteHeader",
+      "status": "passed"
+    },
+    {
+      "title": "requestExpiry option validation accepts only absoluteHeader",
+      "status": "passed"
+    },
+    {
+      "title": "requestExpiry option validation accepts startHeader and timeoutHeader",
+      "status": "passed"
+    },
+    {
+      "title": "requestExpiry absolute mode calls next() with no args when not expired",
+      "status": "passed"
+    },
+    {
+      "title": "requestExpiry absolute mode calls next with GatewayTimeoutError when expired",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ ''\n- 'Request has expired'\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "requestExpiry absolute mode is not expired when expiry equals now",
+      "status": "passed"
+    },
+    {
+      "title": "requestExpiry absolute mode never expires if header is missing",
+      "status": "passed"
+    },
+    {
+      "title": "requestExpiry absolute mode never expires if header is not a number",
+      "status": "passed"
+    },
+    {
+      "title": "requestExpiry relative mode calls next() when start + timeout is in the future",
+      "status": "passed"
+    },
+    {
+      "title": "requestExpiry relative mode errors when start + timeout is in the past",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- 999500\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "requestExpiry relative mode never expires if start header missing",
+      "status": "passed"
+    },
+    {
+      "title": "requestExpiry relative mode never expires if timeout header missing",
+      "status": "passed"
+    },
+    {
+      "title": "requestExpiry relative mode never expires if headers are invalid",
+      "status": "passed"
+    },
+    {
+      "title": "requestExpiry repeated invocation does not recompute expiry on second run and re-checks time",
+      "status": "passed"
+    },
+    {
+      "title": "requestExpiry repeated invocation shares expiry state across different handlers",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

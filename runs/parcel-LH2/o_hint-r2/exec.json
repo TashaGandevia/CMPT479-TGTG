@@ -1,0 +1,72 @@
+{
+  "id": "parcel-LH2",
+  "repo": "parcel",
+  "function": "findGlobRoot",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.2,
+  "status": "all_pass",
+  "passed": 13,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "findGlobRoot (via getRootDir) returns the full directory when there is no glob",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) does not treat a glob in the file name as part of the directory",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) cuts the directory at the first glob segment (*)",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) cuts the directory at a globstar (**) segment",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) cuts at the earliest glob segment when several are present",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) cuts at the earliest glob when a later glob is also present (reverse order)",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) handles brace patterns as glob segments",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) handles relative paths with a glob segment",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) returns an empty string when the first segment of a relative dir is a glob",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) returns an empty string when the glob directly follows the root",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) uses the glob-trimmed directory when computing a common root of multiple files",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) computes the same root for two files sharing a glob-trimmed directory",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) keeps a deeper common root when globs appear only below it",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

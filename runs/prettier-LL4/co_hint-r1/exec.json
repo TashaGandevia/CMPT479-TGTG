@@ -1,0 +1,45 @@
+{
+  "id": "prettier-LL4",
+  "repo": "prettier",
+  "function": "clearEditorconfigCache",
+  "runner": "jest",
+  "exit_code": 0,
+  "runtime_s": 0.5,
+  "status": "all_pass",
+  "passed": 5,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "clearEditorconfigCache does not throw when the cache is empty and returns undefined",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "clearEditorconfigCache returns cached result before clearing",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "clearEditorconfigCache forces reload from disk after clearing the cache",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "clearEditorconfigCache returns a new promise after clearing the cache",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "clearEditorconfigCache can be called repeatedly",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -1,0 +1,47 @@
+{
+  "id": "webpack-HH2",
+  "repo": "webpack",
+  "function": "moduleGroup",
+  "runner": "jest",
+  "exit_code": 1,
+  "runtime_s": 0.6,
+  "status": "some_fail",
+  "passed": 3,
+  "failed": 2,
+  "pending": 0,
+  "assertion_failures": 2,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "moduleGroup (via stats.toJson groupModulesByAttributes) creates at least one module group when grouping by attributes",
+      "status": "failed",
+      "message": "Error: expect(received).toBeGreaterThan(expected)\n\nExpected: > 0\nReceived:   0\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-HH2.test.js:105:25)\n    at Promise.finally.completed (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:1557:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:1497:10)\n    at _callCircusTest (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:1007:40)\n    at _runTest (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:947:3)\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:849:7\n    at _runTestsForDescribeBlock (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:862:11)\n    at _runTestsForDescribeBlock (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:857:11)\n    at run (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:761:3)\n    at runAndTransformResultsToJestFormat (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:1918:21)\n    at jestAdapter (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/runner.js:101:19)\n    at runTestInternal (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-runner/build/index.js:275:16)\n    at runTest (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-runner/build/index.js:343:7)",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "moduleGroup (via stats.toJson groupModulesByAttributes) sums size of children in each group",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "moduleGroup (via stats.toJson groupModulesByAttributes) sums per-type sizes of children in each group",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "moduleGroup (via stats.toJson groupModulesByAttributes) keeps the total size equal to the ungrouped total",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "moduleGroup (via stats.toJson groupModulesByAttributes) includes all four modules in a group covering their sizes",
+      "status": "failed",
+      "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 356\nReceived: 0\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-HH2.test.js:138:24)\n    at Promise.finally.completed (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:1557:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:1497:10)\n    at _callCircusTest (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:1007:40)\n    at _runTest (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:947:3)\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:849:7\n    at _runTestsForDescribeBlock (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:862:11)\n    at _runTestsForDescribeBlock (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:857:11)\n    at run (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:761:3)\n    at runAndTransformResultsToJestFormat (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:1918:21)\n    at jestAdapter (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/runner.js:101:19)\n    at runTestInternal (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-runner/build/index.js:275:16)\n    at runTest (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-runner/build/index.js:343:7)",
+      "failure_kind": "assertion"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

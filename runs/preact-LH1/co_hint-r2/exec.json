@@ -1,0 +1,75 @@
+{
+  "id": "preact-LH1",
+  "repo": "preact",
+  "function": "createEventProxy",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 11,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "createEventProxy (via setProperty) registers a proxy that calls the handler with the event",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) marks the event with a numeric _dispatched timestamp",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) increments the clock for each new event",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) returns the return value of the handler",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) passes the event through options.event when defined",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) does nothing and returns undefined when the element has no _listeners",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) skips handlers attached after the event started dispatching (bubbling to new element)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) calls handlers attached before the event started dispatching when bubbling",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) uses separate listeners for capture and non-capture handlers",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) invokes the latest handler after an update without re-adding the listener",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) a replaced handler inherits the _attached time so in-flight events still reach it",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

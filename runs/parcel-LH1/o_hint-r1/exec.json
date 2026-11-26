@@ -1,0 +1,76 @@
+{
+  "id": "parcel-LH1",
+  "repo": "parcel",
+  "function": "getConfigKeyContentHash",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "some_fail",
+  "passed": 10,
+  "failed": 2,
+  "pending": 0,
+  "assertion_failures": 2,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "getConfigKeyContentHash hashes object values with hashObject",
+      "status": "passed"
+    },
+    {
+      "title": "getConfigKeyContentHash hashes primitive string values with hashString of the JSON",
+      "status": "passed"
+    },
+    {
+      "title": "getConfigKeyContentHash hashes number and boolean values",
+      "status": "passed"
+    },
+    {
+      "title": "getConfigKeyContentHash returns a non-empty string for an existing key",
+      "status": "passed"
+    },
+    {
+      "title": "getConfigKeyContentHash returns an empty string when the key is missing",
+      "status": "passed"
+    },
+    {
+      "title": "getConfigKeyContentHash returns an empty string when the key value is null",
+      "status": "passed"
+    },
+    {
+      "title": "getConfigKeyContentHash returns an empty string when the config file does not exist",
+      "status": "passed"
+    },
+    {
+      "title": "getConfigKeyContentHash returns different hashes for different values",
+      "status": "passed"
+    },
+    {
+      "title": "getConfigKeyContentHash returns the same hash for equal values under different keys",
+      "status": "passed"
+    },
+    {
+      "title": "getConfigKeyContentHash caches the hash for subsequent calls with the same file and key",
+      "status": "passed"
+    },
+    {
+      "title": "getConfigKeyContentHash does not cache empty results for missing keys",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ ''\n- '19fc478ab0c5f95f'\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "getConfigKeyContentHash caches per key within the same file",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'ce073c7c06538e4d'\n- '603a3997832f9f5e'\n",
+      "failure_kind": "assertion"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

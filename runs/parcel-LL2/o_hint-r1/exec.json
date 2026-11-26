@@ -1,0 +1,40 @@
+{
+  "id": "parcel-LL2",
+  "repo": "parcel",
+  "function": "registerCoreWithSerializer",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "some_fail",
+  "passed": 3,
+  "failed": 1,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 1,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "registerCoreWithSerializer does not throw when called",
+      "status": "passed"
+    },
+    {
+      "title": "registerCoreWithSerializer is idempotent and can be called multiple times without throwing",
+      "status": "passed"
+    },
+    {
+      "title": "registerCoreWithSerializer returns undefined",
+      "status": "passed"
+    },
+    {
+      "title": "registerCoreWithSerializer registers Graph so instances survive a serialize/deserialize round trip",
+      "status": "failed",
+      "hook": false,
+      "errorName": "Error",
+      "message": "\"from\" node '0' not found",
+      "failure_kind": "runtime"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

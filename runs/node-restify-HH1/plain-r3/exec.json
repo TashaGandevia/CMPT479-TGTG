@@ -1,0 +1,68 @@
+{
+  "id": "node-restify-HH1",
+  "repo": "node-restify",
+  "function": "formatJSON",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "all_pass",
+  "passed": 12,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "formatJSON should stringify an object body",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON should set Content-Length header to byte length of output",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON should compute Content-Length in bytes, not characters",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON should return \"null\" when body is undefined",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON should return \"null\" when body is null",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON should format string body as a JSON string",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON should format number and boolean bodies",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON should format an array body",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON should use toJSON when available",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON should throw InternalServerError on circular structures",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON should not set Content-Length when formatting fails",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON should throw InternalServerError when toJSON throws",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

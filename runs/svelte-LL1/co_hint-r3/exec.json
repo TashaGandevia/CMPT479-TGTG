@@ -1,0 +1,45 @@
+{
+  "id": "svelte-LL1",
+  "repo": "svelte",
+  "function": "remove_textarea_child",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 5,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "remove_textarea_child clears text content when hydrating and the textarea has a child",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "remove_textarea_child does not clear when hydrating but there is no first child",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "remove_textarea_child does nothing when not hydrating, even if there is a child",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "remove_textarea_child returns undefined",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "remove_textarea_child treats a falsy but non-null first child (undefined) as a child",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

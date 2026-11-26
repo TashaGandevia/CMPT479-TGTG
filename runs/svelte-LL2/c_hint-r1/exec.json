@@ -1,0 +1,90 @@
+{
+  "id": "svelte-LL2",
+  "repo": "svelte",
+  "function": "bind_current_time",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 14,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "bind_current_time schedules a raf and registers a timeupdate listener",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time sets media.currentTime from get() in the render effect",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time coerces the value from get() to a number",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time does not set currentTime when get() returns NaN-ish values",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time does not reassign currentTime if value is unchanged on re-run",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time calls set with media.currentTime when the raf callback runs and the value changed",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time does not call set again if currentTime did not change",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time does not call set when currentTime equals the value just written by the effect",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time cancels the previous frame and schedules a new one while playing",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time does not schedule a new frame when paused",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time uses the same callback for raf and timeupdate",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time uses get as set when set is omitted",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time cleans up on teardown",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time teardown cancels the latest raf id",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

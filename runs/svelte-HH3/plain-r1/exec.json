@@ -1,0 +1,90 @@
+{
+  "id": "svelte-HH3",
+  "repo": "svelte",
+  "function": "update_derived",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.5,
+  "status": "all_pass",
+  "passed": 14,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "update_derived increments a number by 1 by default and returns the old value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived increments by a custom positive delta",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived decrements with a negative delta",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived handles zero delta",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived handles floats",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived works with bigint values",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived converts delta to BigInt for bigint values",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived works with bigint and custom delta",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived calls derived once to read and once to write",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived produces NaN for undefined values",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived coerces numeric strings via JS addition semantics",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived treats null as 0",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived propagates errors thrown by derived",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived throws when mixing bigint with a non-integer delta",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

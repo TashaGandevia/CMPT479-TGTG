@@ -1,0 +1,70 @@
+{
+  "id": "svelte-LH4",
+  "repo": "svelte",
+  "function": "internal_set",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 10,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "internal_set updates the source value and returns the new value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set returns the value even when it is equal to the current one",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set does not bump the write version when the value is unchanged",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set bumps the write version when the value changes",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set records the old value in old_values",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set does not record anything in old_values when value is unchanged",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set treats the same object reference as equal but a different object as changed",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set treats NaN as changed since it uses strict equality",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set invalidates dependent deriveds",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set does not change derived results when set to an equal value",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

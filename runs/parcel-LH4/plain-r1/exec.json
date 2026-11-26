@@ -1,0 +1,64 @@
+{
+  "id": "parcel-LH4",
+  "repo": "parcel",
+  "function": "createClientPipeTransport",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "all_pass",
+  "passed": 11,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "createClientPipeTransport (via createServer) resolves with an object that has a close function",
+      "status": "passed"
+    },
+    {
+      "title": "createClientPipeTransport (via createServer) listens on the given pipe so clients can connect",
+      "status": "passed"
+    },
+    {
+      "title": "createClientPipeTransport (via createServer) calls setup with a message connection when a client connects",
+      "status": "passed"
+    },
+    {
+      "title": "createClientPipeTransport (via createServer) calls setup once per connected client",
+      "status": "passed"
+    },
+    {
+      "title": "createClientPipeTransport (via createServer) wires the connection so JSON-RPC requests get responses",
+      "status": "passed"
+    },
+    {
+      "title": "createClientPipeTransport (via createServer) delivers notifications from the client to the setup connection",
+      "status": "passed"
+    },
+    {
+      "title": "createClientPipeTransport (via createServer) close() resolves and stops accepting connections",
+      "status": "passed"
+    },
+    {
+      "title": "createClientPipeTransport (via createServer) close() resolves with undefined",
+      "status": "passed"
+    },
+    {
+      "title": "createClientPipeTransport (via createServer) close() rejects when the server is already closed",
+      "status": "passed"
+    },
+    {
+      "title": "createClientPipeTransport (via createServer) rejects when the server cannot listen on the pipe",
+      "status": "passed"
+    },
+    {
+      "title": "createClientPipeTransport (via createServer) rejects when the pipe is already in use",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

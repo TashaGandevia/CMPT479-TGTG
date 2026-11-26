@@ -1,0 +1,72 @@
+{
+  "id": "parcel-LL3",
+  "repo": "parcel",
+  "function": "report",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 13,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "ReporterRunner.report calls every reporter with event, options, logger and tracer",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner.report calls reporters in order and awaits each one",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner.report does nothing when there are no reporters",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner.report passes the same event through when it has no diagnostics",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner.report sanitises diagnostics given as an Error without mutating the original event",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner.report keeps an array of diagnostics as diagnostics",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner.report creates and ends a measurement for non-trace events",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner.report does not measure trace events",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner.report records errors, logs them, ends the measurement and continues with other reporters",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner.report handles synchronous throws from a reporter",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner.report does not log reporter errors to the console for buildSuccess events but still records them",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner.report accumulates errors across multiple calls",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner.report does not throw when a trace event reporter fails",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -1,0 +1,60 @@
+{
+  "id": "parcel-LH1",
+  "repo": "parcel",
+  "function": "getConfigKeyContentHash",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "some_fail",
+  "passed": 8,
+  "failed": 1,
+  "pending": 0,
+  "assertion_failures": 1,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "getConfigKeyContentHash returns hashObject of the value when the config key is an object",
+      "status": "passed"
+    },
+    {
+      "title": "getConfigKeyContentHash returns hashString of the JSON string when the value is a string",
+      "status": "passed"
+    },
+    {
+      "title": "getConfigKeyContentHash hashes primitive numbers and booleans via JSON.stringify",
+      "status": "passed"
+    },
+    {
+      "title": "getConfigKeyContentHash returns an empty string when the key is missing from the config",
+      "status": "passed"
+    },
+    {
+      "title": "getConfigKeyContentHash returns an empty string when the key value is null",
+      "status": "passed"
+    },
+    {
+      "title": "getConfigKeyContentHash caches the hash and does not re-read the file on subsequent calls",
+      "status": "passed"
+    },
+    {
+      "title": "getConfigKeyContentHash uses separate cache entries for different keys in the same file",
+      "status": "passed"
+    },
+    {
+      "title": "getConfigKeyContentHash does not cache the empty result for a missing key",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ ''\n- '3a8a83351e67beae'\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "getConfigKeyContentHash reads the file through options.inputFS",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

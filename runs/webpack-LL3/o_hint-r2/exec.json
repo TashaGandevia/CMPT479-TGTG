@@ -1,0 +1,75 @@
+{
+  "id": "webpack-LL3",
+  "repo": "webpack",
+  "function": "processQueue",
+  "runner": "jest",
+  "exit_code": 0,
+  "runtime_s": 0.7,
+  "status": "all_pass",
+  "passed": 11,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "processAsyncTree / processQueue calls callback immediately for empty items without calling processor",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processAsyncTree / processQueue processes items synchronously in LIFO order up to concurrency",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processAsyncTree / processQueue calls callback synchronously when all processors complete synchronously",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processAsyncTree / processQueue processes all items and calls callback once at the end",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processAsyncTree / processQueue respects the concurrency limit",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processAsyncTree / processQueue processes items pushed by the processor",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processAsyncTree / processQueue processes items pushed synchronously during processing",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processAsyncTree / processQueue reports the first error and does not call callback again",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processAsyncTree / processQueue does not start further processing after an error",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processAsyncTree / processQueue does not call callback while items are still in flight",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processAsyncTree / processQueue starts queued items after a slot frees up",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

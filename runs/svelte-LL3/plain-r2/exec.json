@@ -1,0 +1,55 @@
+{
+  "id": "svelte-LL3",
+  "repo": "svelte",
+  "function": "reconnect",
+  "runner": "vitest",
+  "exit_code": 1,
+  "runtime_s": 0.4,
+  "status": "some_fail",
+  "passed": 1,
+  "failed": 5,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 5,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "reconnect (via get) derived is not connected when read outside of an effect",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "reconnect (via get) connects a derived that is read inside an effect and registers it on its deps",
+      "status": "failed",
+      "message": "TypeError: __vite_ssr_import_1__.flushSync is not a function\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/svelte/tgtg-tests/svelte-LL3.test.js:36:3\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:146:14\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:533:11\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:39:7)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1056:17)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)\n    at runFiles (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1262:5)\n    at startTests (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1271:3)",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "reconnect (via get) reconnects a previously computed, disconnected derived to its deps when read in an effect",
+      "status": "failed",
+      "message": "TypeError: __vite_ssr_import_1__.flushSync is not a function\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/svelte/tgtg-tests/svelte-LL3.test.js:62:3\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:146:14\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:533:11\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:39:7)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1056:17)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)\n    at runFiles (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1262:5)\n    at startTests (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1271:3)",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "reconnect (via get) recursively reconnects nested disconnected deriveds",
+      "status": "failed",
+      "message": "TypeError: __vite_ssr_import_1__.flushSync is not a function\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/svelte/tgtg-tests/svelte-LL3.test.js:82:3\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:146:14\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:533:11\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:39:7)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1056:17)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)\n    at runFiles (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1262:5)\n    at startTests (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1271:3)",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "reconnect (via get) does not duplicate registration on a shared dependency in a diamond graph",
+      "status": "failed",
+      "message": "TypeError: __vite_ssr_import_1__.flushSync is not a function\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/svelte/tgtg-tests/svelte-LL3.test.js:133:3\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:146:14\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:533:11\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:39:7)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1056:17)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)\n    at runFiles (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1262:5)\n    at startTests (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1271:3)",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "reconnect (via get) handles a derived without dependencies",
+      "status": "failed",
+      "message": "TypeError: __vite_ssr_import_1__.flushSync is not a function\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/svelte/tgtg-tests/svelte-LL3.test.js:169:3\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:146:14\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:533:11\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:39:7)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1056:17)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)\n    at runFiles (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1262:5)\n    at startTests (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1271:3)",
+      "failure_kind": "runtime"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

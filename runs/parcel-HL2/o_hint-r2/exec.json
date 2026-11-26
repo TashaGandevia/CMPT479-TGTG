@@ -1,0 +1,52 @@
+{
+  "id": "parcel-HL2",
+  "repo": "parcel",
+  "function": "usedSymbolsUpAmbiguous",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "some_fail",
+  "passed": 0,
+  "failed": 4,
+  "pending": 0,
+  "assertion_failures": 1,
+  "runtime_errors": 3,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "usedSymbolsUpAmbiguous (via propagateSymbols) sets the resolved value directly when there is no previous value",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "The expression evaluated to a falsy value:\n\n  (up.has('foo'))\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "usedSymbolsUpAmbiguous (via propagateSymbols) keeps the resolved value when the previous value points to the same asset and symbol",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "Cannot read properties of undefined (reading 'asset')",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "usedSymbolsUpAmbiguous (via propagateSymbols) marks the symbol as ambiguous (undefined) when it now resolves to a different asset",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "Cannot read properties of undefined (reading 'asset')",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "usedSymbolsUpAmbiguous (via propagateSymbols) marks the symbol as ambiguous when the same asset now exposes a different symbol",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "Cannot read properties of undefined (reading 'symbol')",
+      "failure_kind": "runtime"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

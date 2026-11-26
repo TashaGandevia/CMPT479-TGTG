@@ -1,0 +1,72 @@
+{
+  "id": "node-restify-LL1",
+  "repo": "node-restify",
+  "function": "updateReject",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "some_fail",
+  "passed": 7,
+  "failed": 3,
+  "pending": 0,
+  "assertion_failures": 3,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "cpuUsageThrottle updateReject should query pidusage with the current process pid",
+      "status": "passed"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject should update _cpu and _reject from a valid stat",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- 0.75\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject should produce a negative _reject when under the limit",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- 0.25\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject should requeue itself after a successful stat",
+      "status": "passed"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject should requeue itself and not change state on error",
+      "status": "passed"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject should ignore stat objects without a numeric cpu",
+      "status": "passed"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject should ignore NaN cpu values",
+      "status": "passed"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject should ignore a missing stat",
+      "status": "passed"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject should not update timeoutStart when stat is invalid",
+      "status": "passed"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject should compute _timeoutDelta and reset _timeoutStart",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly equal:\n\nundefined !== NaN\n",
+      "failure_kind": "assertion"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

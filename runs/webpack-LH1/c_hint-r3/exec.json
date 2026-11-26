@@ -1,0 +1,101 @@
+{
+  "id": "webpack-LH1",
+  "repo": "webpack",
+  "function": "create",
+  "runner": "jest",
+  "exit_code": 1,
+  "runtime_s": 0.6,
+  "status": "some_fail",
+  "passed": 15,
+  "failed": 1,
+  "pending": 0,
+  "assertion_failures": 1,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "create (via webpack) single options object creates a Compiler for a valid options object",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "create (via webpack) single options object applies the given options to the compiler",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "create (via webpack) single options object throws a validation error for invalid options (no callback)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "create (via webpack) single options object throws for unknown properties",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "create (via webpack) single options object runs the compiler and passes stats to the callback when watch is falsy",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "create (via webpack) single options object propagates run error to the callback",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "create (via webpack) single options object calls compiler.watch with watchOptions when watch is true and a callback is given",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "create (via webpack) single options object uses an empty object as watchOptions when none given",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "create (via webpack) single options object passes validation errors to the callback asynchronously and returns null",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "create (via webpack) single options object emits a deprecation warning when watch is set without a callback",
+      "status": "failed",
+      "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-LH1.test.js:138:18)\n    at Promise.finally.completed (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:1557:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:1497:10)\n    at _callCircusTest (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:1007:40)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at _runTest (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:947:3)\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:849:7\n    at _runTestsForDescribeBlock (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:862:11)\n    at _runTestsForDescribeBlock (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:857:11)\n    at _runTestsForDescribeBlock (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:857:11)\n    at run (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:761:3)\n    at runAndTransformResultsToJestFormat (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:1918:21)\n    at jestAdapter (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/runner.js:101:19)\n    at runTestInternal (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-runner/build/index.js:275:16)\n    at runTest (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-runner/build/index.js:343:7",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "create (via webpack) array of options creates a MultiCompiler",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "create (via webpack) array of options creates a MultiCompiler for an empty array",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "create (via webpack) array of options throws if any element is invalid",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "create (via webpack) array of options passes validation error to callback and returns null for invalid array",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "create (via webpack) array of options watches with an array of watchOptions when any config has watch set",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "create (via webpack) array of options runs when no config has watch set",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

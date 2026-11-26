@@ -1,0 +1,68 @@
+{
+  "id": "node-restify-HH1",
+  "repo": "node-restify",
+  "function": "formatJSON",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "all_pass",
+  "passed": 12,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "formatJSON serializes an object to JSON and returns the string",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON serializes arrays",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON serializes strings with quotes",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON serializes numbers and booleans",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON serializes null as \"null\"",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON returns \"null\" when body is undefined",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON returns \"null\" when body is omitted",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON sets Content-Length header to the serialized length",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON sets Content-Length in bytes for multibyte characters",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON throws InternalServerError for circular structures",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON throws InternalServerError when toJSON throws",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON uses toJSON output when provided",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

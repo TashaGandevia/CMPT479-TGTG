@@ -1,0 +1,80 @@
+{
+  "id": "svelte-HH1",
+  "repo": "svelte",
+  "function": "update_store",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.5,
+  "status": "all_pass",
+  "passed": 12,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "update_store increments by 1 by default and calls store.set with the new value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_store returns the original value, not the updated one",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_store supports a custom positive delta",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_store supports a negative delta (decrement)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_store supports a zero delta",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_store works with floating point values",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_store works with a real store-like object that holds state",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_store uses default delta when undefined is passed explicitly",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_store concatenates when value is a string (JS + semantics)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_store produces NaN when value is undefined",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_store propagates errors thrown by store.set",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_store throws if store has no set method",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

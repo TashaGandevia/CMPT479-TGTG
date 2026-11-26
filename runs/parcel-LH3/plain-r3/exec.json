@@ -1,0 +1,68 @@
+{
+  "id": "parcel-LH3",
+  "repo": "parcel",
+  "function": "findAllFilesUp",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "some_fail",
+  "passed": 10,
+  "failed": 1,
+  "pending": 0,
+  "assertion_failures": 1,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) collects files found in the root directory",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    './foo.js',\n+   './bar.js'\n  ]\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) recurses into subdirectories and collects nested files",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) includes directories by default",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) excludes directories when includeDirectories is false",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) omits the leading ./ when leadingDotSlash is false",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) does not collect entries that are neither files nor directories",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) returns an empty list for an empty directory",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) skips stat for items whose relative path is not shorter than maxlength",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) does not recurse into directories whose name is too long",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) starts from the package root and computes paths relative to the given dir",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) returns at most two suggestions",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

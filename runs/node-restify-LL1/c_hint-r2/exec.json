@@ -1,0 +1,116 @@
+{
+  "id": "node-restify-LL1",
+  "repo": "node-restify",
+  "function": "updateReject",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "some_fail",
+  "passed": 4,
+  "failed": 10,
+  "pending": 0,
+  "assertion_failures": 5,
+  "runtime_errors": 5,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "cpuUsageThrottle updateReject calls pidusage with the current process pid on creation",
+      "status": "passed"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject requeues itself even when pidusage returns an error",
+      "status": "passed"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject does not change state when stat is missing",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "Cannot read properties of undefined (reading 'insert')",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject does not change state when stat.cpu is not a number",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "Cannot read properties of undefined (reading 'insert')",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject does not change state when stat.cpu is NaN",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "Cannot read properties of undefined (reading 'insert')",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject still requeues when stat is invalid",
+      "status": "passed"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject inserts cpu / 100 into the ewma and updates _cpu",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "Cannot read properties of undefined (reading 'insert')",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject computes _reject from cpu, limit and max",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly equal:\n\nundefined !== NaN\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject produces a negative _reject when cpu is below the limit",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "The expression evaluated to a falsy value:\n\n  assert.ok(plugin._reject < 0)\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject accepts a cpu value of 0 as valid",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "Cannot read properties of undefined (reading 'insert')",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject computes _timeoutDelta and resets _timeoutStart",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly equal:\n\nundefined !== 150\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject has zero _timeoutDelta when called exactly on schedule",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly equal:\n\nundefined !== 0\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject schedules the next update after a successful stat",
+      "status": "passed"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject stores the timer handle in _timeout",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "The expression evaluated to a falsy value:\n\n  assert.ok(plugin._timeout)\n",
+      "failure_kind": "assertion"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

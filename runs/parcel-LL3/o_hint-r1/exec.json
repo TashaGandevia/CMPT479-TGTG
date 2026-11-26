@@ -1,0 +1,68 @@
+{
+  "id": "parcel-LL3",
+  "repo": "parcel",
+  "function": "report",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "all_pass",
+  "passed": 12,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "ReporterRunner.report passes the event, options, logger and tracer to every reporter",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner.report calls reporters in order",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner.report does nothing when there are no reporters",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner.report sanitises diagnostics before passing them to reporters",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner.report passes the same event object when there are no diagnostics",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner.report captures reporter errors, logs them, and continues with other reporters",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner.report captures synchronous throws from reporters",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner.report does not log to the console for buildSuccess events but still records the error",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner.report accumulates errors from multiple reporters",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner.report measures non-trace events per reporter and ends the measurement",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner.report ends the measurement even when the reporter throws",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner.report does not measure trace events",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

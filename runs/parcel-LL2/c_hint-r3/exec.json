@@ -1,0 +1,19 @@
+{
+  "id": "parcel-LL2",
+  "repo": "parcel",
+  "function": "registerCoreWithSerializer",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.2,
+  "status": "load_error",
+  "passed": 0,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [],
+  "load_error": "ReferenceError: require is not defined in ES module scope, you can use import instead",
+  "suite_error": null
+}

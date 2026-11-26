@@ -1,0 +1,55 @@
+{
+  "id": "preact-HL3",
+  "repo": "preact",
+  "function": "startTransition",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 7,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "startTransition calls the callback exactly once",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "startTransition calls the callback synchronously",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "startTransition calls the callback with no arguments",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "startTransition returns undefined even if the callback returns a value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "startTransition propagates errors thrown by the callback",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "startTransition allows state-updating side effects inside the callback to run",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "startTransition throws if no callback is provided",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

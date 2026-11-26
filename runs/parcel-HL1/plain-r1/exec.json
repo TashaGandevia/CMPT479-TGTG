@@ -1,0 +1,72 @@
+{
+  "id": "parcel-HL1",
+  "repo": "parcel",
+  "function": "traverseAll",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "all_pass",
+  "passed": 13,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "traverseAll (via remapAstLocations) does nothing when program is null/undefined",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) visits the root node",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) visits nodes of unknown type without traversing children",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) visits children in VISITOR_KEYS order, depth-first pre-order",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) visits array children in order",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) skips null/undefined children and null entries in arrays",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) ignores properties that are not listed in VISITOR_KEYS",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) still traverses children of nodes without loc",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) does not look up mappings for nodes whose loc has no start",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) passes start line and column to findClosestMapping",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) nulls loc of visited nodes without mappings, including nested ones",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) applies the visitor to every node when mappings exist",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) handles deeply nested trees",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

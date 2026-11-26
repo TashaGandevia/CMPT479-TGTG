@@ -1,0 +1,80 @@
+{
+  "id": "svelte-LH4",
+  "repo": "svelte",
+  "function": "internal_set",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 12,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "internal_set returns the value that was passed in when it differs from the current one",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set updates source.v when the value changes",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set returns the value and leaves source.v untouched when the value is equal",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set does not touch the write version when the value is equal",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set increments the write version when the value changes",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set gives each change a larger write version than the previous one",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set records the old value in old_values when the value changes",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set does not record anything in old_values when the value is equal",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set treats a different object reference as a change for strict-equality sources",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set does not change when the same object reference is set",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set can handle undefined and null transitions",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set keeps the latest value after several consecutive sets",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

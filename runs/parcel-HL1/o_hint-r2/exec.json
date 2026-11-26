@@ -1,0 +1,72 @@
+{
+  "id": "parcel-HL1",
+  "repo": "parcel",
+  "function": "traverseAll",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "all_pass",
+  "passed": 13,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "traverseAll (via remapAstLocations) does nothing when program is null/undefined",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) visits the root node itself",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) visits nodes in pre-order following VISITOR_KEYS order",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) traverses array children in order",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) skips null/undefined entries in arrays and null single children",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) does not traverse children of node types without VISITOR_KEYS",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) only traverses keys listed in VISITOR_KEYS",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) handles empty arrays",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) still traverses children of nodes that have no loc",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) applies the visitor to every node so locations are remapped",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) nulls loc of nested nodes with no mapping and continues traversal",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) passes loc start line and column to findClosestMapping",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) traverses deeply nested structures",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

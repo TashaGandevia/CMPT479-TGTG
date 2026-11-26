@@ -1,0 +1,65 @@
+{
+  "id": "webpack-LL1",
+  "repo": "webpack",
+  "function": "processBlock",
+  "runner": "jest",
+  "exit_code": 0,
+  "runtime_s": 0.6,
+  "status": "all_pass",
+  "passed": 9,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "buildChunkGraph processBlock (via webpack) adds all synchronously referenced modules to the entry chunk",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "buildChunkGraph processBlock (via webpack) creates a separate chunk for async blocks and keeps the module out of the parent",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "buildChunkGraph processBlock (via webpack) skips modules that are already available from parent chunks",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "buildChunkGraph processBlock (via webpack) includes shared modules in sibling async chunks when not available in the parent",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "buildChunkGraph processBlock (via webpack) handles circular dependencies without duplicating or looping",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "buildChunkGraph processBlock (via webpack) does not add a module twice when referenced multiple times from the same chunk",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "buildChunkGraph processBlock (via webpack) traverses nested async blocks inside other blocks",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "buildChunkGraph processBlock (via webpack) processes multiple async blocks in the same module",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "buildChunkGraph processBlock (via webpack) records ordering of chunk group children from the entry",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

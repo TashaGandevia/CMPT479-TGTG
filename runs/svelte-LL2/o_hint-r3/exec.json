@@ -1,0 +1,85 @@
+{
+  "id": "svelte-LL2",
+  "repo": "svelte",
+  "function": "bind_current_time",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.5,
+  "status": "all_pass",
+  "passed": 13,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "bind_current_time requests an animation frame and listens to timeupdate",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time calls set when the media currentTime changes (via timeupdate)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time does not call set again if currentTime did not change",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time does not schedule another frame while paused",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time keeps scheduling frames while playing",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time cancels the previous frame before handling the callback",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time writes the value from get() to media.currentTime in the render effect",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time coerces the value from get() to a number",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time ignores NaN values from get()",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time does not reassign currentTime if value equals the last seen value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time does not call set after the effect writes the same value to media",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time uses get as set when set is not provided",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time cleans up on teardown",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

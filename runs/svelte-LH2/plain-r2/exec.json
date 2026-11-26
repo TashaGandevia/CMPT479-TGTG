@@ -1,0 +1,99 @@
+{
+  "id": "svelte-LH2",
+  "repo": "svelte",
+  "function": "analyze_module",
+  "runner": "vitest",
+  "exit_code": 1,
+  "runtime_s": 0.5,
+  "status": "some_fail",
+  "passed": 5,
+  "failed": 9,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 9,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "analyze_module returns an analysis with fixed module-level flags",
+      "status": "failed",
+      "message": "TypeError: Cannot read properties of undefined (reading 'async')\n    at Identifier (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/phases/2-analyze/visitors/Identifier.js:162:87)\n    at next (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:107:21)\n    at _ (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/phases/2-analyze/index.js:140:3)\n    at visit (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:101:13)\n    at Object.next (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:63:23)\n    at VariableDeclarator (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/phases/2-analyze/visitors/VariableDeclarator.js:158:11)\n    at next (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:107:21)\n    at _ (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/phases/2-analyze/index.js:140:3)\n    at visit (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:101:13)\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:52:25",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "analyze_module uses the filename option as the analysis name",
+      "status": "failed",
+      "message": "TypeError: Cannot read properties of undefined (reading 'async')\n    at Identifier (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/phases/2-analyze/visitors/Identifier.js:162:87)\n    at next (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:107:21)\n    at _ (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/phases/2-analyze/index.js:140:3)\n    at visit (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:101:13)\n    at Object.next (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:63:23)\n    at VariableDeclarator (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/phases/2-analyze/visitors/VariableDeclarator.js:158:11)\n    at next (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:107:21)\n    at _ (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/phases/2-analyze/index.js:140:3)\n    at visit (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:101:13)\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:52:25",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "analyze_module initialises empty collections",
+      "status": "failed",
+      "message": "TypeError: Cannot read properties of undefined (reading 'async')\n    at Identifier (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/phases/2-analyze/visitors/Identifier.js:162:87)\n    at next (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:107:21)\n    at _ (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/phases/2-analyze/index.js:140:3)\n    at visit (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:101:13)\n    at Object.next (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:63:23)\n    at VariableDeclarator (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/phases/2-analyze/visitors/VariableDeclarator.js:158:11)\n    at next (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:107:21)\n    at _ (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/phases/2-analyze/index.js:140:3)\n    at visit (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:101:13)\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:52:25",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "analyze_module returns the parsed program AST",
+      "status": "failed",
+      "message": "TypeError: Cannot read properties of undefined (reading 'async')\n    at Identifier (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/phases/2-analyze/visitors/Identifier.js:162:87)\n    at next (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:107:21)\n    at _ (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/phases/2-analyze/index.js:140:3)\n    at visit (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:101:13)\n    at Object.next (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:63:23)\n    at VariableDeclarator (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/phases/2-analyze/visitors/VariableDeclarator.js:158:11)\n    at next (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:107:21)\n    at _ (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/phases/2-analyze/index.js:140:3)\n    at visit (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:101:13)\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:52:25",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "analyze_module creates a scope containing top-level declarations",
+      "status": "failed",
+      "message": "TypeError: Cannot read properties of undefined (reading 'async')\n    at Identifier (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/phases/2-analyze/visitors/Identifier.js:162:87)\n    at next (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:107:21)\n    at _ (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/phases/2-analyze/index.js:140:3)\n    at visit (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:101:13)\n    at Object.next (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:63:23)\n    at VariableDeclarator (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/phases/2-analyze/visitors/VariableDeclarator.js:158:11)\n    at next (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:107:21)\n    at _ (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/phases/2-analyze/index.js:140:3)\n    at visit (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:101:13)\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:52:25",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "analyze_module reports has_await as false when there is no await",
+      "status": "failed",
+      "message": "TypeError: Cannot read properties of undefined (reading 'async')\n    at Identifier (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/phases/2-analyze/visitors/Identifier.js:162:87)\n    at next (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:107:21)\n    at _ (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/phases/2-analyze/index.js:140:3)\n    at visit (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:101:13)\n    at Object.next (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:63:23)\n    at VariableDeclarator (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/phases/2-analyze/visitors/VariableDeclarator.js:158:11)\n    at next (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:107:21)\n    at _ (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/phases/2-analyze/index.js:140:3)\n    at visit (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:101:13)\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:52:25",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "analyze_module collects comments",
+      "status": "failed",
+      "message": "TypeError: Cannot read properties of undefined (reading 'async')\n    at Identifier (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/phases/2-analyze/visitors/Identifier.js:162:87)\n    at next (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:107:21)\n    at _ (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/phases/2-analyze/index.js:140:3)\n    at visit (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:101:13)\n    at Object.next (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:63:23)\n    at VariableDeclarator (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/phases/2-analyze/visitors/VariableDeclarator.js:158:11)\n    at next (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:107:21)\n    at _ (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/phases/2-analyze/index.js:140:3)\n    at visit (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:101:13)\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:52:25",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "analyze_module returns no comments when there are none",
+      "status": "failed",
+      "message": "TypeError: Cannot read properties of undefined (reading 'async')\n    at Identifier (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/phases/2-analyze/visitors/Identifier.js:162:87)\n    at next (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:107:21)\n    at _ (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/phases/2-analyze/index.js:140:3)\n    at visit (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:101:13)\n    at Object.next (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:63:23)\n    at VariableDeclarator (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/phases/2-analyze/visitors/VariableDeclarator.js:158:11)\n    at next (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:107:21)\n    at _ (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/phases/2-analyze/index.js:140:3)\n    at visit (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:101:13)\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:52:25",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "analyze_module analyzes an empty module",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "analyze_module accepts runes in modules",
+      "status": "failed",
+      "message": "TypeError: Cannot read properties of undefined (reading 'async')\n    at Identifier (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/phases/2-analyze/visitors/Identifier.js:162:87)\n    at next (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:107:21)\n    at _ (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/phases/2-analyze/index.js:140:3)\n    at visit (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:101:13)\n    at Object.next (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:63:23)\n    at VariableDeclarator (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/phases/2-analyze/visitors/VariableDeclarator.js:158:11)\n    at next (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:107:21)\n    at _ (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/phases/2-analyze/index.js:140:3)\n    at visit (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:101:13)\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/zimmerframe@1.1.2/node_modules/zimmerframe/src/walk.js:52:25",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "analyze_module throws for illegal $$-prefixed references",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "analyze_module throws for a reference to a bare $",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "analyze_module throws when a store is subscribed to in a module",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "analyze_module throws on syntax errors",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -1,0 +1,85 @@
+{
+  "id": "prettier-HL1",
+  "repo": "prettier",
+  "function": "defineShortcut",
+  "runner": "jest",
+  "exit_code": 0,
+  "runtime_s": 0.5,
+  "status": "all_pass",
+  "passed": 13,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "defineShortcut defines a getter property that returns the getter's value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "defineShortcut defines a non-enumerable property",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "defineShortcut is not configurable or writable by default",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "defineShortcut calls the getter lazily with `this` bound to the object",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "defineShortcut re-evaluates the getter on every access",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "defineShortcut ignores assignment silently in sloppy mode or throws in strict mode, without changing value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "defineShortcut throws TypeError when assigning in strict mode",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "defineShortcut can define multiple shortcuts on the same object",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "defineShortcut works with symbol keys",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "defineShortcut throws if the property already exists as non-configurable",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "defineShortcut throws when the target is not an object",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "defineShortcut can redefine over an existing configurable data property",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "defineShortcut returns undefined",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -1,0 +1,64 @@
+{
+  "id": "parcel-LH4",
+  "repo": "parcel",
+  "function": "createClientPipeTransport",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "all_pass",
+  "passed": 11,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "createClientPipeTransport (via createServer) resolves with an object exposing a close function",
+      "status": "passed"
+    },
+    {
+      "title": "createClientPipeTransport (via createServer) listens on the given pipe so clients can connect",
+      "status": "passed"
+    },
+    {
+      "title": "createClientPipeTransport (via createServer) calls setup with a message connection when a client connects",
+      "status": "passed"
+    },
+    {
+      "title": "createClientPipeTransport (via createServer) does not call setup before any client connects",
+      "status": "passed"
+    },
+    {
+      "title": "createClientPipeTransport (via createServer) calls setup once per connected client",
+      "status": "passed"
+    },
+    {
+      "title": "createClientPipeTransport (via createServer) wires the socket to a listening JSON-RPC connection",
+      "status": "passed"
+    },
+    {
+      "title": "createClientPipeTransport (via createServer) rejects when the server cannot listen on the pipe",
+      "status": "passed"
+    },
+    {
+      "title": "createClientPipeTransport (via createServer) rejects when the pipe is already in use",
+      "status": "passed"
+    },
+    {
+      "title": "createClientPipeTransport (via createServer) close() resolves and stops accepting connections",
+      "status": "passed"
+    },
+    {
+      "title": "createClientPipeTransport (via createServer) close() rejects if the server is already closed",
+      "status": "passed"
+    },
+    {
+      "title": "createClientPipeTransport (via createServer) close() returns a promise",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

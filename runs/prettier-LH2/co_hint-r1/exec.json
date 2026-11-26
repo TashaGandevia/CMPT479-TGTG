@@ -1,0 +1,50 @@
+{
+  "id": "prettier-LH2",
+  "repo": "prettier",
+  "function": "printAngularControlFlowBlockParameters",
+  "runner": "jest",
+  "exit_code": 0,
+  "runtime_s": 0.5,
+  "status": "all_pass",
+  "passed": 6,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "printAngularControlFlowBlockParameters calls path.map with the print callback and 'children'",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "printAngularControlFlowBlockParameters joins printed children with ';' and a line, wrapped in indent and softlines",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "printAngularControlFlowBlockParameters returns an array of two elements ending with a softline",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "printAngularControlFlowBlockParameters handles a single child without separators",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "printAngularControlFlowBlockParameters handles no children",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "printAngularControlFlowBlockParameters does not use options",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -1,0 +1,65 @@
+{
+  "id": "preact-LH1",
+  "repo": "preact",
+  "function": "createEventProxy",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 9,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "createEventProxy (via setProperty) registers a proxy that calls the handler with the event and returns its result",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) marks the event with a numeric _dispatched value on first dispatch",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) passes the result of options.event to the handler",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) does nothing when the element has no _listeners",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) still calls handlers on ancestors the event bubbles up to",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) skips handlers attached after the event started dispatching",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) uses a separate proxy and handler slot for capture listeners",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) calls the updated handler without re-adding the listener",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) removes the listener when the handler is unset",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -1,0 +1,80 @@
+{
+  "id": "svelte-LL2",
+  "repo": "svelte",
+  "function": "bind_current_time",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 12,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "bind_current_time schedules a raf and registers a timeupdate listener",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time render effect sets media.currentTime from get()",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time coerces get() value to number",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time does not set currentTime when value is NaN",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time does not set currentTime again if value did not change",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time callback calls set with media.currentTime when it changed",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time callback does not call set again if time is unchanged",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time does not call set when currentTime equals value just written by the effect",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time cancels previous raf and does not reschedule when paused",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time reschedules raf when not paused",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time set defaults to get",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time teardown cancels the latest raf and removes the listener",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

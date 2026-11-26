@@ -1,0 +1,70 @@
+{
+  "id": "preact-LL2",
+  "repo": "preact",
+  "function": "render",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.5,
+  "status": "all_pass",
+  "passed": 10,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "render wraps the vnode in a Fragment stored on parentDom._children and calls diff",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render passes a copy of existing child nodes as excess DOM children on first render",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render uses documentElement when parentDom is the document",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render calls options._root with the vnode and parentDom when set",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render passes the redirected documentElement to options._root for document",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render uses the previously rendered tree as oldVNode on re-render",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render ignores previous tree and flags hydration when vnode has MODE_HYDRATE",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render handles a null vnode",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render calls commitRoot after diff with the same queues and the new tree",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render uses fresh queues for each render call",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

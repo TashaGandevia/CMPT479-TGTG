@@ -1,0 +1,19 @@
+{
+  "id": "parcel-HL2",
+  "repo": "parcel",
+  "function": "usedSymbolsUpAmbiguous",
+  "runner": "mocha",
+  "exit_code": null,
+  "runtime_s": 0.0,
+  "status": "truncated",
+  "tests": [],
+  "passed": 0,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "load_error": null,
+  "suite_error": null
+}

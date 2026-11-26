@@ -1,0 +1,76 @@
+{
+  "id": "parcel-LL1",
+  "repo": "parcel",
+  "function": "loadPluginConfig",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "some_fail",
+  "passed": 12,
+  "failed": 1,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 1,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "loadPluginConfig returns without doing anything when the plugin has no loadConfig",
+      "status": "passed"
+    },
+    {
+      "title": "loadPluginConfig stores the result of a synchronous loadConfig on config.result",
+      "status": "passed"
+    },
+    {
+      "title": "loadPluginConfig awaits an asynchronous loadConfig and stores its result",
+      "status": "passed"
+    },
+    {
+      "title": "loadPluginConfig stores undefined when loadConfig returns nothing",
+      "status": "passed"
+    },
+    {
+      "title": "loadPluginConfig calls loadConfig with config, options, logger and tracer",
+      "status": "passed"
+    },
+    {
+      "title": "loadPluginConfig exposes the parcel options through the plugin options",
+      "status": "passed"
+    },
+    {
+      "title": "loadPluginConfig tracks accessed options in invalidateOnOptionChange",
+      "status": "passed"
+    },
+    {
+      "title": "loadPluginConfig does not track options that were not accessed",
+      "status": "passed"
+    },
+    {
+      "title": "loadPluginConfig gives the plugin a public config wrapping the internal config",
+      "status": "passed"
+    },
+    {
+      "title": "loadPluginConfig calls loadConfig as a method of the plugin",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "Cannot read properties of undefined (reading 'value')",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "loadPluginConfig wraps synchronous errors in a ThrowableDiagnostic with the plugin name as origin",
+      "status": "passed"
+    },
+    {
+      "title": "loadPluginConfig wraps rejected promises in a ThrowableDiagnostic",
+      "status": "passed"
+    },
+    {
+      "title": "loadPluginConfig does not overwrite config.result when loadConfig throws",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

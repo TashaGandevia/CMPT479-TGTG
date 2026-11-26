@@ -1,0 +1,70 @@
+{
+  "id": "svelte-LH3",
+  "repo": "svelte",
+  "function": "child",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.6,
+  "status": "all_pass",
+  "passed": 10,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "child returns the first child when not hydrating",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "child returns null when not hydrating and node has no children",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "child does not change hydrate_node or the DOM when not hydrating",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "child when hydrating, returns first child of hydrate_node and sets hydrate_node to it",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "child when hydrating, uses hydrate_node (not the argument) to find the child",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "child when hydrating an empty element, appends an empty text node and returns it",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "child when hydrating an empty element with is_text, appends an empty text node",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "child when hydrating with is_text and a non-text first child, inserts a text node before it",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "child when hydrating with is_text and a text first child, returns that text node",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "child when hydrating without is_text and a text first child, returns it without inserting",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -1,0 +1,54 @@
+{
+  "id": "webpack-HL2",
+  "repo": "webpack",
+  "function": "groupByFlag",
+  "runner": "jest",
+  "exit_code": 1,
+  "runtime_s": 0.6,
+  "status": "some_fail",
+  "passed": 2,
+  "failed": 4,
+  "pending": 0,
+  "assertion_failures": 4,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "groupByFlag (via stats.toJson groupModulesByAttributes) creates a group flagged with the attribute for modules having the flag",
+      "status": "failed",
+      "message": "Error: expect(received).toBeDefined()\n\nReceived: undefined\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-HL2.test.js:85:17)",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "groupByFlag (via stats.toJson groupModulesByAttributes) includes the flagged modules (as children or as a filtered count)",
+      "status": "failed",
+      "message": "Error: expect(received).toBeDefined()\n\nReceived: undefined\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-HL2.test.js:96:17)",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "groupByFlag (via stats.toJson groupModulesByAttributes) does not put unflagged modules into the group",
+      "status": "failed",
+      "message": "Error: expect(received).toBeDefined()\n\nReceived: undefined\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-HL2.test.js:117:17)",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "groupByFlag (via stats.toJson groupModulesByAttributes) aggregates the size of grouped modules into the group",
+      "status": "failed",
+      "message": "Error: expect(received).toBeDefined()\n\nReceived: undefined\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-HL2.test.js:135:17)",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "groupByFlag (via stats.toJson groupModulesByAttributes) does not create flag groups when groupModulesByAttributes is disabled",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "groupByFlag (via stats.toJson groupModulesByAttributes) does not create a group for a flag no module has",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

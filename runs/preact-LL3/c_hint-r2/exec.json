@@ -1,0 +1,85 @@
+{
+  "id": "preact-LL3",
+  "repo": "preact",
+  "function": "_catchError",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 13,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "_catchError throws the error and resets render count when there are no parents",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError throws when parents have no component",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError does not consider the vnode itself, only its ancestors",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError handles error with getDerivedStateFromError",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError handles error with componentDidCatch and passes errorInfo",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError defaults errorInfo to an empty object",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError calls both getDerivedStateFromError and componentDidCatch when present",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError rethrows if componentDidCatch does not mark the component dirty",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError does not handle error for components without any handlers",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError skips components that are already processing an exception",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError walks up to the first ancestor that handles the error and stops",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError replaces the error when a handler throws and passes it to the next boundary",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError throws the replacement error if no boundary handles it",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

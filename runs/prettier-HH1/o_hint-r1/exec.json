@@ -1,0 +1,50 @@
+{
+  "id": "prettier-HH1",
+  "repo": "prettier",
+  "function": "printCommentsSeparately",
+  "runner": "jest",
+  "exit_code": 0,
+  "runtime_s": 0.7,
+  "status": "all_pass",
+  "passed": 6,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "printCommentsSeparately returns an object with leading and trailing keys",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "printCommentsSeparately returns empty leading and trailing docs when node has no comments",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "printCommentsSeparately separates leading comments from trailing comments",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "printCommentsSeparately marks printed comments and calls the printer for each",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "printCommentsSeparately returns only leading content when there are only leading comments",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "printCommentsSeparately returns only trailing content when there are only trailing comments",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

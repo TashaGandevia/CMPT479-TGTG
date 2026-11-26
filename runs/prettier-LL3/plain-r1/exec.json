@@ -1,0 +1,45 @@
+{
+  "id": "prettier-LL3",
+  "repo": "prettier",
+  "function": "assertRaw",
+  "runner": "jest",
+  "exit_code": 0,
+  "runtime_s": 0.6,
+  "status": "all_pass",
+  "passed": 5,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "assertRaw (through postprocess) does not throw when the literal raw matches the source text",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "assertRaw (through postprocess) throws when the literal raw does not match the source text",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "assertRaw (through postprocess) ignores nodes that do not carry a raw value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "assertRaw (through postprocess) uses value.raw for TemplateElement and accepts a matching one",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "assertRaw (through postprocess) throws for a TemplateElement whose value.raw does not match",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

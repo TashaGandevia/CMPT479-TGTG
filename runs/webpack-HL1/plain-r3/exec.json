@@ -1,0 +1,80 @@
+{
+  "id": "webpack-HL1",
+  "repo": "webpack",
+  "function": "processExportInfo",
+  "runner": "jest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 12,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "processExportInfo pushes the prefix when exportInfo is missing",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processExportInfo does nothing when the export is unused",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processExportInfo pushes the prefix when already visited",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processExportInfo pushes the prefix when used is not OnlyPropertiesUsed",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processExportInfo pushes the prefix when there is no nested exportsInfo",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processExportInfo pushes the prefix when other exports are used",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processExportInfo expands nested used exports when only properties are used",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processExportInfo expands recursively",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processExportInfo emits nothing when all nested exports are unused",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processExportInfo keeps prefix for default export when defaultPointsToSelf is true",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processExportInfo appends default to prefix when defaultPointsToSelf is false",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processExportInfo handles cycles by pushing the prefix at the revisit",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

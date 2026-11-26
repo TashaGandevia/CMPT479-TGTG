@@ -1,0 +1,105 @@
+{
+  "id": "preact-HL1",
+  "repo": "preact",
+  "function": "applyRef",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 17,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "applyRef object refs sets current on an object ref",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef object refs sets current to null when value is null",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef object refs sets current to undefined when value is undefined",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef object refs adds current if the object ref does not have one",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef function refs calls the function ref with the value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef function refs calls the function ref with null when unmounting and no cleanup exists",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef function refs stores the returned cleanup function on ref._unmount",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef function refs stores undefined in _unmount if ref returns nothing",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef function refs calls previous cleanup before calling ref again with a new value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef function refs calls cleanup but does not call ref when value is null and a cleanup exists",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef function refs calls cleanup but does not call ref when value is undefined and a cleanup exists",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef function refs calls ref when a cleanup exists and value is non-null (falsy but not nullish)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef function refs does not call the catch handler on success",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef error handling reports errors thrown by a function ref to options._catchError with the vnode",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef error handling reports errors thrown by a cleanup function and does not call ref",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef error handling reports an error when the ref is null/undefined (cannot set current)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "applyRef error handling reports an error when setting current on a frozen object ref in strict mode",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

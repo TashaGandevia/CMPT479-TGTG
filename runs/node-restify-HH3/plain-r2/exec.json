@@ -1,0 +1,76 @@
+{
+  "id": "node-restify-HH3",
+  "repo": "node-restify",
+  "function": "serveFileFromStats",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "all_pass",
+  "passed": 14,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "serveFileFromStats (via serveStatic) should call next(false) when the connection is closed",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) should still serve when connectionState is not close",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) should return a 404 error when the file does not exist",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) should return a 404 error when the path is a directory",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) should serve the file with status 200 and correct headers",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) should use a default maxAge of 3600",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) should honour a custom maxAge, including 0",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) should append charset to the Content-Type when configured",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) should set the ETag header when an etag function is given",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) should not set an ETag header when no etag function is given",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) should serve the .gz file and call handledGzip when gzip applies",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) should serve the gz file when res.handledGzip is not defined",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) should not call handledGzip when serving a non-gzip file",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) should serve the plain file if client does not accept gzip",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

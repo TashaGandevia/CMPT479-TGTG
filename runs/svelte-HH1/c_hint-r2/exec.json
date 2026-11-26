@@ -1,0 +1,70 @@
+{
+  "id": "svelte-HH1",
+  "repo": "svelte",
+  "function": "update_store",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.5,
+  "status": "all_pass",
+  "passed": 10,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "update_store increments by 1 by default and returns the original value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_store decrements when d is -1",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_store supports custom deltas",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_store handles zero values",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_store handles floating point values",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_store d = 0 sets the same value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_store concatenates strings via + semantics",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_store produces NaN for undefined values",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_store works with a store that holds state",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_store propagates errors thrown by store.set",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

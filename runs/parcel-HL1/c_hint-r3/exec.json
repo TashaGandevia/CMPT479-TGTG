@@ -1,0 +1,80 @@
+{
+  "id": "parcel-HL1",
+  "repo": "parcel",
+  "function": "traverseAll",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "all_pass",
+  "passed": 15,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "traverseAll (via remapAstLocations) visits the program node itself",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) visits nodes in pre-order following VISITOR_KEYS order",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) respects key order from VISITOR_KEYS rather than property order",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) traverses array children in order",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) traverses nested nodes inside array children (depth first)",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) skips null and undefined single children without throwing",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) skips null holes in array children",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) does not throw and visits nothing when program is missing",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) visits a node whose type has no VISITOR_KEYS entry but does not descend",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) does not traverse properties not listed in VISITOR_KEYS",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) still traverses children of nodes that have no loc",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) applies the visitor to every traversed node (mapping applied)",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) sets loc to null on every traversed node when there is no mapping",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) does not visit nodes of the ast outside of program",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) handles deeply nested single-child chains",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

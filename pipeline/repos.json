@@ -3,7 +3,7 @@
     "mocha_require": [], "mocha_no_config": false },
   "parcel":       { "runner": "mocha", "imports": "import", "mock_lib": "sinon",
     "mocha_require": ["@parcel/babel-register"], "mocha_no_config": true },
-  "prettier":     { "runner": "jest", "imports": "import", "mock_lib": "jest",
+  "prettier":     { "runner": "jest", "imports": "import", "mock_lib": "jest", "jest_config": "jest.tgtg.config.mjs",
     "jest_overrides": {
       "runner": "jest-runner",
       "testEnvironment": "@stryker-mutator/jest-runner/jest-env/node",

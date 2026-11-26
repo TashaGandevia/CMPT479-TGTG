@@ -1,0 +1,85 @@
+{
+  "id": "svelte-LH4",
+  "repo": "svelte",
+  "function": "internal_set",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 13,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "internal_set returns the value that was passed in",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set returns the value even when it equals the current value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set updates the source value when it differs",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set works with object values (reference equality)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set does not bump the write version when value is unchanged",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set does not record old values when value is unchanged",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set bumps the write version when value changes",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set write version keeps increasing across successive writes",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set records the previous value in old_values",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set overwrites the recorded old value on subsequent writes",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set marks derived reactions as dirty/maybe dirty-affected",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set does not touch reactions when value is unchanged",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set handles undefined and null transitions",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

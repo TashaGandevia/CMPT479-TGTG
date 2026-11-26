@@ -1,0 +1,100 @@
+{
+  "id": "node-restify-LH1",
+  "repo": "node-restify",
+  "function": "serverMethodFactory",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "some_fail",
+  "passed": 16,
+  "failed": 2,
+  "pending": 0,
+  "assertion_failures": 2,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "serverMethodFactory (via server route methods) returns a route name when given a string path and handler",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) returns a route name that includes the method for string path",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) accepts a RegExp path",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "path (string) is required",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) accepts an options object with path",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) accepts an options object with url fallback",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) prefers path over url when both provided",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) uses custom name from options",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) does not mutate the passed options object",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) overrides a method specified in opts",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "The expression evaluated to a falsy value:\n\n  assert.ok(found)\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) throws TypeError when opts is undefined",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) throws TypeError when opts is a number",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) throws TypeError when opts is a function",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) throws TypeError when handler is missing (string path)",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) throws TypeError when handler is missing (object opts)",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) accepts multiple handlers",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) accepts nested arrays of handlers",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) registers routes for different methods",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) actually serves a request through the mounted handler",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

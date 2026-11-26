@@ -1,0 +1,40 @@
+{
+  "id": "svelte-LL3",
+  "repo": "svelte",
+  "function": "reconnect",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 4,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "reconnect (via get) connects a derived chain when read inside an effect",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "reconnect (via get) re-establishes the dependency chain after the chain was disconnected",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "reconnect (via get) handles a derived without dependencies when reconnecting",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "reconnect (via get) does not duplicate reactions when a connected derived is read again",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

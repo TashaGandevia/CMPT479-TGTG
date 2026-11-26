@@ -1,0 +1,44 @@
+{
+  "id": "parcel-HL3",
+  "repo": "parcel",
+  "function": "validateConfig",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "all_pass",
+  "passed": 6,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "validateConfig (transformer-image) does not throw for an empty config object",
+      "status": "passed"
+    },
+    {
+      "title": "validateConfig (transformer-image) throws when the config is a string",
+      "status": "passed"
+    },
+    {
+      "title": "validateConfig (transformer-image) throws when the config is an array",
+      "status": "passed"
+    },
+    {
+      "title": "validateConfig (transformer-image) throws when the config is a number",
+      "status": "passed"
+    },
+    {
+      "title": "validateConfig (transformer-image) throws a diagnostic error with the expected origin and message",
+      "status": "passed"
+    },
+    {
+      "title": "validateConfig (transformer-image) includes the file path in the diagnostic code frames",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

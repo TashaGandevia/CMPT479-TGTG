@@ -1,0 +1,62 @@
+{
+  "id": "webpack-LL2",
+  "repo": "webpack",
+  "function": "processQueue",
+  "runner": "jest",
+  "exit_code": 1,
+  "runtime_s": 0.6,
+  "status": "some_fail",
+  "passed": 6,
+  "failed": 2,
+  "pending": 0,
+  "assertion_failures": 2,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "buildChunkGraph processQueue connects the entry module to the entry chunk and as entry module",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "buildChunkGraph processQueue assigns pre-order and post-order indices depth first",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "buildChunkGraph processQueue sets chunk group indices for modules",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "buildChunkGraph processQueue processes a module imported multiple times only once per chunk",
+      "status": "failed",
+      "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 4\nReceived: 7\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-LL2.test.js:136:53)",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "buildChunkGraph processQueue processes async blocks into separate chunks",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "buildChunkGraph processQueue skips modules already available from parent chunks in async chunks",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "buildChunkGraph processQueue handles multiple entries sharing a module",
+      "status": "failed",
+      "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 0\n+ Received  + 6\n\n  Array [\n    0,\n+   null,\n+   null,\n+   null,\n+   null,\n+   null,\n+   null,\n    1,\n    2,\n  ]\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-LL2.test.js:217:15)",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "buildChunkGraph processQueue handles circular imports without looping forever",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

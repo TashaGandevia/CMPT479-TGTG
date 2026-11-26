@@ -1,0 +1,205 @@
+{
+  "id": "prettier-LL2",
+  "repo": "prettier",
+  "function": "setContentEnd",
+  "runner": "jest",
+  "exit_code": 0,
+  "runtime_s": 1.2,
+  "status": "all_pass",
+  "passed": 37,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "setContentEnd (via postprocess) babel: sets __contentEnd consistently for \"let a = 1 ;\"",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) babel: sets __contentEnd consistently for \"let a = 1 /* c */ ;\"",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) babel: sets __contentEnd consistently for \"a = 1   ;\\n\"",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) babel: sets __contentEnd consistently for \"a /* c */ ;\"",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) babel: sets __contentEnd consistently for \"a // c\\n;\"",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) babel: sets __contentEnd consistently for \"import x from 'x' ;\"",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) babel: sets __contentEnd consistently for \"import x from 'x' /* c */ ;\"",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) babel: sets __contentEnd consistently for \"export { a } ;\"",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) babel: sets __contentEnd consistently for \"export default a ;\"",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) babel: sets __contentEnd consistently for \"export * from 'x' /* c */ ;\"",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) babel: sets __contentEnd consistently for \"class A { a = 1 ; }\"",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) babel: sets __contentEnd consistently for \"class A { a = 1 /* c */ ; }\"",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) babel: sets __contentEnd consistently for \"class A { static b ; }\"",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) babel: sets __contentEnd consistently for \"class A { a = 1 // c\\n ; }\"",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) babel: sets __contentEnd consistently for \"foo( a , b ) ;\"",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) babel: sets __contentEnd consistently for \"let a = 1\"",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) babel: sets __contentEnd consistently for \"class A { a = 1 }\"",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) babel: sets __contentEnd consistently for \"var a = ';' ;\"",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) babel: sets __contentEnd consistently for \"var a = 1 ; var b = 2 ;\"",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) typescript: sets __contentEnd consistently for \"type A = 1 ;\"",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) typescript: sets __contentEnd consistently for \"type A = 1 /* c */ ;\"",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) typescript: sets __contentEnd consistently for \"declare const a: number ;\"",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) typescript: sets __contentEnd consistently for \"declare function f(): void /* c */ ;\"",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) typescript: sets __contentEnd consistently for \"abstract class A { abstract a: number ; abstract b(): void /* c */ ; }\"",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) typescript: sets __contentEnd consistently for \"class A { a: number = 1 /* c */ ; declare b: string ; }\"",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) typescript: sets __contentEnd consistently for \"interface A { a: string ; b: number /* c */ ; }\"",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) typescript: sets __contentEnd consistently for \"import x = require('x') ;\"",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) typescript: sets __contentEnd consistently for \"import type { A } from 'a' ;\"",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) typescript: sets __contentEnd consistently for \"export = a ;\"",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) typescript: sets __contentEnd consistently for \"export type { A } ;\"",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) typescript: sets __contentEnd consistently for \"let a: number = 1 ;\"",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) typescript: sets __contentEnd consistently for \"let a: number = 1 /* c */ ;\"",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) typescript: sets __contentEnd consistently for \"class A { a ; b /* c */ ; }\"",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) typescript: sets __contentEnd consistently for \"type A = 1\"",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) does not set __contentEnd when the node does not end with a semicolon",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) sets __contentEnd for at least one node and it lies before the semicolon",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) ignores whitespace and comments between content and semicolon",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -1,0 +1,84 @@
+{
+  "id": "parcel-HL1",
+  "repo": "parcel",
+  "function": "traverseAll",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "all_pass",
+  "passed": 16,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "traverseAll (via remapAstLocations) visits the root program node itself",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) does nothing when program is null or undefined",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) traverses array children in order, pre-order",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) traverses single (non-array) children",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) visits keys in VISITOR_KEYS order and depth-first",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) respects key order across different keys (body before directives)",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) skips null/undefined single children without throwing",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) skips missing child properties",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) skips null entries inside child arrays",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) does not traverse children of node types missing from VISITOR_KEYS",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) does not traverse properties that are not listed in VISITOR_KEYS",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) does not traverse children of nodes whose VISITOR_KEYS is empty",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) still traverses children of nodes that have no loc",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) still traverses children after the parent loc is nulled by a missing mapping",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) applies the visitor to deeply nested nodes",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) passes each node loc start line and column to findClosestMapping",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

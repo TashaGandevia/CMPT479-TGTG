@@ -1,0 +1,84 @@
+{
+  "id": "parcel-HL1",
+  "repo": "parcel",
+  "function": "traverseAll",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "all_pass",
+  "passed": 16,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "traverseAll (via remapAstLocations) visits the root program node first",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) visits array children in order after the parent",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) visits single (non-array) children in key order",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) traverses depth-first (pre-order)",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) skips null/undefined single children without throwing",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) skips null/undefined entries inside arrays",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) does nothing when the program is missing",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) visits nodes whose type has no VISITOR_KEYS entry but does not descend",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) does not traverse properties that are not listed in VISITOR_KEYS",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) still traverses children of nodes without a loc, without querying the map for them",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) passes start line and column of each node to findClosestMapping",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) applies the visitor to every node: remaps locations when a mapping exists",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) sets loc to null for every node when there is no mapping",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) sets loc to null when the mapping has no original position",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) handles nodes with a loc lacking start without querying the map",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) handles an empty body array",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

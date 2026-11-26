@@ -1,0 +1,55 @@
+{
+  "id": "svelte-HH3",
+  "repo": "svelte",
+  "function": "update_derived",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.6,
+  "status": "all_pass",
+  "passed": 7,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "update_derived returns the old value and sets the incremented value (default d = 1)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived supports decrementing with d = -1",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived supports arbitrary d values",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived works with bigint values",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived works with bigint values and custom d",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived handles zero d",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived handles floating point values",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

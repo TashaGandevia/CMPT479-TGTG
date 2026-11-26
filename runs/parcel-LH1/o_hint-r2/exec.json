@@ -1,0 +1,68 @@
+{
+  "id": "parcel-LH1",
+  "repo": "parcel",
+  "function": "getConfigKeyContentHash",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "some_fail",
+  "passed": 10,
+  "failed": 1,
+  "pending": 0,
+  "assertion_failures": 1,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "getConfigKeyContentHash hashes object values with hashObject",
+      "status": "passed"
+    },
+    {
+      "title": "getConfigKeyContentHash hashes primitive string values with hashString(JSON.stringify(value))",
+      "status": "passed"
+    },
+    {
+      "title": "getConfigKeyContentHash hashes number and boolean values",
+      "status": "passed"
+    },
+    {
+      "title": "getConfigKeyContentHash returns different hashes for different values",
+      "status": "passed"
+    },
+    {
+      "title": "getConfigKeyContentHash only hashes the requested key",
+      "status": "passed"
+    },
+    {
+      "title": "getConfigKeyContentHash returns an empty string when the key is missing",
+      "status": "passed"
+    },
+    {
+      "title": "getConfigKeyContentHash returns an empty string when the key value is null",
+      "status": "passed"
+    },
+    {
+      "title": "getConfigKeyContentHash returns an empty string when the config file does not exist",
+      "status": "passed"
+    },
+    {
+      "title": "getConfigKeyContentHash caches the hash so later file changes are not observed",
+      "status": "passed"
+    },
+    {
+      "title": "getConfigKeyContentHash does not cache the empty result for missing keys",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ ''\n- '67bc8986964092b9'\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "getConfigKeyContentHash caches per config key",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -1,0 +1,72 @@
+{
+  "id": "node-restify-HH3",
+  "repo": "node-restify",
+  "function": "serveFileFromStats",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "all_pass",
+  "passed": 13,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "serveFileFromStats (via serveStatic) calls next(false) without serving when connection is closed",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) serves the file when connectionState is not close",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) returns a 404 ResourceNotFoundError when the file does not exist",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) returns a 404 when the path is a directory",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) serves an existing file with the proper headers and body",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) uses a default maxAge of 3600",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) uses a custom maxAge, including 0",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) appends the charSet to Content-Type when configured",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) sets the ETag header when an etag function is provided",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) does not set an ETag when no etag option is given",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) serves the .gz file and calls handledGzip when gzip is available",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) falls back to the plain file when no .gz exists",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) does not serve gzip when gzip option is off",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

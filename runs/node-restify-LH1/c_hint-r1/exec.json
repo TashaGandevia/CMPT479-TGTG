@@ -1,0 +1,80 @@
+{
+  "id": "node-restify-LH1",
+  "repo": "node-restify",
+  "function": "serverMethodFactory",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "some_fail",
+  "passed": 11,
+  "failed": 2,
+  "pending": 0,
+  "assertion_failures": 2,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "serverMethodFactory (via server route methods) should accept a string path and return the route name",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) should accept a RegExp path",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "path (string) is required",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) should accept an options object with path",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) should accept an options object with url instead of path",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) should prefer path over url",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) should set the method on options passed to router.mount",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) should not mutate the caller options object",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) should throw TypeError when opts is not string/regexp/object",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) should throw TypeError when no handler is given",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) should accept multiple handlers and nested arrays",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) should pass a chain to router.mount",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) should return the value of route.name from router.mount",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) should call router.mount with this bound to server",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

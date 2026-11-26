@@ -1,0 +1,56 @@
+{
+  "id": "node-restify-HH3",
+  "repo": "node-restify",
+  "function": "serveFileFromStats",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "all_pass",
+  "passed": 9,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "serveFileFromStats (via serveStatic) serves an existing file with proper headers",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) uses custom maxAge, including 0",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) appends charset when configured",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) sets ETag when etag option is provided",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) returns a 404 error when the file does not exist",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) returns a 404 error when the target is a directory",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) calls next(false) if the connection is closed",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) serves file when connectionState is not closed",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) serves the gzipped file and calls handledGzip",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

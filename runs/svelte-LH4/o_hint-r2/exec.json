@@ -1,0 +1,85 @@
+{
+  "id": "svelte-LH4",
+  "repo": "svelte",
+  "function": "internal_set",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 13,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "internal_set updates the value of the source when it differs",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set returns the passed value when it changes",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set returns the passed value even when the value is equal",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set does not bump the write version when value is equal",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set bumps the write version when value changes",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set records the old value in old_values",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set does not record in old_values when value is equal",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set treats a different object as a change for strict-equality sources",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set does not change when the same object is set on a strict-equality source",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set treats the same object as a change for mutable sources (safe_equals)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set allows setting undefined and null",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set marks dependent deriveds as dirty so they recompute",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set does not recompute dependent deriveds when value is equal",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

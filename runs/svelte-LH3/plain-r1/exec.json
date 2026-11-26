@@ -1,0 +1,90 @@
+{
+  "id": "svelte-LH3",
+  "repo": "svelte",
+  "function": "child",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.7,
+  "status": "all_pass",
+  "passed": 14,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "child when not hydrating returns the first child of the node",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "child when not hydrating returns null if the node has no children",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "child when not hydrating does not modify the DOM or hydrate_node",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "child when not hydrating returns a non-text first child even if is_text is true",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "child when hydrating returns the first child of hydrate_node and sets it as hydrate_node",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "child when hydrating uses hydrate_node rather than the passed node to find the child",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "child when hydrating creates and appends an empty text node when there is no child",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "child when hydrating creates and appends an empty text node when there is no child and is_text is true",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "child when hydrating returns an existing text child when is_text is true",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "child when hydrating returns an existing text child when is_text is false",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "child when hydrating inserts an empty text node before a non-text child when is_text is true",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "child when hydrating inserts an empty text node before a comment child when is_text is true",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "child when hydrating merges adjacent text nodes when the first text child is large and is_text is true",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "child when hydrating does not merge adjacent text nodes when is_text is false",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

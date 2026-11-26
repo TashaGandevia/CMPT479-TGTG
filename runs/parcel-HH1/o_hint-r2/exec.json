@@ -1,0 +1,56 @@
+{
+  "id": "parcel-HH1",
+  "repo": "parcel",
+  "function": "summarizeRequest",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "all_pass",
+  "passed": 9,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "summarizeRequest uses provided code as content",
+      "status": "passed"
+    },
+    {
+      "title": "summarizeRequest computes size in bytes of provided code",
+      "status": "passed"
+    },
+    {
+      "title": "summarizeRequest handles empty code string",
+      "status": "passed"
+    },
+    {
+      "title": "summarizeRequest marks regular project files as source",
+      "status": "passed"
+    },
+    {
+      "title": "summarizeRequest marks files inside node_modules as not source",
+      "status": "passed"
+    },
+    {
+      "title": "summarizeRequest marks nested node_modules files as not source",
+      "status": "passed"
+    },
+    {
+      "title": "summarizeRequest returns only content, size and isSource keys",
+      "status": "passed"
+    },
+    {
+      "title": "summarizeRequest does not read from disk when code is provided",
+      "status": "passed"
+    },
+    {
+      "title": "summarizeRequest reads source file from disk when no code is provided",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

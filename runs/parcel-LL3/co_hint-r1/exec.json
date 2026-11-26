@@ -1,0 +1,64 @@
+{
+  "id": "parcel-LL3",
+  "repo": "parcel",
+  "function": "report",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "all_pass",
+  "passed": 11,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "ReporterRunner report calls every reporter with event, options, logger and tracer",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner report does nothing when there are no reporters",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner report sanitises diagnostics before passing to reporters",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner report passes the same event object when there are no diagnostics",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner report measures non-trace events and ends the measurement",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner report does not measure trace events",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner report records errors, logs them, and continues with other reporters",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner report handles synchronous throws from reporters",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner report does not log errors to the console for buildSuccess events but still records them",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner report records errors for trace events without a measurement",
+      "status": "passed"
+    },
+    {
+      "title": "ReporterRunner report awaits async reporters sequentially in order",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

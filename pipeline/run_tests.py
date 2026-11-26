@@ -43,8 +43,14 @@ def build_command(cfg, rel_test, raw_out):
     if cfg["runner"] == "mocha":
         return ["node", str(MOCHA_JSON), rel_test, str(raw_out), *cfg.get("mocha_require", [])]
     if cfg["runner"] == "jest":
-        return ["node", "node_modules/jest-cli/bin/jest.js", "--ci", "--forceExit",
-                "--testMatch", f"<rootDir>/{rel_test}", "--json", f"--outputFile={raw_out}"]
+        # Same Node flags and Jest config as run_stryker.py, so stage 4 and stage 5
+        # run a suite the same way (prettier needs both; see pilot/README.md)
+        cmd = ["node", *cfg.get("node_args", []), "node_modules/jest-cli/bin/jest.js",
+               "--ci", "--forceExit", "--testMatch", f"<rootDir>/{rel_test}",
+               "--json", f"--outputFile={raw_out}"]
+        if cfg.get("jest_config"):
+            cmd += ["--config", cfg["jest_config"]]
+        return cmd
     if cfg["runner"] == "vitest":
         return ["./node_modules/.bin/vitest", "run", rel_test, "--config", "vitest.tgtg.config.mjs",
                 "--reporter=json", f"--outputFile={raw_out}"]

@@ -1,0 +1,80 @@
+{
+  "id": "webpack-LL3",
+  "repo": "webpack",
+  "function": "processQueue",
+  "runner": "jest",
+  "exit_code": 0,
+  "runtime_s": 0.7,
+  "status": "all_pass",
+  "passed": 12,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "processAsyncTree / processQueue calls callback immediately when items is empty",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processAsyncTree / processQueue processes all items synchronously started up to concurrency limit",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processAsyncTree / processQueue pops items from the end of the queue (LIFO)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processAsyncTree / processQueue calls callback once all items are done (sync processor)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processAsyncTree / processQueue does not exceed the concurrency limit",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processAsyncTree / processQueue processes items pushed by the processor",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processAsyncTree / processQueue processes items pushed asynchronously",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processAsyncTree / processQueue calls callback with error and only once when processor fails",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processAsyncTree / processQueue stops processing further items after an error",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processAsyncTree / processQueue only reports the first error when several processors fail",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processAsyncTree / processQueue does not call callback while a processor is still running",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processAsyncTree / processQueue works with items given as any iterable",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

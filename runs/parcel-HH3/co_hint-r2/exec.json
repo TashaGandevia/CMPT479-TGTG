@@ -1,0 +1,60 @@
+{
+  "id": "parcel-HH3",
+  "repo": "parcel",
+  "function": "getPackageRequestId",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "all_pass",
+  "passed": 10,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "getPackageRequestId prefixes the bundle id with \"package:\"",
+      "status": "passed"
+    },
+    {
+      "title": "getPackageRequestId returns a string",
+      "status": "passed"
+    },
+    {
+      "title": "getPackageRequestId returns different ids for different bundles",
+      "status": "passed"
+    },
+    {
+      "title": "getPackageRequestId returns the same id for the same bundle id",
+      "status": "passed"
+    },
+    {
+      "title": "getPackageRequestId handles an empty id",
+      "status": "passed"
+    },
+    {
+      "title": "getPackageRequestId does not alter ids containing special characters",
+      "status": "passed"
+    },
+    {
+      "title": "getPackageRequestId coerces non-string ids via string concatenation",
+      "status": "passed"
+    },
+    {
+      "title": "getPackageRequestId does not mutate the bundle",
+      "status": "passed"
+    },
+    {
+      "title": "getPackageRequestId uses only the id property of the bundle",
+      "status": "passed"
+    },
+    {
+      "title": "getPackageRequestId yields \"package:undefined\" when id is missing",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

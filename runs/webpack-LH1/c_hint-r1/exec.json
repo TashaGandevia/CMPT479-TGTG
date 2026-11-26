@@ -1,0 +1,80 @@
+{
+  "id": "webpack-LH1",
+  "repo": "webpack",
+  "function": "create",
+  "runner": "jest",
+  "exit_code": 0,
+  "runtime_s": 0.6,
+  "status": "all_pass",
+  "passed": 12,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "webpack() create behaviour creates a Compiler for a single options object without callback",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack() create behaviour creates a MultiCompiler for an array of options",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack() create behaviour throws a validation error for invalid single options when no callback is given",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack() create behaviour throws a validation error if any item in an array is invalid",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack() create behaviour passes validation errors to the callback asynchronously and returns null",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack() create behaviour runs the compiler (not watch) when watch is falsy and a callback is given",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack() create behaviour combines run and close errors, preferring the run error",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack() create behaviour watches with default empty watchOptions when watch is true",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack() create behaviour passes provided watchOptions to compiler.watch",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack() create behaviour watches a MultiCompiler if any config has watch enabled, with per-config watchOptions",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack() create behaviour runs a MultiCompiler when no config has watch enabled",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack() create behaviour still returns the compiler when watch is true but no callback is provided",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

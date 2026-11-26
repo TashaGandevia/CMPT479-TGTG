@@ -1,0 +1,76 @@
+{
+  "id": "node-restify-HH1",
+  "repo": "node-restify",
+  "function": "formatJSON",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "all_pass",
+  "passed": 14,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "formatJSON should stringify an object body",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON should set Content-Length header to the byte length",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON should use byte length, not character length, for multibyte chars",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON should return \"null\" when body is undefined",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON should return \"null\" when body is omitted",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON should stringify null as \"null\"",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON should stringify primitives",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON should stringify arrays",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON should respect toJSON on the body",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON should throw InternalServerError for circular structures",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON should not set Content-Length when stringify fails",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON should throw InternalServerError for BigInt values",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON should wrap errors thrown by toJSON",
+      "status": "passed"
+    },
+    {
+      "title": "formatJSON should return a string",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

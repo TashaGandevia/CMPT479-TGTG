@@ -1,0 +1,101 @@
+{
+  "id": "prettier-LH3",
+  "repo": "prettier",
+  "function": "isConciselyPrintedArray",
+  "runner": "jest",
+  "exit_code": 1,
+  "runtime_s": 0.5,
+  "status": "some_fail",
+  "passed": 15,
+  "failed": 1,
+  "pending": 0,
+  "assertion_failures": 1,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "isConciselyPrintedArray returns true for array of numeric literals",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isConciselyPrintedArray returns true for tuple expressions",
+      "status": "failed",
+      "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/prettier/tgtg-tests/prettier-LH3.test.js:33:7)\n    at Promise.finally.completed (/Users/tasha/Personal/CMPT479/TGTG/repos/prettier/node_modules/jest-circus/build/jestAdapterInit.js:1557:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/Users/tasha/Personal/CMPT479/TGTG/repos/prettier/node_modules/jest-circus/build/jestAdapterInit.js:1497:10)\n    at _callCircusTest (/Users/tasha/Personal/CMPT479/TGTG/repos/prettier/node_modules/jest-circus/build/jestAdapterInit.js:1007:40)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at _runTest (/Users/tasha/Personal/CMPT479/TGTG/repos/prettier/node_modules/jest-circus/build/jestAdapterInit.js:947:3)\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/prettier/node_modules/jest-circus/build/jestAdapterInit.js:849:7\n    at _runTestsForDescribeBlock (/Users/tasha/Personal/CMPT479/TGTG/repos/prettier/node_modules/jest-circus/build/jestAdapterInit.js:862:11)\n    at _runTestsForDescribeBlock (/Users/tasha/Personal/CMPT479/TGTG/repos/prettier/node_modules/jest-circus/build/jestAdapterInit.js:857:11)\n    at run (/Users/tasha/Personal/CMPT479/TGTG/repos/prettier/node_modules/jest-circus/build/jestAdapterInit.js:761:3)\n    at runAndTransformResultsToJestFormat (/Users/tasha/Personal/CMPT479/TGTG/repos/prettier/node_modules/jest-circus/build/jestAdapterInit.js:1918:21)\n    at jestAdapter (/Users/tasha/Personal/CMPT479/TGTG/repos/prettier/node_modules/jest-circus/build/runner.js:101:19)\n    at runTestInternal (/Users/tasha/Personal/CMPT479/TGTG/repos/prettier/node_modules/jest-runner/build/index.js:275:16)\n    at runTest (/Users/tasha/Personal/CMPT479/TGTG/repos/prettier/node_modules/jest-runner/build/index.js:343:7)",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "isConciselyPrintedArray returns true for Literal nodes with number values",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isConciselyPrintedArray returns false for Literal nodes with non-number values",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isConciselyPrintedArray returns false for non-array nodes",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isConciselyPrintedArray returns false for empty arrays",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isConciselyPrintedArray returns false for holes (null elements)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isConciselyPrintedArray returns false when an element is not numeric",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isConciselyPrintedArray accepts signed numeric literals",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isConciselyPrintedArray rejects unary expressions with other operators or non-numeric arguments",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isConciselyPrintedArray rejects signed numeric literal whose argument has comments",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isConciselyPrintedArray allows non-line comments on elements",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isConciselyPrintedArray allows leading line comments on elements",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isConciselyPrintedArray returns false for trailing line comment on the same line as the element",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isConciselyPrintedArray returns true for trailing line comment that is preceded by a newline",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isConciselyPrintedArray returns true when comments array is empty",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

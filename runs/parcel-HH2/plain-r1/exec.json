@@ -1,0 +1,56 @@
+{
+  "id": "parcel-HH2",
+  "repo": "parcel",
+  "function": "createDependencyLocation",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.2,
+  "status": "all_pass",
+  "passed": 9,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "createDependencyLocation returns the specifier as filePath",
+      "status": "passed"
+    },
+    {
+      "title": "createDependencyLocation uses default offsets and default wrapper length of 2",
+      "status": "passed"
+    },
+    {
+      "title": "createDependencyLocation applies line and column offsets to start and end",
+      "status": "passed"
+    },
+    {
+      "title": "createDependencyLocation respects a custom importWrapperLength",
+      "status": "passed"
+    },
+    {
+      "title": "createDependencyLocation keeps end on the same line as start",
+      "status": "passed"
+    },
+    {
+      "title": "createDependencyLocation handles an empty specifier",
+      "status": "passed"
+    },
+    {
+      "title": "createDependencyLocation does not mutate the start argument",
+      "status": "passed"
+    },
+    {
+      "title": "createDependencyLocation returns distinct start and end objects",
+      "status": "passed"
+    },
+    {
+      "title": "createDependencyLocation supports negative offsets",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

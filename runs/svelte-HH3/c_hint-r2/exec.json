@@ -1,0 +1,70 @@
+{
+  "id": "svelte-HH3",
+  "repo": "svelte",
+  "function": "update_derived",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.5,
+  "status": "all_pass",
+  "passed": 10,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "update_derived increments a number by 1 by default and returns the old value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived adds a custom positive delta",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived supports negative delta (decrement)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived handles bigint values by converting delta to bigint",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived handles bigint values with custom delta",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived calls the derived getter first and then the setter with the new value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived works with a vi.fn mock",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived throws when mixing bigint value with non-integer delta",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived produces NaN for undefined value with number delta",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived coerces string values via + concatenation",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -1,0 +1,85 @@
+{
+  "id": "webpack-HH1",
+  "repo": "webpack",
+  "function": "propertyAccess",
+  "runner": "jest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 13,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "propertyAccess returns an empty string for an empty array",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "propertyAccess uses dot notation for safe identifiers",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "propertyAccess uses bracket notation with a bare number for integer-like strings",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "propertyAccess treats canonical number strings (negative, decimal) as numeric",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "propertyAccess quotes number-like strings that are not canonical",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "propertyAccess uses JSON-quoted bracket notation for unsafe identifiers",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "propertyAccess quotes the empty string",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "propertyAccess escapes special characters in quoted keys",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "propertyAccess uses bracket notation for reserved words",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "propertyAccess does not treat words merely containing reserved words as reserved",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "propertyAccess respects the start parameter",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "propertyAccess returns an empty string when start is at or beyond the length",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "propertyAccess handles mixed property kinds",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

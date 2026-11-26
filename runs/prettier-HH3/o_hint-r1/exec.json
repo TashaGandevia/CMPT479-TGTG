@@ -1,0 +1,65 @@
+{
+  "id": "prettier-HH3",
+  "repo": "prettier",
+  "function": "conditionalGroup",
+  "runner": "jest",
+  "exit_code": 0,
+  "runtime_s": 0.5,
+  "status": "all_pass",
+  "passed": 9,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "conditionalGroup returns a group doc whose contents is the first state",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "conditionalGroup stores all states in expandedStates",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "conditionalGroup works with a single state",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "conditionalGroup supports array docs as states",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "conditionalGroup passes shouldBreak option through to break",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "conditionalGroup passes id option through",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "conditionalGroup expandedStates from states takes precedence over options.expandedStates",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "conditionalGroup does not mutate the options object",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "conditionalGroup does not mutate the states array",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

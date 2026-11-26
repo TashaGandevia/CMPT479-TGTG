@@ -1,0 +1,70 @@
+{
+  "id": "prettier-HL3",
+  "repo": "prettier",
+  "function": "validateImportExport",
+  "runner": "jest",
+  "exit_code": 0,
+  "runtime_s": 0.6,
+  "status": "all_pass",
+  "passed": 10,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "validateImportExport via embed passes a __onHtmlBindingRoot callback and babel parser for import",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "validateImportExport via embed does not throw when all nodes are ImportDeclaration",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "validateImportExport via embed does not throw for export default and named export declarations",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "validateImportExport via embed does not throw for an empty body",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "validateImportExport via embed does not throw for a mix of import and export declarations",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "validateImportExport via embed throws with the 'import' type in the message for invalid nodes",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "validateImportExport via embed throws with the 'export' type in the message for invalid nodes",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "validateImportExport via embed throws when the only node is invalid",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "validateImportExport via embed throws if the invalid node is first",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "validateImportExport via embed throws a TypeError if ast has no program",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}
