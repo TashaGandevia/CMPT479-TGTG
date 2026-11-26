@@ -1,0 +1,34 @@
+You are writing unit tests for a JavaScript function in the preact repository.
+
+## Test setup
+- Test runner: Vitest.
+- Module system: ES modules (`import`).
+- The test file is saved as `tgtg-tests/preact-HL3.test.js` in the repository root, so paths to the source start with `../` (for example `../compat/src/hooks.js`).
+- Import `describe`, `it`, `expect` and `vi` from `vitest`.
+- Only this one file is run. Don't change other files or add new dependencies.
+
+## Imports and exports of `compat/src/hooks.js`
+```js
+import { useState, useLayoutEffect, useEffect } from 'preact/hooks';
+export function useSyncExternalStore(subscribe, getSnapshot) { ... }
+export function useDeferredValue(val) { ... }
+export function useTransition() { ... }
+export const useInsertionEffect = useLayoutEffect;
+```
+
+## Function under test
+`startTransition` in `compat/src/hooks.js` (lines 52-54):
+```js
+export function startTransition(cb) {
+	cb();
+}
+```
+
+## How to reach it
+`startTransition` is exported from `compat/src/hooks.js`, so the test can import it directly.
+
+## Testing notes
+No major controllability barriers were found.
+
+## Task
+Write a test file for `startTransition` that checks its behaviour. Reply with the complete test file in a single ```js code block and nothing else.

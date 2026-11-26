@@ -1,0 +1,93 @@
+You are writing unit tests for a JavaScript function in the svelte repository.
+
+## Test setup
+- Test runner: Vitest.
+- Module system: ES modules (`import`).
+- The test file is saved as `tgtg-tests/svelte-HH3.test.js` in the repository root, so paths to the source start with `../` (for example `../packages/svelte/src/internal/server/index.js`).
+- Import `describe`, `it`, `expect` and `vi` from `vitest`.
+- Only this one file is run. Don't change other files or add new dependencies.
+
+## Imports and exports of `packages/svelte/src/internal/server/index.js`
+```js
+export { FILENAME, HMR } from '../../constants.js';
+import { attr, clsx, to_class, to_style } from '../shared/attributes.js';
+import { is_promise, noop } from '../shared/utils.js';
+import { subscribe_to_store } from '../../store/utils.js';
+import {
+	UNINITIALIZED,
+	ELEMENT_PRESERVE_ATTRIBUTE_CASE,
+	ELEMENT_IS_NAMESPACED,
+	ELEMENT_IS_INPUT
+} from '../../constants.js';
+import { escape_html } from '../../escaping.js';
+import { DEV } from 'esm-env';
+import { EMPTY_COMMENT, BLOCK_OPEN, BLOCK_OPEN_ELSE } from './hydration.js';
+import { validate_store } from '../shared/validate.js';
+import {
+	is_boolean_attribute,
+	is_raw_text_element,
+	is_void,
+	REGEX_VALID_TAG_NAME
+} from '../../utils.js';
+import { Renderer } from './renderer.js';
+import * as e from './errors.js';
+import { ssr_context } from './context.js';
+export function element(renderer, tag, attributes_fn = noop, children_fn = noop) { ... }
+export function render(component, options = {}) { ... }
+export function head(hash, renderer, fn) { ... }
+export function css_props(renderer, is_html, props, component, dynamic = false) { ... }
+export function attributes(attrs, css_hash, classes, styles, flags = 0) { ... }
+export function spread_props(props) { ... }
+export function stringify(value) { ... }
+export function attr_class(value, hash, directives) { ... }
+export function attr_style(value, directives) { ... }
+export function store_get(store_values, store_name, store) { ... }
+export function store_set(store, value) { ... }
+export function store_mutate(store_values, store_name, store, expression) { ... }
+export function update_store(store_values, store_name, store, d = 1) { ... }
+export function update_store_pre(store_values, store_name, store, d = 1) { ... }
+export function unsubscribe_stores(store_values) { ... }
+export function slot(renderer, $$props, name, slot_props, fallback_fn) { ... }
+export function rest_props(props, rest) { ... }
+export function sanitize_props(props) { ... }
+export function sanitize_slots(props) { ... }
+export function bind_props(props_parent, props_now) { ... }
+export { await_block as await };
+export function ensure_array_like(array_like_or_iterator) { ... }
+export function once(get_value) { ... }
+export function props_id(renderer) { ... }
+export { attr, clsx };
+export { html } from './blocks/html.js';
+export { save } from './context.js';
+export { push_element, pop_element, validate_snippet_args } from './dev.js';
+export { snapshot } from '../shared/clone.js';
+export { fallback, to_array, exclude_from_object } from '../shared/utils.js';
+export {
+	invalid_default_snippet,
+	validate_dynamic_element_tag,
+	validate_void_dynamic_element,
+	prevent_snippet_stringification
+} from '../shared/validate.js';
+export { escape_html as escape };
+export function derived(fn) { ... }
+export function update_derived_pre(derived, d = 1) { ... }
+export function async_derived(fn) { ... }
+```
+
+## Function under test
+`update_derived` in `packages/svelte/src/internal/server/index.js` (lines 512-518):
+```js
+export function update_derived(derived, d = 1) {
+	const value = derived();
+	let increase = typeof value === 'bigint' ? BigInt(d) : d;
+	// for some reason TS is mad even if T is always number or bigint
+	derived(value + /** @type {*} */ (increase));
+	return value;
+}
+```
+
+## How to reach it
+`update_derived` is exported from `packages/svelte/src/internal/server/index.js`, so the test can import it directly.
+
+## Task
+Write a test file for `update_derived` that checks its behaviour. Reply with the complete test file in a single ```js code block and nothing else.

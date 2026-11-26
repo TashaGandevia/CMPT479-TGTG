@@ -1,0 +1,128 @@
+You are writing unit tests for a JavaScript function in the svelte repository.
+
+## Test setup
+- Test runner: Vitest.
+- Module system: ES modules (`import`).
+- The test file is saved as `tgtg-tests/svelte-LL3.test.js` in the repository root, so paths to the source start with `../` (for example `../packages/svelte/src/internal/client/runtime.js`).
+- Import `describe`, `it`, `expect` and `vi` from `vitest`.
+- Only this one file is run. Don't change other files or add new dependencies.
+
+## Imports and exports of `packages/svelte/src/internal/client/runtime.js`
+```js
+import { DEV } from 'esm-env';
+import { get_descriptors, get_prototype_of, includes, index_of } from '../shared/utils.js';
+import {
+	destroy_block_effect_children,
+	destroy_effect_children,
+	effect_tracking,
+	execute_effect_teardown
+} from './reactivity/effects.js';
+import {
+	DIRTY,
+	MAYBE_DIRTY,
+	CLEAN,
+	DERIVED,
+	DESTROYED,
+	BRANCH_EFFECT,
+	STATE_SYMBOL,
+	BLOCK_EFFECT,
+	ROOT_EFFECT,
+	CONNECTED,
+	REACTION_IS_UPDATING,
+	STALE_REACTION,
+	ERROR_VALUE,
+	WAS_MARKED,
+	MANAGED_EFFECT,
+	REACTION_RAN
+} from './constants.js';
+import { old_values } from './reactivity/sources.js';
+import {
+	destroy_derived_effects,
+	execute_derived,
+	freeze_derived_effects,
+	recent_async_deriveds,
+	unfreeze_derived_effects,
+	update_derived
+} from './reactivity/deriveds.js';
+import { async_mode_flag, tracing_mode_flag } from '../flags/index.js';
+import { tracing_expressions } from './dev/tracing.js';
+import { get_error } from '../shared/dev.js';
+import {
+	component_context,
+	dev_current_component_function,
+	dev_stack,
+	is_runes,
+	set_component_context,
+	set_dev_current_component_function,
+	set_dev_stack
+} from './context.js';
+import {
+	Batch,
+	batch_values,
+	current_batch,
+	flushSync,
+	schedule_effect
+} from './reactivity/batch.js';
+import { handle_error } from './error-handling.js';
+import { UNINITIALIZED } from '../../constants.js';
+import { captured_signals } from './legacy.js';
+import { without_reactive_context } from './dom/elements/bindings/shared.js';
+import { set_signal_status, update_derived_status } from './reactivity/status.js';
+export let is_destroying_effect = false;
+export function set_is_destroying_effect(value) { ... }
+export let active_reaction = null;
+export let untracking = false;
+export function set_active_reaction(reaction) { ... }
+export let active_effect = null;
+export function set_active_effect(effect) { ... }
+export let current_sources = null;
+export function push_reaction_value(value) { ... }
+export let untracked_writes = null;
+export function set_untracked_writes(value) { ... }
+export let write_version = 1;
+export let update_version = read_version;
+export function set_update_version(value) { ... }
+export function increment_write_version() { ... }
+export function is_dirty(reaction) { ... }
+export function update_reaction(reaction) { ... }
+export function remove_reactions(signal, start_index) { ... }
+export function update_effect(effect) { ... }
+export async function tick() { ... }
+export function settled() { ... }
+// ... 5 more lines not shown
+```
+
+## Function under test
+`reconnect` in `packages/svelte/src/internal/client/runtime.js` (lines 686-699):
+```js
+function reconnect(derived) {
+	derived.f |= CONNECTED;
+
+	if (derived.deps === null) return;
+
+	for (const dep of derived.deps) {
+		(dep.reactions ??= []).push(derived);
+
+		if ((dep.f & DERIVED) !== 0 && (dep.f & CONNECTED) === 0) {
+			unfreeze_derived_effects(/** @type {Derived} */ (dep));
+			reconnect(/** @type {Derived} */ (dep));
+		}
+	}
+}
+```
+
+## How to reach it
+`reconnect` is not exported. Test it through `get`, which `packages/svelte/src/internal/client/runtime.js` exports.
+
+`get` in `packages/svelte/src/internal/client/runtime.js`:
+```js
+export function get(signal) { ... }
+```
+
+## Testing notes
+This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+- Observability: its effects are hard to see from outside: it returns little or nothing and may change state that a test can't read directly.
+
+## Task
+Write a test file for `reconnect` that checks its behaviour. Reply with the complete test file in a single ```js code block and nothing else.

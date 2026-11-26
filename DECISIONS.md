@@ -2,8 +2,8 @@
 
 This file tracks the methodology decisions for TGTG. The goal is to lock everything in **before** we generate any tests, so the results can't influence our choices (and so we can point to this file if anyone asks).
 
-Decisions are frozen when the prompts are committed and generation starts (planned **November 26th**).
-Until then, #1, #3, #11, and #13 are **Tentative** and #14 is **Proposed**. All are open to objections.
+Decisions were frozen on **November 26th**, when `prompts/` was committed and before any tests were generated.
+All decisions are now **Final** or **Archived**. Any later change needs a change-log entry with a reason, and can't be based on results.
 
 > **Scope change (Nov 25):** after discussing with Dr. Alimadadi, the study now looks only at **controllability (C) and observability (O)**: hints about C, about O, and about both. The sample, conditions and analysis changed; see **#0**. Sections the redesign replaced are marked **Archived** and kept for the record.
 
@@ -47,7 +47,7 @@ These came out of the proposal and the pilot. Nobody objected, so they're consid
 | Comparison rule | Primary: functions where both the hint condition and plain pass. Secondary: failed = 0 | Final | Proposal |
 
 ## 1. Which LLM(s)?
-### Status: Tentative
+### Status: Final
 
 | Option | Pros | Cons |
 |---|---|---|
@@ -102,7 +102,7 @@ so nothing is saved and they're sent again in the next batch. How many is report
 **Request count (redesign):** 72 functions × 4 conditions × 3 repeats = 864 requests, the same as the original design (96 × 3 × 3).
 
 ## 3. What code does the LLM see?
-### Status: Tentative
+### Status: Final
 
 | Option | Pros | Cons |
 |---|---|---|
@@ -283,7 +283,7 @@ Some sampled functions aren't exported (e.g. `pauseStream` is only reachable thr
 **Agreed choice:** A, JavaScript only. Decided by the team without the instructor's input, given the deadline. TypeScript repos are mentioned as future work.
 
 ## 11. Which suites get mutation-tested?
-### Status: Tentative
+### Status: Final
 
 Stryker only runs if every test passes on the original code first, so a suite with a failing test can't get a mutation score as it is. Every suite still counts for RQ2, whatever happens here.
 
@@ -327,7 +327,7 @@ A suite that passed stage 4 but fails Stryker's first run (`dry_run_failed`, usu
 - **Correction:** Holm within each RQ. For RQ1 that's the 12 main tests (8 Wilcoxon, 4 Mann–Whitney). Per-repo, leave-one-repo-out and weighted checks are robustness checks and aren't corrected.
 
 ## 13. Prompt conditions and hint content
-### Status: Tentative
+### Status: Final
 
 | Condition | "Testing notes" section |
 |---|---|
@@ -364,39 +364,48 @@ A suite that passed stage 4 but fails Stryker's first run (`dry_run_failed`, usu
 - Written to `data/hints_co.csv` by `pipeline/hints.py`.
 
 ## 14. Analysis plan
-### Status: Proposed
+### Status: Final
 
-**Research questions (draft; README to match):**
-- **RQ1:** Does a C hint, an O hint, or both raise the **mutation score** over plain, on functions with that barrier?
-- **RQ2:** Same question for **execution success**.
-- **RQ3 (specificity):** Is a hint's gain over plain larger on functions with the matching barrier than on functions without it (where the hint says none was found)?
+**Research questions:**
+- **RQ1:** Does a C hint, an O hint, or both get a higher **mutation score** than plain, on functions that have that barrier?
+- **RQ2:** Same question, but for **execution success**.
+- **RQ3 (specificity):** Does a hint help more on functions that actually have its barrier than on ones that don't?
 
-**Hypotheses, stated before generation:** C hints mainly help execution success (setup and mocking); O hints mainly help mutation score (what to assert on); C+O is at least as good as either hint alone on functions low in both.
+**What we expect (written before generation):** C hints mostly help tests run (setup and mocking), O hints mostly help tests catch bugs (what to assert on), and C+O does at least as well as either hint alone on functions that are low on both.
 
-**Main comparisons** (paired Wilcoxon signed-rank, one value per function, per #8):
+**Main comparisons** (paired Wilcoxon signed-rank, one value per function, see #8):
 
 | Comparison | Functions | n |
 |---|---|---|
-| C hint − plain | C-low (LL + LH) | 36 |
-| O hint − plain | O-low (LL + HL) | 36 |
-| C+O − plain | LL | 18 |
-| C+O − C hint, and C+O − O hint | LL | 18 |
+| C hint vs. plain | C-low (LL + LH) | 36 |
+| O hint vs. plain | O-low (LL + HL) | 36 |
+| C+O vs. plain | LL | 18 |
+| C+O vs. C hint, and C+O vs. O hint | LL | 18 |
 
-**Specificity (RQ3):** Mann–Whitney U on (C hint − plain) for C-low vs. C-high functions; the same for O.
+**Specificity (RQ3):** Mann–Whitney U comparing how much the C hint helps on C-low vs. C-high functions. Same for O.
 
-**Correction:** Holm within each RQ (carried over from #12).
-
-**Robustness checks (not corrected):** per repo, leave-one-repo-out, weighting by mutant count, and HH as a no-barrier check.
-
-**Alternative considered:** one model with C hint × O hint × C level × O level (e.g. an aligned rank transform ANOVA). It uses all the data at once, but it's harder to explain and doesn't match `analyze.py`. Suggested: the Wilcoxon set above.
+**Other option we looked at:** one combined model of all the factors (e.g. an aligned rank transform ANOVA). It uses all the data at once, but it's harder to explain and doesn't fit how `analyze.py` already works.
 
 | Name | Preference | Why |
-|---|---|---|
+|---|---|--|
 | Colin | | |
-| Tasha | | |
+| Tasha | Wilcoxon set, two-sided, Holm per RQ | Simple paired tests that match `analyze.py`; each test maps to one RQ |
 | Gurleen | | |
 
-**Agreed choice:**
+**Agreed choice:** the Wilcoxon set (Nov 26).
+
+- **Two-sided tests, α = 0.05.** We expect hints to help, but they could also hurt, and we want to be able to catch that.
+- **What we measure for each function and condition:**
+  - *Mutation score (RQ1):* the average over the runs that passed (#8). The main test only uses functions with at least 1 passing run in both conditions, so n may be under 36 or 18; we'll always report it. As a backup check, functions with no passing runs count as 0.
+  - *Execution success (RQ2):* how many of the 3 runs passed (0, ⅓, ⅔ or 1). Every function counts.
+- **Holm correction, one group of tests per RQ:**
+  - RQ1: the 3 "vs. plain" comparisons on mutation score
+  - RQ2: the same 3 on execution success
+  - RQ3: C and O specificity, on both measures (4 tests)
+- **Extra checks (not corrected, and labelled as extra):** C+O vs. each single hint, per-repo results, leaving out one repo at a time, weighting by mutant count, HH as a no-barrier baseline, and the 7 dimension scores as covariates.
+- **Ties:** functions with no difference between conditions are dropped from the test (SciPy's default). We report how many.
+- **Effect sizes:** every test reports the median difference, rank-biserial r, and a Hodges–Lehmann estimate with a 95% CI, so we show how big the change is and not just whether it's significant.
+- **Sample size:** with 36 functions we can reliably detect a medium effect; with 18, only a fairly large one. A non-significant result gets written up as "no detectable effect", not as "no effect".
 
 ## 15. Sampling for the C × O design
 ### Status: Final
@@ -440,3 +449,4 @@ A suite that passed stage 4 but fails Stryker's first run (`dry_run_failed`, usu
 | November 25th | 1, 2, 3, 4, 11, 12 | Before the scope change: model set to `claude-sonnet-5-5` via the Batch API (replaced `claude-opus-5-5` for cost; effort `high`); max tokens 8,000 → 16,000; refusals and `no_code` count as failed, API-side failures are re-sent; option C context with the entry point's code (≤ 80 lines); `all_pass` only; per-group generic text, guided − generic, Holm | Tasha |
 | November 25th | 0, 4, 5, 6, 12, 13, 14, 15 | Scope narrowed to C and O after discussing with Dr. Alimadadi: 4 conditions (plain, C, O, C+O), generic dropped; #5, #6 and #12 archived; #13 and #14 proposed; new 72-function C × O sample with extra filters, verified 72/72 (#15); 27 hand-traced entry points with an on-require case, notes kept internal (#4) | Tasha |
 | November 25th | 13, 14 | Hints set to A + ii (same barrier sentence; honest "none found" line); C+O merges both; RQ3 reworded as an effect-size comparison | Tasha |
+| November 26th | 1, 3, 11, 13, 14 | Freeze: #14 set to the Wilcoxon set (two-sided, Holm per RQ, RQ2 = share of passing runs, effect sizes and power stated); #1, #3, #11 and #13 marked Final; prompts committed | Tasha |

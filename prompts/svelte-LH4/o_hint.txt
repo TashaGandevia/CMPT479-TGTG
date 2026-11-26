@@ -1,0 +1,165 @@
+You are writing unit tests for a JavaScript function in the svelte repository.
+
+## Test setup
+- Test runner: Vitest.
+- Module system: ES modules (`import`).
+- The test file is saved as `tgtg-tests/svelte-LH4.test.js` in the repository root, so paths to the source start with `../` (for example `../packages/svelte/src/internal/client/reactivity/sources.js`).
+- Import `describe`, `it`, `expect` and `vi` from `vitest`.
+- Only this one file is run. Don't change other files or add new dependencies.
+
+## Imports and exports of `packages/svelte/src/internal/client/reactivity/sources.js`
+```js
+import { DEV } from 'esm-env';
+import {
+	active_reaction,
+	active_effect,
+	untracked_writes,
+	get,
+	set_untracked_writes,
+	untrack,
+	increment_write_version,
+	update_effect,
+	current_sources,
+	is_dirty,
+	untracking,
+	is_destroying_effect,
+	push_reaction_value
+} from '../runtime.js';
+import { equals, safe_equals } from './equality.js';
+import {
+	CLEAN,
+	DERIVED,
+	DIRTY,
+	BRANCH_EFFECT,
+	EAGER_EFFECT,
+	MAYBE_DIRTY,
+	BLOCK_EFFECT,
+	ROOT_EFFECT,
+	ASYNC,
+	WAS_MARKED,
+	CONNECTED
+} from '#client/constants';
+import * as e from '../errors.js';
+import { legacy_mode_flag, tracing_mode_flag } from '../../flags/index.js';
+import { includes } from '../../shared/utils.js';
+import { tag_proxy } from '../dev/tracing.js';
+import { get_error } from '../../shared/dev.js';
+import { component_context, is_runes } from '../context.js';
+import { Batch, batch_values, eager_block_effects, schedule_effect } from './batch.js';
+import { proxy } from '../proxy.js';
+import { execute_derived } from './deriveds.js';
+import { set_signal_status, update_derived_status } from './status.js';
+export let eager_effects = new Set();
+export const old_values = new Map();
+export function set_eager_effects(v) { ... }
+export function set_eager_effects_deferred() { ... }
+export function source(v, stack) { ... }
+export function state(v, stack) { ... }
+export function mutable_source(initial_value, immutable = false, trackable = true) { ... }
+export function mutate(source, value) { ... }
+export function set(source, value, should_proxy = false) { ... }
+export function flush_eager_effects() { ... }
+export function update(source, d = 1) { ... }
+export function update_pre(source, d = 1) { ... }
+export function increment(source) { ... }
+```
+
+## Function under test
+`internal_set` in `packages/svelte/src/internal/client/reactivity/sources.js` (lines 174-259):
+```js
+export function internal_set(source, value) {
+	if (!source.equals(value)) {
+		var old_value = source.v;
+
+		if (is_destroying_effect) {
+			old_values.set(source, value);
+		} else {
+			old_values.set(source, old_value);
+		}
+
+		source.v = value;
+
+		var batch = Batch.ensure();
+		batch.capture(source, old_value);
+
+		if (DEV) {
+			if (tracing_mode_flag || active_effect !== null) {
+				source.updated ??= new Map();
+
+				// For performance reasons, when not using $inspect.trace, we only start collecting stack traces
+				// after the same source has been updated more than 5 times in the same flush cycle.
+				const count = (source.updated.get('')?.count ?? 0) + 1;
+				source.updated.set('', { error: /** @type {any} */ (null), count });
+
+				if (tracing_mode_flag || count > 5) {
+					const error = get_error('updated at');
+
+					if (error !== null) {
+						let entry = source.updated.get(error.stack);
+
+						if (!entry) {
+							entry = { error, count: 0 };
+							source.updated.set(error.stack, entry);
+						}
+
+						entry.count++;
+					}
+				}
+			}
+
+			if (active_effect !== null) {
+				source.set_during_effect = true;
+			}
+		}
+
+		if ((source.f & DERIVED) !== 0) {
+			const derived = /** @type {Derived} */ (source);
+
+			// if we are assigning to a dirty derived we set it to clean/maybe dirty but we also eagerly execute it to track the dependencies
+			if ((source.f & DIRTY) !== 0) {
+				execute_derived(derived);
+			}
+
+			update_derived_status(derived);
+		}
+
+		source.wv = increment_write_version();
+
+		// For debugging, in case you want to know which reactions are being scheduled:
+		// log_reactions(source);
+		mark_reactions(source, DIRTY);
+
+		// It's possible that the current reaction might not have up-to-date dependencies
+		// whilst it's actively running. So in the case of ensuring it registers the reaction
+		// properly for itself, we need to ensure the current effect actually gets
+		// scheduled. i.e: `$effect(() => x++)`
+		if (
+			is_runes() &&
+			active_effect !== null &&
+			(active_effect.f & CLEAN) !== 0 &&
+			(active_effect.f & (BRANCH_EFFECT | ROOT_EFFECT)) === 0
+		) {
+			if (untracked_writes === null) {
+				set_untracked_writes([source]);
+			} else {
+				untracked_writes.push(source);
+			}
+		}
+
+		if (!batch.is_fork && eager_effects.size > 0 && !eager_effects_deferred) {
+			flush_eager_effects();
+		}
+	}
+
+	return value;
+}
+```
+
+## How to reach it
+`internal_set` is exported from `packages/svelte/src/internal/client/reactivity/sources.js`, so the test can import it directly.
+
+## Testing notes
+No major observability barriers were found.
+
+## Task
+Write a test file for `internal_set` that checks its behaviour. Reply with the complete test file in a single ```js code block and nothing else.

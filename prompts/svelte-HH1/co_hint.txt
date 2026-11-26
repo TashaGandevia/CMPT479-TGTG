@@ -1,0 +1,46 @@
+You are writing unit tests for a JavaScript function in the svelte repository.
+
+## Test setup
+- Test runner: Vitest.
+- Module system: ES modules (`import`).
+- The test file is saved as `tgtg-tests/svelte-HH1.test.js` in the repository root, so paths to the source start with `../` (for example `../packages/svelte/src/internal/client/reactivity/store.js`).
+- Import `describe`, `it`, `expect` and `vi` from `vitest`.
+- Only this one file is run. Don't change other files or add new dependencies.
+
+## Imports and exports of `packages/svelte/src/internal/client/reactivity/store.js`
+```js
+import { subscribe_to_store } from '../../../store/utils.js';
+import { get as get_store } from '../../../store/shared/index.js';
+import { define_property, noop } from '../../shared/utils.js';
+import { get } from '../runtime.js';
+import { teardown } from './effects.js';
+import { mutable_source, set } from './sources.js';
+import { DEV } from 'esm-env';
+export function store_get(store, store_name, stores) { ... }
+export function store_unsub(store, store_name, stores) { ... }
+export function store_set(store, value) { ... }
+export function invalidate_store(stores, store_name) { ... }
+export function setup_stores() { ... }
+export function store_mutate(store, expression, new_value) { ... }
+export function update_pre_store(store, store_value, d = 1) { ... }
+export function mark_store_binding() { ... }
+export function capture_store_binding(fn) { ... }
+```
+
+## Function under test
+`update_store` in `packages/svelte/src/internal/client/reactivity/store.js` (lines 162-165):
+```js
+export function update_store(store, store_value, d = 1) {
+	store.set(store_value + d);
+	return store_value;
+}
+```
+
+## How to reach it
+`update_store` is exported from `packages/svelte/src/internal/client/reactivity/store.js`, so the test can import it directly.
+
+## Testing notes
+No major controllability or observability barriers were found.
+
+## Task
+Write a test file for `update_store` that checks its behaviour. Reply with the complete test file in a single ```js code block and nothing else.

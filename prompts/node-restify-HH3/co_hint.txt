@@ -1,0 +1,87 @@
+You are writing unit tests for a JavaScript function in the node-restify repository.
+
+## Test setup
+- Test runner: Mocha.
+- Module system: CommonJS (`require`).
+- The test file is saved as `tgtg-tests/node-restify-HH3.test.js` in the repository root, so paths to the source start with `../` (for example `../lib/plugins/static.js`).
+- `describe` and `it` are globals. Use Node's `assert` module for assertions and `sinon` for mocks or stubs.
+- Only this one file is run. Don't change other files or add new dependencies.
+
+## Imports and exports of `lib/plugins/static.js`
+```js
+var fs = require('fs');
+var path = require('path');
+var escapeRE = require('escape-regexp-component');
+var assert = require('assert-plus');
+var mime = require('mime');
+var errors = require('restify-errors');
+module.exports = serveStatic;
+```
+
+## Function under test
+`serveFileFromStats` in `lib/plugins/static.js` (lines 95-143):
+```js
+function serveFileFromStats(file, err, stats, isGzip, req, res, next) {
+    if (
+        typeof req.connectionState === 'function' &&
+        req.connectionState() === 'close'
+    ) {
+        next(false);
+        return;
+    }
+
+    if (err) {
+        next(new ResourceNotFoundError(err, '%s', req.path()));
+        return;
+    } else if (!stats.isFile()) {
+        next(new ResourceNotFoundError('%s does not exist', req.path()));
+        return;
+    }
+
+    if (res.handledGzip && isGzip) {
+        res.handledGzip();
+    }
+
+    var fstream = fs.createReadStream(file + (isGzip ? '.gz' : ''));
+    var maxAge = opts.maxAge === undefined ? 3600 : opts.maxAge;
+    fstream.once('open', function onceOpen(fd) {
+        res.cache({ maxAge: maxAge });
+        res.set('Content-Length', stats.size);
+        res.set('Content-Type', mime.getType(file));
+        res.set('Last-Modified', stats.mtime);
+
+        if (opts.charSet) {
+            var type =
+                res.getHeader('Content-Type') + '; charset=' + opts.charSet;
+            res.setHeader('Content-Type', type);
+        }
+
+        if (opts.etag) {
+            res.set('ETag', opts.etag(stats, opts));
+        }
+        res.writeHead(200);
+        fstream.pipe(res);
+        fstream.once('close', function onceClose() {
+            next(false);
+        });
+    });
+
+    res.once('close', function onceClose() {
+        fstream.close();
+    });
+}
+```
+
+## How to reach it
+`serveFileFromStats` is not exported. Test it through `serveStatic`, which `lib/plugins/static.js` exports.
+
+`serveStatic` in `lib/plugins/static.js`:
+```js
+function serveStatic(options) { ... }
+```
+
+## Testing notes
+No major controllability or observability barriers were found.
+
+## Task
+Write a test file for `serveFileFromStats` that checks its behaviour. Reply with the complete test file in a single ```js code block and nothing else.

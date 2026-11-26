@@ -1,0 +1,139 @@
+You are writing unit tests for a JavaScript function in the parcel repository.
+
+## Test setup
+- Test runner: Mocha.
+- Module system: ES modules (`import`).
+- The test file is saved as `tgtg-tests/parcel-LH1.test.js` in the repository root, so paths to the source start with `../` (for example `../packages/core/core/src/requests/ConfigRequest.js`).
+- `describe` and `it` are globals. Use Node's `assert` module for assertions and `sinon` for mocks or stubs.
+- Only this one file is run. Don't change other files or add new dependencies.
+
+## Imports and exports of `packages/core/core/src/requests/ConfigRequest.js`
+```js
+import type {
+  Async,
+  Config as IConfig,
+  PluginOptions as IPluginOptions,
+  PluginLogger as IPluginLogger,
+  PluginTracer as IPluginTracer,
+  NamedBundle as INamedBundle,
+  BundleGraph as IBundleGraph,
+} from '@parcel/types';
+import {readConfig, hashObject} from '@parcel/utils';
+import type {
+  Config,
+  ParcelOptions,
+  InternalFileCreateInvalidation,
+} from '../types';
+import type {LoadedPlugin} from '../ParcelConfig';
+import type {RequestResult, RunAPI} from '../RequestTracker';
+import type {ProjectPath} from '../projectPath';
+import {serializeRaw} from '../serializer.js';
+import {PluginLogger} from '@parcel/logger';
+import PluginOptions from '../public/PluginOptions';
+import ThrowableDiagnostic, {errorToDiagnostic} from '@parcel/diagnostic';
+import PublicConfig from '../public/Config';
+import {optionsProxy} from '../utils';
+import {getInvalidationHash} from '../assetUtils';
+import {hashString, Hash} from '@parcel/rust';
+import {PluginTracer} from '@parcel/profiler';
+import {requestTypes} from '../RequestTracker';
+import {fromProjectPath, fromProjectPathRelative} from '../projectPath';
+import {createBuildCache} from '../buildCache';
+export type PluginWithLoadConfig = {
+  loadConfig?: ({|
+    config: IConfig,
+    options: IPluginOptions,
+    logger: IPluginLogger,
+    tracer: IPluginTracer,
+  |}) => Async<mixed>,
+  ...
+};
+export type PluginWithBundleConfig = {
+  loadConfig?: ({|
+    config: IConfig,
+    options: IPluginOptions,
+    logger: IPluginLogger,
+    tracer: IPluginTracer,
+  |}) => Async<mixed>,
+  loadBundleConfig?: ({|
+    bundle: INamedBundle,
+    bundleGraph: IBundleGraph<INamedBundle>,
+    config: IConfig,
+    options: IPluginOptions,
+    logger: IPluginLogger,
+    tracer: IPluginTracer,
+  |}) => Async<mixed>,
+  ...
+};
+export type ConfigRequest = {
+  id: string,
+  invalidateOnFileChange: Set<ProjectPath>,
+  invalidateOnConfigKeyChange: Array<{|
+    filePath: ProjectPath,
+    configKey: string,
+  |}>,
+  invalidateOnFileCreate: Array<InternalFileCreateInvalidation>,
+  invalidateOnEnvChange: Set<string>,
+  invalidateOnOptionChange: Set<string>,
+  invalidateOnStartup: boolean,
+  invalidateOnBuild: boolean,
+  ...
+};
+export type ConfigRequestResult = void;
+export async function loadPluginConfig<T: PluginWithLoadConfig>(
+  loadedPlugin: LoadedPlugin<T>,
+  config: Config,
+  options: ParcelOptions,
+): Promise<void> { ... }
+export async function runConfigRequest<TResult: RequestResult>(
+  api: RunAPI<TResult>,
+  configRequest: ConfigRequest,
+) { ... }
+// ... 8 more lines not shown
+```
+
+## Function under test
+`getConfigKeyContentHash` in `packages/core/core/src/requests/ConfigRequest.js` (lines 114-144):
+```js
+export async function getConfigKeyContentHash(
+  filePath: ProjectPath,
+  configKey: string,
+  options: ParcelOptions,
+): Async<string> {
+  let cacheKey = `${fromProjectPathRelative(filePath)}:${configKey}`;
+  let cachedValue = configKeyCache.get(cacheKey);
+
+  if (cachedValue) {
+    return cachedValue;
+  }
+
+  let conf = await readConfig(
+    options.inputFS,
+    fromProjectPath(options.projectRoot, filePath),
+  );
+
+  if (conf == null || conf.config[configKey] == null) {
+    // This can occur when a config key has been removed entirely during `respondToFSEvents`
+    return '';
+  }
+
+  let contentHash =
+    typeof conf.config[configKey] === 'object'
+      ? hashObject(conf.config[configKey])
+      : hashString(JSON.stringify(conf.config[configKey]));
+
+  configKeyCache.set(cacheKey, contentHash);
+
+  return contentHash;
+}
+```
+
+## How to reach it
+`getConfigKeyContentHash` is exported from `packages/core/core/src/requests/ConfigRequest.js`, so the test can import it directly.
+
+## Testing notes
+This function may be hard to test because:
+- Controllability: its behaviour depends on things a test can't set through its parameters (globals, closure variables or hard-coded dependencies).
+
+## Task
+Write a test file for `getConfigKeyContentHash` that checks its behaviour. Reply with the complete test file in a single ```js code block and nothing else.
