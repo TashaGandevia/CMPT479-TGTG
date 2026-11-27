@@ -1,0 +1,19 @@
+{
+  "testRunner": "vitest",
+  "mutate": [
+    "src/clone-element.js:14-38"
+  ],
+  "disableTypeChecks": false,
+  "coverageAnalysis": "perTest",
+  "reporters": [
+    "clear-text",
+    "json"
+  ],
+  "jsonReporter": {
+    "fileName": "reports/tgtg/preact-LH2.json"
+  },
+  "tempDirName": ".stryker-tmp",
+  "vitest": {
+    "configFile": "vitest.tgtg.config.mjs"
+  }
+}

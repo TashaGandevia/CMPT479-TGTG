@@ -1,0 +1,21 @@
+{
+  "testRunner": "mocha",
+  "mutate": [
+    "lib/dtrace.js:38-80"
+  ],
+  "disableTypeChecks": false,
+  "coverageAnalysis": "perTest",
+  "reporters": [
+    "clear-text",
+    "json"
+  ],
+  "jsonReporter": {
+    "fileName": "reports/tgtg/node-restify-LL2.json"
+  },
+  "tempDirName": ".stryker-tmp",
+  "mochaOptions": {
+    "spec": [
+      "tgtg-tests/node-restify-LL2.test.js"
+    ]
+  }
+}

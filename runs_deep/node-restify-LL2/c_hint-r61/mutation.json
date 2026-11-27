@@ -1,0 +1,17 @@
+{
+  "id": "node-restify-LL2",
+  "repo": "node-restify",
+  "function": "exportStaticProvider",
+  "group": "LL",
+  "exit_code": 0,
+  "runtime_s": 3.7,
+  "mutants": 19,
+  "killed": 16,
+  "timeout": 0,
+  "survived": 2,
+  "no_coverage": 1,
+  "errors": 0,
+  "mutation_score": 84.21,
+  "scope_ok": true,
+  "status": "scored"
+}

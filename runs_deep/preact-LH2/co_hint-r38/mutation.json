@@ -1,0 +1,17 @@
+{
+  "id": "preact-LH2",
+  "repo": "preact",
+  "function": "cloneElement",
+  "group": "LH",
+  "exit_code": 0,
+  "runtime_s": 5.4,
+  "mutants": 30,
+  "killed": 30,
+  "timeout": 0,
+  "survived": 0,
+  "no_coverage": 0,
+  "errors": 0,
+  "mutation_score": 100.0,
+  "scope_ok": true,
+  "status": "scored"
+}
