@@ -467,7 +467,7 @@ A suite that passed stage 4 but fails Stryker's first run (`dry_run_failed`, usu
 | Tasha | 4 × 100, rules above | Enough runs to catch a ~20-point pass-rate gap per function, with one function per cell for an on/off-target comparison |
 | Gurleen | | |
 
-**Agreed choice:** **Agreed choice:** 4 × 100 with the rules above (Tasha, Nov 26). Colin and Gurleen hadn't given input before generation and due to timeline and it being exploratory / doesn't change RQ1–RQ3.
+**Agreed choice:** 4 × 100 with the rules above (Tasha, Nov 26). Colin and Gurleen hadn't given input before generation and due to timeline and it being exploratory / doesn't change RQ1–RQ3.
 
 ---
 
