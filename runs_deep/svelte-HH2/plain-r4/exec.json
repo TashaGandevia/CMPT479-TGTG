@@ -1,0 +1,65 @@
+{
+  "id": "svelte-HH2",
+  "repo": "svelte",
+  "function": "is_ignored",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 9,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "is_ignored with dev enabled returns true when the node has a set containing the code",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "is_ignored with dev enabled returns false when the node has no entry",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "is_ignored with dev enabled returns false when the code is not in any set",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "is_ignored with dev enabled returns false for an empty list of sets",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "is_ignored with dev enabled returns true if any of several sets contains the code",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "is_ignored with dev enabled distinguishes between different nodes",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "is_ignored with dev enabled handles empty sets",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "is_ignored with dev disabled returns false even if the code is registered for the node",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "is_ignored with dev disabled returns false when there is no entry",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

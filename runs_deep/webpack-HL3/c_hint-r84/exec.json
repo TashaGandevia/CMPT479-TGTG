@@ -1,0 +1,80 @@
+{
+  "id": "webpack-HL3",
+  "repo": "webpack",
+  "function": "traverseDestructuringAssignmentProperties",
+  "runner": "jest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 12,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "traverseDestructuringAssignmentProperties does nothing for an empty properties array",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties calls onLeftNode for leaf properties with the stack",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties traverses nested patterns and builds the stack",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties does not call onLeftNode for properties with patterns",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties calls enterNode and exitNode in the correct order",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties works when callbacks are undefined",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties works with only enterNode or only exitNode",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties leaves the stack empty after traversal and uses a provided stack",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties preserves existing entries in a provided stack",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties passes the same stack array instance to all callbacks",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties treats a property with an empty pattern array as having a pattern",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties works with a Set of properties (any iterable)",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

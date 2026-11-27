@@ -1,0 +1,64 @@
+{
+  "id": "node-restify-LL2",
+  "repo": "node-restify",
+  "function": "exportStaticProvider",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "some_fail",
+  "passed": 9,
+  "failed": 1,
+  "pending": 0,
+  "assertion_failures": 1,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) with a working dtrace-provider creates a provider named \"restify\"",
+      "status": "passed"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) with a working dtrace-provider registers probes and stores them in _rstfy_probes",
+      "status": "passed"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) with a working dtrace-provider enables the provider exactly once, after adding probes",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "The expression evaluated to a falsy value:\n\n  assert.ok(\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) with a working dtrace-provider adds a nextId function that returns increasing ids",
+      "status": "passed"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) with a working dtrace-provider returns the same provider on repeated requires (cached)",
+      "status": "passed"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) when dtrace-provider cannot be loaded falls back to a no-op provider",
+      "status": "passed"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) when dtrace-provider cannot be loaded fallback addProbe returns an object with a fire function",
+      "status": "passed"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) when dtrace-provider cannot be loaded populates _rstfy_probes with fallback probes",
+      "status": "passed"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) when dtrace-provider cannot be loaded still provides nextId",
+      "status": "passed"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) when createDTraceProvider throws falls back to a no-op provider",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

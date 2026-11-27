@@ -1,0 +1,101 @@
+{
+  "id": "preact-LH2",
+  "repo": "preact",
+  "function": "cloneElement",
+  "runner": "vitest",
+  "exit_code": 1,
+  "runtime_s": 0.4,
+  "status": "some_fail",
+  "passed": 15,
+  "failed": 1,
+  "pending": 0,
+  "assertion_failures": 1,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "cloneElement keeps the type and copies the props of the original vnode",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement overrides and adds props without mutating the original",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement works with undefined props",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement does not put key in props, and uses it as the vnode key",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement keeps the original key when none is given",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement falls back to the original key when the new key is falsy",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement uses the ref from props for non-function types",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement keeps the original ref when no new ref is given",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement ignores the ref prop for function component types",
+      "status": "failed",
+      "message": "AssertionError: expected [Function newRef] to be undefined\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-LH2.test.js:78:27\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:155:11\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:752:26\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1897:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1863:10)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1574:12)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1729:8)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1729:8)",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "cloneElement keeps the original children when no children argument is passed",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement sets a single child when exactly one children argument is passed",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement sets children to an array when more than one child is passed",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement children argument takes priority over children in props",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement explicitly passing undefined children clears the children",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement invokes the options.vnode hook with the cloned vnode",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement lets the options.vnode hook modify the cloned vnode",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -1,0 +1,76 @@
+{
+  "id": "node-restify-LL2",
+  "repo": "node-restify",
+  "function": "exportStaticProvider",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "some_fail",
+  "passed": 12,
+  "failed": 1,
+  "pending": 0,
+  "assertion_failures": 1,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider is unavailable exports a fallback provider with the no-op API",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider is unavailable registers probes in _rstfy_probes, each with a fire function",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider is unavailable nextId returns incrementing ids starting at 1",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider is unavailable fallback methods return undefined and do not throw",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider is unavailable returns the same provider on subsequent requires (cached)",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider is available creates a provider named \"restify\"",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider is available exports the provider created by dtrace-provider",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider is available adds each probe with its name as the first argument",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider is available stores returned probes in _rstfy_probes keyed by name",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider is available enables the provider exactly once, after probes are added",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "The expression evaluated to a falsy value:\n\n  assert.ok(\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider is available adds a working nextId function",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider is available does not re-create the provider on a second require",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when createDTraceProvider throws falls back to the no-op provider",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

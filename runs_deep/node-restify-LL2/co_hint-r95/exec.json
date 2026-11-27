@@ -1,0 +1,64 @@
+{
+  "id": "node-restify-LL2",
+  "repo": "node-restify",
+  "function": "exportStaticProvider",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "all_pass",
+  "passed": 11,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "lib/dtrace.js exportStaticProvider with a working dtrace-provider creates the provider named restify",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider with a working dtrace-provider registers every probe with its name as first argument",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider with a working dtrace-provider passes probe argument types after the name",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider with a working dtrace-provider enables the provider once",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider with a working dtrace-provider adds a nextId function producing increasing ids",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider with a working dtrace-provider returns the same provider on repeated require (cached)",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider is unavailable falls back to a no-op provider",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider is unavailable populates _rstfy_probes with fireable stub probes",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider is unavailable adds nextId that increments from 1",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider is unavailable fallback addProbe returns an object with fire",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when createDTraceProvider throws also falls back to the no-op provider",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

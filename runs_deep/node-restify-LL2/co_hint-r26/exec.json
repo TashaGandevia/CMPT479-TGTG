@@ -1,0 +1,56 @@
+{
+  "id": "node-restify-LL2",
+  "repo": "node-restify",
+  "function": "exportStaticProvider",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "all_pass",
+  "passed": 9,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "lib/dtrace exportStaticProvider with dtrace-provider available creates the provider named restify",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace exportStaticProvider with dtrace-provider available adds each probe with its name as first argument and enables once",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace exportStaticProvider with dtrace-provider available stores returned probes in _rstfy_probes",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace exportStaticProvider with dtrace-provider available adds nextId which returns incrementing ids starting at 1",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace exportStaticProvider when dtrace-provider fails to load falls back to a no-op provider",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace exportStaticProvider when dtrace-provider fails to load fallback addProbe returns an object with fire",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace exportStaticProvider when dtrace-provider fails to load registers all probes with fire functions",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace exportStaticProvider when dtrace-provider fails to load provides nextId that increments",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace exportStaticProvider singleton behaviour returns the same provider on repeated require",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

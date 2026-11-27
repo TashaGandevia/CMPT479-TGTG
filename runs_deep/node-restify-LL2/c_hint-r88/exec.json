@@ -1,0 +1,52 @@
+{
+  "id": "node-restify-LL2",
+  "repo": "node-restify",
+  "function": "exportStaticProvider",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "all_pass",
+  "passed": 8,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider is available creates a provider named \"restify\" and returns it",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider is available adds every probe, stores them and enables the provider",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider is available adds nextId which returns incrementing ids",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider cannot be loaded falls back to a no-op provider",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider cannot be loaded populates _rstfy_probes with no-op probes",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider cannot be loaded provides nextId",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider singleton behaviour returns the same provider on repeated requires",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider singleton behaviour does not re-initialise probes on repeated requires",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -1,0 +1,56 @@
+{
+  "id": "node-restify-LL2",
+  "repo": "node-restify",
+  "function": "exportStaticProvider",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "some_fail",
+  "passed": 7,
+  "failed": 1,
+  "pending": 0,
+  "assertion_failures": 1,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "lib/dtrace.js exportStaticProvider fallback provider (dtrace-provider unavailable) returns a no-op provider with the expected API",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider fallback provider (dtrace-provider unavailable) registers every probe in _rstfy_probes with a fire()",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider fallback provider (dtrace-provider unavailable) nextId returns incrementing ids starting at 1",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider with dtrace-provider available creates the \"restify\" provider",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider with dtrace-provider available adds each probe by name and enables once afterwards",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "The expression evaluated to a falsy value:\n\n  assert.ok(fake.provider.enable.calledAfter(\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider with dtrace-provider available adds nextId to the provider",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider caching returns the same provider on repeated require",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider nextId wraparound resets to 1 when ID reaches MAX_INT",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

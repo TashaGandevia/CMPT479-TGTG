@@ -1,0 +1,64 @@
+{
+  "id": "node-restify-LL2",
+  "repo": "node-restify",
+  "function": "exportStaticProvider",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "some_fail",
+  "passed": 9,
+  "failed": 1,
+  "pending": 0,
+  "assertion_failures": 1,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "lib/dtrace.js exportStaticProvider with dtrace-provider available creates provider named restify and enables it once",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider with dtrace-provider available registers every probe and stores them in _rstfy_probes",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "The expression evaluated to a falsy value:\n\n  assert.ok(fake.enable.calledAfter(fake.addProbe.lastCall))\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider with dtrace-provider available includes the route-start probe",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider with dtrace-provider unavailable returns a no-op provider",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider with dtrace-provider unavailable populates _rstfy_probes with objects having fire",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider with dtrace-provider unavailable addProbe returns a new probe with fire",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider nextId returns incrementing ids starting at 1",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider nextId keeps independent counters per fresh load",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider nextId is added to a dtrace-provider provider too",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider caching returns the same provider on repeated require",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}
