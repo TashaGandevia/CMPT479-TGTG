@@ -436,6 +436,39 @@ A suite that passed stage 4 but fails Stryker's first run (`dry_run_failed`, usu
 - **Small pools:** node-restify and webpack contribute their whole pool in short cells, so there's no random draw there.
 - 2 of webpack's 3 LL functions are in `buildChunkGraph`. HL has several 3-line functions (few mutants). `prettier-LL3` (`assertRaw`) is a dev-only self-check.
 
+## 16. Deep-repeat check (exploratory)
+### Status: Draft
+
+**What:** 4 functions (one per cell) × 4 conditions × 100 runs = 1,600 suites in `runs_deep/`, with the same frozen prompts and settings as the main study. About $25.
+
+**Why:** the main study has 3 runs per function and condition. This checks whether 3-run differences hold up with 100 runs.
+
+**Functions** (picked without looking at which condition passed): at least 5 mutants, passed 3–9 of their 12 main-run suites, and in each cell the one closest to 6/12 (ties: most mutants).
+
+| Cell | Function | Main run: passing | Mutants | On-target hints |
+|---|---|---|---|---|
+| LL | `node-restify-LL2` | 5/12 | 19 | C, O, C+O |
+| LH | `preact-LH2` | 7/12 | 30 | C |
+| HL | `webpack-HL3` | 7/12 | 13 | O |
+| HH | `svelte-HH2` | 6/12 | 9 | none |
+
+**Rules:**
+- **Main measure:** pass rate. Mutation score is secondary (these functions barely varied in the main run).
+- **Analysis:** `pipeline/analyze_deep.py`, each function on its own; Holm across the 3 hints per function; confidence intervals reported first.
+- **Stopping:** all 1,600 in one batch, analyzed once, no runs added afterwards.
+- **Failures:** same as the main study (#2, #8, #11). A harness fix means re-running every condition.
+- **Setup:** same machine and Node version as the main run (#9). `runs_deep/` is committed like `runs/`.
+
+**Limits:** says nothing about other functions and doesn't change RQ1–RQ3. Reported as exploratory (appendix).
+
+| Name | Preference | Why |
+|---|---|---|
+| Colin | | |
+| Tasha | 4 × 100, rules above | Enough runs to catch a ~20-point pass-rate gap per function, with one function per cell for an on/off-target comparison |
+| Gurleen | | |
+
+**Agreed choice:**
+
 ---
 
 ## Change log
