@@ -469,6 +469,101 @@ A suite that passed stage 4 but fails Stryker's first run (`dry_run_failed`, usu
 
 **Agreed choice:** 4 × 100 with the rules above (Tasha, Nov 26). Colin and Gurleen hadn't given input before generation and due to timeline and it being exploratory / doesn't change RQ1–RQ3.
 
+## 17. Function-specific hints (round 2)
+### Status: Proposed
+
+**Why:** Dr. Alimadadi's feedback (Nov 27th): the C and O hints are one fixed sentence per dimension (#13, option A), so they may be too generic to help. Round 1 results had already been seen when this was proposed. Round 1 (prompts, generated tests, results and #13) stays frozen and is tagged `round1-frozen`; round 2 is an extension and is reported as one.
+
+**Carried over from round 1:** model and settings (#1, #2), context shown (#3), entry points (#4), one shot (#7), combining repeats (#8), Node (#9), `all_pass` only (#11). Hints state facts only, never expected behaviour. Prompts are committed before generation.
+
+| Question | Options | Suggested |
+|---|---|---|
+| **How many new conditions** | A. One `spec_hint` listing every C and O fact found (72 × 3 = 216 suites) · B. `c_spec`, `o_spec`, `co_spec` (648 suites) | A: `spec_hint` vs. `co_hint` covers the same dimensions, so only the wording's specificity differs |
+| **Where the facts come from** | A. Patch the paper's analyzer (on a branch) to keep the names it already finds, not just counts · B. A separate script that copies its rules | A, and check that every score still matches `TS/outputs/outputs_v4` exactly, so the facts come from the paper's own rules |
+| **Functions with no barrier** (HH) | A. State the facts anyway (e.g. "all inputs come through its 2 parameters; returns a value") · B. "No major barriers were found." | A: honest, and keeps hint lengths closer |
+| **Time-gap check** | A. Re-generate `plain` for 12 functions (2 per repo, seed 479; 36 suites) and compare with round 1 · B. Note it as a limitation only | A: cheap, and answers "did the model change between rounds?" |
+
+**Hint template (draft):**
+
+```
+What a static analysis found about this function:
+- Controllability: takes 2 parameters; reads outer variables `cache`, `opts`; uses imports `path`, `Resolver`; creates `new Resolver()` itself.
+- Observability: returns no value; assigns to outer variable `state`; writes to the DOM (`innerHTML`).
+```
+
+Each line only lists what the analyzer detects: parameters, globals, closure variables, imports, `new` calls (C); return value, console output, I/O and DOM writes, assignments to outer variables (O). Known quirk carried over from #15: returns inside nested functions count toward the outer function, so "returns a value" can be wrong in a few cases. These are listed in the sample notes.
+
+**Checks before generation:**
+- `git diff prompts/manifest.csv` shows only added `spec_hint` rows; the 288 round 1 prompts are byte-identical
+- Hint lengths reported by `hints.py --dry-run`
+
+**RQ4 (round 2):** Does a function-specific hint beat the generic one?
+- `spec_hint` vs. `co_hint`, and `spec_hint` vs. `plain`, on functions with at least one barrier (LL + LH + HL, n = 54), for mutation score and execution success
+- Two-sided paired Wilcoxon, Holm within RQ4 (4 tests), effect sizes as in #14
+- Extra (uncorrected): per cell, HH as a no-barrier baseline, leave-one-repo-out
+
+| Name | Preference | Why |
+|---|---|---|
+| Colin | | |
+| Tasha | | |
+| Gurleen | | |
+
+**Agreed choice:** —
+
+## 18. TestPilot-aligned measures
+### Status: Proposed
+
+**Why:** Dr. Alimadadi's feedback (Nov 27th): justify why we don't build on established work. TestPilot (Schäfer et al., arXiv 2302.06527; IEEE Xplore 10329992) is the standard published LLM test generator for JavaScript.
+
+**Why we don't use TestPilot directly:**
+- It only tests functions the package exposes: it loads the package's main module and walks its exports; other functions are ignored (§II-A). At least 27 of our 72 aren't reachable that way.
+- It re-prompts the model with a failing test's error message (`RetryWithError`, §II-A), so execution success would measure "after re-prompting", not the prompt alone (#7).
+- It doesn't measure mutation score, our main outcome (RQ1); it reports coverage, pass rate and non-trivial assertions.
+- The tool is archived (Feb 2025) and calls an OpenAI Codex-style endpoint, so using it with Claude would mean porting it.
+
+**What we borrow:** its measures, reported alongside ours for every condition, computed from existing files:
+
+| TestPilot measure (paper's definition) | Our version | Same or approximate |
+|---|---|---|
+| Pass rate: share of generated tests that pass; timeouts, crashes and syntax errors count as failures (§II, §IV-A) | `passed` / (`passed` + `failed`) in `exec.json`; suites that don't load count as failed | Close |
+| Statement and branch coverage, Istanbul/nyc, passing tests only (§III) | (`mutants` − `no_coverage`) / `mutants` in `mutation.json`, `all_pass` suites only | Proxy: mutants reached, not lines |
+| Non-trivial assertions: an assertion depending on the package under test, found by CodeQL backward slicing; reported as the share of tests with at least one (§IV-C) | Simpler rule to be fixed here before computing, e.g. "the assertion uses a value returned by, or state changed by, the target module" | Approximate |
+
+**Citation:** Schäfer, Nadi, Eghbali, Tip, *An Empirical Evaluation of Using Large Language Models for Automated Unit Test Generation*, arXiv 2302.06527; IEEE Xplore document 10329992 (journal, volume and issue to confirm).
+
+| Question | Options | Suggested |
+|---|---|---|
+| **How to report them** | A. Descriptive only · B. Same paired tests as #14, labelled extra and uncorrected | B |
+| **If short on time** | Drop the non-trivial assertion count first | — |
+
+| Name | Preference | Why |
+|---|---|---|
+| Colin | | |
+| Tasha | | |
+| Gurleen | | |
+
+**Agreed choice:** —
+
+## 19. Cut-off robustness checks
+### Status: Proposed
+
+**Why:** Dr. Alimadadi's feedback (Nov 27th): the C cut-offs (bottom and top 20%) and the O split (exactly 0 vs. exactly 1) are conventions and need a justification.
+
+**Limit:** the sample only has functions at the extremes of C, so the results can't be re-tested at looser cut-offs (25%, 33%) without new functions.
+
+**Checks (all labelled robustness, not corrected):**
+- **Stricter cut-off:** re-run the C comparisons using only functions in the corpus's bottom 10% of C (found the same way as the 0.5556 cut-off, #15)
+- **Sliding scale:** Spearman correlation between each C-low function's hint gain (`c_hint` − `plain`) and its `C_norm`
+- **Method citation:** comparing the extremes is an established design (Preacher et al., 2005, *Psychological Methods*), which also notes it can make effects look larger. Stated as a limitation
+- **O split:** justified by the corpus distribution (~46% score 0, ~50% score 1), which leaves no middle to cut
+
+| Name | Preference | Why |
+|---|---|---|
+| Colin | | |
+| Tasha | | |
+| Gurleen | | |
+
+**Agreed choice:** —
 ---
 
 ## Change log
@@ -490,3 +585,4 @@ A suite that passed stage 4 but fails Stryker's first run (`dry_run_failed`, usu
 | November 26th | 16 | Deep-repeat check set: 4 functions × 100 runs, one per cell, picked by overall main-run pass count; marked Final before generation | Tasha |
 | November 26th | 16 | Deep-run generation: 1,600 suites, all `ok`, $19.96. 5 responses (webpack-HL3 plain r68, c_hint r25 and r88, o_hint r89; node-restify-LL2 c_hint r24) contain a test file, a self-correction note, then a second file; left as is under the frozen extraction rule (#2), same as `prettier-HL1` in the main run | Tasha |
 | November 27th | 16 | Deep-run stage 4: 994 `all_pass`, 597 `some_fail`, 9 `load_error` (5 two-file responses; 4 preact-LH2 tests import preact's default-exported `options` by name), all counted as failed per #2. Stryker: 994/994 scored, 0 outside the function | Tasha |
+| November 30th | 17, 18, 19 | Proposed after Dr. Alimadadi's feedback (Nov 27): function-specific hints as a round-2 condition with RQ4 (#17), TestPilot-aligned measures and why we don't use TestPilot directly (#18), cut-off robustness checks (#19). Numbered after the deep-repeat check (#16), which was decided first. Round 1 results had already been seen; round 1 prompts, tests, results and decisions are unchanged and tagged `round1-frozen` | Tasha |
