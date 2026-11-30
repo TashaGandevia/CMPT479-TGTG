@@ -436,6 +436,39 @@ A suite that passed stage 4 but fails Stryker's first run (`dry_run_failed`, usu
 - **Small pools:** node-restify and webpack contribute their whole pool in short cells, so there's no random draw there.
 - 2 of webpack's 3 LL functions are in `buildChunkGraph`. HL has several 3-line functions (few mutants). `prettier-LL3` (`assertRaw`) is a dev-only self-check.
 
+## 16. Deep-repeat check (exploratory)
+### Status: Final
+
+**What:** 4 functions (one per cell) × 4 conditions × 100 runs = 1,600 suites in `runs_deep/`, with the same frozen prompts and settings as the main study. About $25.
+
+**Why:** the main study has 3 runs per function and condition. This checks whether 3-run differences hold up with 100 runs.
+
+**Functions** (picked without looking at which condition passed): at least 5 mutants, passed 3–9 of their 12 main-run suites, and in each cell the one closest to 6/12 (ties: most mutants).
+
+| Cell | Function | Main run: passing | Mutants | On-target hints |
+|---|---|---|---|---|
+| LL | `node-restify-LL2` | 5/12 | 19 | C, O, C+O |
+| LH | `preact-LH2` | 7/12 | 30 | C |
+| HL | `webpack-HL3` | 7/12 | 13 | O |
+| HH | `svelte-HH2` | 6/12 | 9 | none |
+
+**Rules:**
+- **Main measure:** pass rate. Mutation score is secondary (these functions barely varied in the main run).
+- **Analysis:** `pipeline/analyze_deep.py`, each function on its own; Holm across the 3 hints per function; confidence intervals reported first.
+- **Stopping:** all 1,600 in one batch, analyzed once, no runs added afterwards.
+- **Failures:** same as the main study (#2, #8, #11). A harness fix means re-running every condition.
+- **Setup:** same machine and Node version as the main run (#9). `runs_deep/` is committed like `runs/`.
+
+**Limits:** says nothing about other functions and doesn't change RQ1–RQ3. Reported as exploratory (appendix).
+
+| Name | Preference | Why |
+|---|---|---|
+| Colin | | |
+| Tasha | 4 × 100, rules above | Enough runs to catch a ~20-point pass-rate gap per function, with one function per cell for an on/off-target comparison |
+| Gurleen | | |
+
+**Agreed choice:** 4 × 100 with the rules above (Tasha, Nov 26). Colin and Gurleen hadn't given input before generation and due to timeline and it being exploratory / doesn't change RQ1–RQ3.
+
 ---
 
 ## Change log
@@ -454,3 +487,6 @@ A suite that passed stage 4 but fails Stryker's first run (`dry_run_failed`, usu
 | November 26th | 2, 9 | Harness fixes after stage 4, before any mutation testing; prompts and generated tests unchanged, all conditions re-run the same way. (a) prettier: `run_tests.py` now uses the same Jest runner and Node flags as Stryker (`jest.tgtg.config.mjs`); it had been using prettier's `jest-light-runner`, where the `@jest/globals` import the prompt asks for fails. (b) parcel: the native module doesn't compile at our commit (upstream work in progress), so the prebuilt `@parcel/rust-darwin-arm64@2.16.3` is installed in `node_modules`; without it every test importing parcel's core failed to load. (c) `mocha_json.cjs` now records non-`Error` load errors. prettier and parcel stage 4 re-run | Tasha |
 | November 26th | 2, 8 | Stryker finished: 605 passing suites, 604 scored, 0 with mutants outside the function. `node-restify-HL1` `o_hint` r1 passed stage 4 but failed Stryker's first run: the test rebuilds the function from its source text with `new Function`, so it can't see Stryker's mutant switches. Left as is under #8: no mutation score, counts as 0 in the secondary measure. Noted as a limitation | Tasha |
 | November 26th | 2, 9 | Harness fix found while reviewing the first analysis output (results before the fix are in commit `b9a0959`). preact's `vitest.tgtg.config.mjs` had no aliases, so any file importing `preact` or `preact/hooks` by package name failed to load, because `dist/` is never built in our checkout. This hit 37 generated test files and 3 sampled source files (devtools, compat render, hooks) in every condition; preact-LL1 and preact-HH1 had no loadable runs. Added the same `src/` aliases preact's own Vitest config uses. Prompts and generated tests unchanged; all 144 preact suites re-run through stage 4, Stryker run on the 26 newly passing ones. Conclusions unchanged. Remaining preact failures are test mistakes and left as is: 6 runs ask for `jsdom`, which isn't installed (shown as `no_tests`; counted as failed either way), and 3 HH1 runs hit a circular import from their import order | Tasha |
+| November 26th | 16 | Deep-repeat check set: 4 functions × 100 runs, one per cell, picked by overall main-run pass count; marked Final before generation | Tasha |
+| November 26th | 16 | Deep-run generation: 1,600 suites, all `ok`, $19.96. 5 responses (webpack-HL3 plain r68, c_hint r25 and r88, o_hint r89; node-restify-LL2 c_hint r24) contain a test file, a self-correction note, then a second file; left as is under the frozen extraction rule (#2), same as `prettier-HL1` in the main run | Tasha |
+| November 27th | 16 | Deep-run stage 4: 994 `all_pass`, 597 `some_fail`, 9 `load_error` (5 two-file responses; 4 preact-LH2 tests import preact's default-exported `options` by name), all counted as failed per #2. Stryker: 994/994 scored, 0 outside the function | Tasha |

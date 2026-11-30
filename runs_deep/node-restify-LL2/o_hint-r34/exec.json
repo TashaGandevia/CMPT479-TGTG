@@ -1,0 +1,68 @@
+{
+  "id": "node-restify-LL2",
+  "repo": "node-restify",
+  "function": "exportStaticProvider",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "all_pass",
+  "passed": 12,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider is available creates a provider named restify and returns it",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider is available registers every probe with its name as first argument",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider is available enables the provider exactly once, after adding probes",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider is available adds a nextId function that increments from 1",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider cannot be loaded falls back to a no-op provider",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider cannot be loaded fallback addProbe returns an object with fire",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider cannot be loaded populates _rstfy_probes with fire-able probes",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider cannot be loaded also falls back when createDTraceProvider throws",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider cannot be loaded nextId returns sequential integers starting at 1",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider static behaviour returns the same provider on repeated require",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider static behaviour keeps nextId state shared across requires",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider static behaviour a fresh load resets the id counter",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

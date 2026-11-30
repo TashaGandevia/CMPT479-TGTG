@@ -1,0 +1,60 @@
+{
+  "id": "node-restify-LL2",
+  "repo": "node-restify",
+  "function": "exportStaticProvider",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "all_pass",
+  "passed": 10,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider is unavailable should export a no-op fallback provider",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider is unavailable should return probes with a fire function from addProbe",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider is unavailable should register probes in _rstfy_probes",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider is unavailable should provide nextId that increments from 1",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider is available should create a provider named restify",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider is available should add every probe with its name first and enable once",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider is available should call enable after all probes are added",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider is available should add nextId to the provider",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider caching should return the same provider on repeated require",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider caching should create a new provider after cache is cleared",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -1,0 +1,78 @@
+import { describe, it, expect, beforeEach } from 'vitest';
+import { is_ignored, ignore_map, adjust } from '../packages/svelte/src/compiler/state.js';
+
+function set_dev(value) {
+	adjust({
+		dev: value,
+		filename: '/project/src/Component.svelte',
+		rootDir: '/project',
+		runes: true,
+		warningFilter: () => true
+	});
+}
+
+describe('is_ignored', () => {
+	beforeEach(() => {
+		ignore_map.clear();
+	});
+
+	it('returns true in dev mode when the node has the code ignored', () => {
+		set_dev(true);
+		const node = { type: 'Fragment' };
+		ignore_map.set(node, [new Set(['a11y_missing_attribute'])]);
+		expect(is_ignored(node, 'a11y_missing_attribute')).toBe(true);
+	});
+
+	it('returns false in dev mode when the code is not ignored', () => {
+		set_dev(true);
+		const node = {};
+		ignore_map.set(node, [new Set(['some_code'])]);
+		expect(is_ignored(node, 'other_code')).toBe(false);
+	});
+
+	it('returns false for a node with no entry in the ignore map', () => {
+		set_dev(true);
+		expect(is_ignored({}, 'some_code')).toBe(false);
+	});
+
+	it('checks all sets in the node entry', () => {
+		set_dev(true);
+		const node = {};
+		ignore_map.set(node, [new Set(['a']), new Set(['b', 'c'])]);
+		expect(is_ignored(node, 'a')).toBe(true);
+		expect(is_ignored(node, 'c')).toBe(true);
+		expect(is_ignored(node, 'd')).toBe(false);
+	});
+
+	it('returns false for an empty list of sets', () => {
+		set_dev(true);
+		const node = {};
+		ignore_map.set(node, []);
+		expect(is_ignored(node, 'a')).toBe(false);
+	});
+
+	it('does not confuse different nodes', () => {
+		set_dev(true);
+		const a = {};
+		const b = {};
+		ignore_map.set(a, [new Set(['x'])]);
+		expect(is_ignored(a, 'x')).toBe(true);
+		expect(is_ignored(b, 'x')).toBe(false);
+	});
+
+	it('returns false when not in dev mode even if the code is ignored', () => {
+		set_dev(false);
+		const node = {};
+		ignore_map.set(node, [new Set(['x'])]);
+		expect(is_ignored(node, 'x')).toBe(false);
+	});
+
+	it('returns a strict boolean', () => {
+		set_dev(true);
+		const node = {};
+		ignore_map.set(node, [new Set(['x'])]);
+		expect(is_ignored(node, 'x')).toBe(true);
+		expect(is_ignored(node, 'y')).toBe(false);
+		expect(is_ignored({}, 'y')).toBe(false);
+	});
+});

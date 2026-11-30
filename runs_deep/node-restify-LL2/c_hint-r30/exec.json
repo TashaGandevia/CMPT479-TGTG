@@ -1,0 +1,64 @@
+{
+  "id": "node-restify-LL2",
+  "repo": "node-restify",
+  "function": "exportStaticProvider",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "some_fail",
+  "passed": 9,
+  "failed": 1,
+  "pending": 0,
+  "assertion_failures": 1,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) when dtrace-provider is available creates a provider named \"restify\" and returns it",
+      "status": "passed"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) when dtrace-provider is available adds every probe with its name first and enables once",
+      "status": "passed"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) when dtrace-provider is available stores the probes returned by addProbe in _rstfy_probes",
+      "status": "passed"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) when dtrace-provider is available enables after all probes are added",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "The expression evaluated to a falsy value:\n\n  assert.ok(fakeProvider.enable.calledAfter(lastAdd))\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) when dtrace-provider cannot be loaded falls back to a no-op provider",
+      "status": "passed"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) when dtrace-provider cannot be loaded fallback addProbe returns an object with a fire function",
+      "status": "passed"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) when dtrace-provider cannot be loaded populates _rstfy_probes with no-op probes",
+      "status": "passed"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) when dtrace-provider cannot be loaded nextId returns sequential ids starting at 1",
+      "status": "passed"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) when dtrace-provider cannot be loaded returns the same provider on subsequent requires (cached)",
+      "status": "passed"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) when dtrace-provider cannot be loaded each fresh load builds a new provider with its own id counter",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -1,0 +1,70 @@
+{
+  "id": "svelte-HH2",
+  "repo": "svelte",
+  "function": "is_ignored",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 10,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "is_ignored has dev enabled in test setup",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "is_ignored returns true when the node has a set containing the code",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "is_ignored returns false when the node has sets but none contain the code",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "is_ignored returns true when any one of several sets contains the code",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "is_ignored returns false for a node that is not in the map",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "is_ignored returns false for an empty list of sets",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "is_ignored returns false for empty sets",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "is_ignored distinguishes nodes by identity",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "is_ignored returns strict booleans",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "is_ignored returns false when dev is disabled even if the code is ignored",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

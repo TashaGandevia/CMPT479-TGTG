@@ -1,0 +1,69 @@
+{
+  "id": "svelte-HH2",
+  "repo": "svelte",
+  "function": "is_ignored",
+  "runner": "vitest",
+  "exit_code": 1,
+  "runtime_s": 0.4,
+  "status": "some_fail",
+  "passed": 5,
+  "failed": 4,
+  "pending": 0,
+  "assertion_failures": 4,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "is_ignored in dev mode returns true when the node has a set containing the code",
+      "status": "failed",
+      "message": "AssertionError: expected false to be true // Object.is equality\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/svelte/tgtg-tests/svelte-HH2.test.js:25:55\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:146:14\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:533:11\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:39:7)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1056:17)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)\n    at runFiles (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1262:5)",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "is_ignored in dev mode returns false when the node has sets but none contain the code",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "is_ignored in dev mode returns false for a node not in the map",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "is_ignored in dev mode returns false when the node has an empty array of sets",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "is_ignored in dev mode returns true if any one of multiple sets contains the code",
+      "status": "failed",
+      "message": "AssertionError: expected false to be true // Object.is equality\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/svelte/tgtg-tests/svelte-HH2.test.js:47:34\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:146:14\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:533:11\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:39:7)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1056:17)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)\n    at runFiles (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1262:5)",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "is_ignored in dev mode is keyed by node identity",
+      "status": "failed",
+      "message": "AssertionError: expected false to be true // Object.is equality\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/svelte/tgtg-tests/svelte-HH2.test.js:57:34\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:146:14\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:533:11\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:39:7)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1056:17)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)\n    at runFiles (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1262:5)",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "is_ignored in dev mode returns a strict boolean",
+      "status": "failed",
+      "message": "AssertionError: expected false to be true // Object.is equality\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/svelte/tgtg-tests/svelte-HH2.test.js:64:34\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:146:14\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:533:11\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:39:7)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1056:17)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)\n    at runFiles (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1262:5)",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "is_ignored not in dev mode returns false even if the node ignores the code",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "is_ignored not in dev mode returns false for unknown nodes",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

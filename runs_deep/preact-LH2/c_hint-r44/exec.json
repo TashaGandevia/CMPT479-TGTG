@@ -1,0 +1,100 @@
+{
+  "id": "preact-LH2",
+  "repo": "preact",
+  "function": "cloneElement",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 16,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "cloneElement returns the result of createVNode",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement passes type, copied props, key, ref and null original",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement does not mutate the original vnode props or the passed props",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement overrides existing props with new ones",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement handles undefined props",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement uses key from props and does not put it in props",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement falls back to the vnode key when the new key is falsy",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement uses ref from props for non-function types and does not put it in props",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement keeps the vnode ref when no new ref is given",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement treats ref as a normal prop for function (component) types",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement does not touch children when only two arguments are given",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement sets a single child directly when three arguments are given",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement sets children to undefined when explicitly passed as third argument",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement sets an array of children when more than three arguments are given",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement children arguments override children passed in props",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement keeps children from props when no children arguments are given",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

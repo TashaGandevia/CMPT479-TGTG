@@ -1,0 +1,72 @@
+{
+  "id": "node-restify-LL2",
+  "repo": "node-restify",
+  "function": "exportStaticProvider",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "all_pass",
+  "passed": 13,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "lib/dtrace.js exportStaticProvider with a working dtrace-provider creates a provider named restify and exports it",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider with a working dtrace-provider registers every probe with its name as first argument",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider with a working dtrace-provider calls addProbe with the provider as context",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider with a working dtrace-provider enables the provider exactly once, after adding probes",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider with a working dtrace-provider adds a nextId function returning incrementing ids",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider with a working dtrace-provider returns the same object when required again (singleton)",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider cannot be loaded falls back to a no-op provider",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider cannot be loaded fallback addProbe returns an object with a fire function",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider cannot be loaded populates _rstfy_probes with probe objects",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider cannot be loaded provides a working nextId",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when dtrace-provider cannot be loaded returns the same object on subsequent require",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider when createDTraceProvider throws falls back to the no-op provider",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider nextId starts at 1 on a fresh module and increments by 1",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

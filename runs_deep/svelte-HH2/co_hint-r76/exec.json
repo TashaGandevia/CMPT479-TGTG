@@ -1,0 +1,60 @@
+{
+  "id": "svelte-HH2",
+  "repo": "svelte",
+  "function": "is_ignored",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 8,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "is_ignored returns false when node has no entry in ignore_map",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "is_ignored returns true when code is in one of the ignore sets in dev mode",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "is_ignored returns false when code is not in any ignore set",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "is_ignored checks across multiple sets",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "is_ignored returns false for an empty list of sets",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "is_ignored only applies to the given node",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "is_ignored returns false when not in dev mode even if ignored",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "is_ignored always returns a boolean",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

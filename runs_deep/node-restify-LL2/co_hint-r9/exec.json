@@ -1,0 +1,44 @@
+{
+  "id": "node-restify-LL2",
+  "repo": "node-restify",
+  "function": "exportStaticProvider",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "some_fail",
+  "passed": 0,
+  "failed": 3,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 1,
+  "test_timeouts": 0,
+  "hook_failures": 2,
+  "tests": [
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) with dtrace-provider available \"before each\" hook for \"creates the provider named restify and returns it\"",
+      "status": "failed",
+      "hook": true,
+      "errorName": "TypeError",
+      "message": "stub(obj, 'meth', fn) has been removed, see documentation",
+      "failure_kind": "hook"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) when dtrace-provider cannot be loaded \"before each\" hook for \"falls back to a no-op provider\"",
+      "status": "failed",
+      "hook": true,
+      "errorName": "TypeError",
+      "message": "stub(obj, 'meth', fn) has been removed, see documentation",
+      "failure_kind": "hook"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) when createDTraceProvider throws falls back to the no-op provider",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "stub(obj, 'meth', fn) has been removed, see documentation",
+      "failure_kind": "runtime"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

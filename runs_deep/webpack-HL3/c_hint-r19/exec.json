@@ -1,0 +1,86 @@
+{
+  "id": "webpack-HL3",
+  "repo": "webpack",
+  "function": "traverseDestructuringAssignmentProperties",
+  "runner": "jest",
+  "exit_code": 1,
+  "runtime_s": 0.3,
+  "status": "some_fail",
+  "passed": 12,
+  "failed": 1,
+  "pending": 0,
+  "assertion_failures": 1,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "traverseDestructuringAssignmentProperties does nothing for an empty properties array",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties does not throw when no callbacks are provided",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties calls onLeftNode for leaf properties with the stack",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties traverses nested patterns and builds the stack path",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties does not call onLeftNode for properties with a pattern",
+      "status": "failed",
+      "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 13\n+ Received  +  1\n\n- Array [\n-   Object {\n-     \"id\": \"parent\",\n-     \"pattern\": Array [\n-       Object {\n-         \"id\": \"leaf\",\n-       },\n-     ],\n-   },\n-   Object {\n-     \"id\": \"leaf\",\n-   },\n- ]\n+ Array []\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-HL3.test.js:49:35)\n    at Promise.finally.completed (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:1557:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:1497:10)\n    at _callCircusTest (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:1007:40)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at _runTest (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:947:3)\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:849:7\n    at _runTestsForDescribeBlock (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:862:11)\n    at _runTestsForDescribeBlock (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:857:11)\n    at run (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:761:3)\n    at runAndTransformResultsToJestFormat (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/jestAdapterInit.js:1918:21)\n    at jestAdapter (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-circus/build/runner.js:101:19)\n    at runTestInternal (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/node_modules/jest-runner/build/index.js:275:16)\n    at runTest (/Users/tasha/Personal/CMPT479/TGTG/repos/",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties calls enter and exit in the correct order",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties works with only enterNode",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties works with only exitNode",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties leaves the stack empty after traversal",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties uses a provided stack as a prefix",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties passes the same stack array instance to all callbacks",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties treats an empty pattern array as a pattern (truthy), not a leaf",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties works with any iterable of properties",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

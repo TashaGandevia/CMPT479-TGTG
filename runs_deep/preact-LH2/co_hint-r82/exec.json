@@ -1,0 +1,105 @@
+{
+  "id": "preact-LH2",
+  "repo": "preact",
+  "function": "cloneElement",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.5,
+  "status": "all_pass",
+  "passed": 17,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "cloneElement returns a new vnode with the same type and copied props",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement does not mutate the original vnode props",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement overrides and adds props from the props argument",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement keeps the original key and ref when none are provided",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement overrides key from props and does not put it in props",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement falls back to the original key when provided key is falsy",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement overrides ref for DOM element types and does not put it in props",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement for function (component) types, copies ref into props and keeps vnode ref",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement keeps existing children when no children argument is passed",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement sets a single children argument directly",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement passes an array child through unchanged for a single children argument",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement collects multiple children arguments into an array",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement overwrites children with undefined when explicitly passed as undefined",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement children argument takes precedence over children in props",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement handles undefined props argument",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement creates a vnode through createVNode, invoking options.vnode once",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement produces vnodes with distinct identity on repeated clones",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}
