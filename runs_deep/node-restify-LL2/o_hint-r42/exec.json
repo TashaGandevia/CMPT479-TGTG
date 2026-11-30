@@ -1,0 +1,64 @@
+{
+  "id": "node-restify-LL2",
+  "repo": "node-restify",
+  "function": "exportStaticProvider",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "all_pass",
+  "passed": 11,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) when dtrace-provider is unavailable exports a fallback provider with the no-op API",
+      "status": "passed"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) when dtrace-provider is unavailable registers probes as objects with a fire function",
+      "status": "passed"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) when dtrace-provider is unavailable fallback methods do not throw",
+      "status": "passed"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) when dtrace-provider is unavailable nextId returns sequential increasing ids starting at 1",
+      "status": "passed"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) when dtrace-provider is available creates a provider named restify",
+      "status": "passed"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) when dtrace-provider is available adds each probe with its name as first argument",
+      "status": "passed"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) when dtrace-provider is available stores returned probes in _rstfy_probes",
+      "status": "passed"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) when dtrace-provider is available enables the provider exactly once, after adding probes",
+      "status": "passed"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) when dtrace-provider is available adds a working nextId function",
+      "status": "passed"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) static behaviour returns the same provider on repeated require",
+      "status": "passed"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) static behaviour does not re-add probes on repeated require",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

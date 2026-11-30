@@ -1,0 +1,70 @@
+{
+  "id": "webpack-HL3",
+  "repo": "webpack",
+  "function": "traverseDestructuringAssignmentProperties",
+  "runner": "jest",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "all_pass",
+  "passed": 10,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "traverseDestructuringAssignmentProperties does nothing for an empty properties array",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties does not throw when no callbacks are provided",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties calls onLeftNode for each leaf property",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties traverses nested patterns with the stack of ancestors",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties does not call onLeftNode for properties with a pattern",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties calls enterNode and exitNode in the right order",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties works with only enterNode or only exitNode",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties empties the provided stack after traversal and shares the same stack",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties preserves existing elements of a provided stack",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties treats an empty pattern as a pattern (no onLeftNode call)",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

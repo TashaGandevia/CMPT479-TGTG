@@ -1,0 +1,64 @@
+{
+  "id": "node-restify-LL2",
+  "repo": "node-restify",
+  "function": "exportStaticProvider",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "some_fail",
+  "passed": 9,
+  "failed": 1,
+  "pending": 0,
+  "assertion_failures": 1,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "lib/dtrace.js exportStaticProvider with dtrace-provider available creates a provider named restify",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider with dtrace-provider available registers each probe and stores it in _rstfy_probes",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider with dtrace-provider available enables the provider once, after adding probes",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "The expression evaluated to a falsy value:\n\n  assert.ok(\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider with dtrace-provider available adds a nextId function",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider without dtrace-provider falls back to a no-op provider",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider without dtrace-provider fallback addProbe returns an object with fire",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider without dtrace-provider populates _rstfy_probes with fire-able probes",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider nextId starts at 1 and increments monotonically",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider nextId restarts from 1 on a fresh module load",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace.js exportStaticProvider singleton behaviour returns the same provider on repeated require",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -1,0 +1,70 @@
+{
+  "id": "svelte-HH2",
+  "repo": "svelte",
+  "function": "is_ignored",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 10,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "is_ignored in dev mode returns true when a code set for the node contains the code",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "is_ignored in dev mode returns false when the code is not in any set",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "is_ignored in dev mode returns false (strict boolean) when the node is not in the map",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "is_ignored in dev mode returns false when the node has an empty array of sets",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "is_ignored in dev mode returns false when sets are empty",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "is_ignored in dev mode returns true if any of multiple sets contains the code",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "is_ignored in dev mode distinguishes between different nodes",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "is_ignored in dev mode does not match a different node with equal structure",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "is_ignored when not in dev mode returns false even if the code is ignored for the node",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "is_ignored when not in dev mode returns false for unknown nodes",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

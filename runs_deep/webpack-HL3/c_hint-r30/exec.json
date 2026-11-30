@@ -1,0 +1,70 @@
+{
+  "id": "webpack-HL3",
+  "repo": "webpack",
+  "function": "traverseDestructuringAssignmentProperties",
+  "runner": "jest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 10,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "traverseDestructuringAssignmentProperties does nothing for an empty properties array",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties calls onLeftNode for each leaf property",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties works without any callbacks",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties traverses nested patterns with a growing stack",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties calls enter/exit for all nodes in the right order, onLeftNode only for leaves",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties does not call onLeftNode for properties with a pattern",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties passes the same stack array to all callbacks and leaves it empty afterwards",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties uses a provided stack as a base and restores it",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties passes the property objects themselves in the stack",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties works with Set iterables as properties",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

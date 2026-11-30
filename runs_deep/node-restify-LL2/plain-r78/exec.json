@@ -1,0 +1,68 @@
+{
+  "id": "node-restify-LL2",
+  "repo": "node-restify",
+  "function": "exportStaticProvider",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "all_pass",
+  "passed": 12,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) with a working dtrace-provider creates a provider named \"restify\"",
+      "status": "passed"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) with a working dtrace-provider registers every probe with name as first arg, then arg types",
+      "status": "passed"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) with a working dtrace-provider stores the probe returned by addProbe in _rstfy_probes",
+      "status": "passed"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) with a working dtrace-provider enables the provider exactly once, after adding probes",
+      "status": "passed"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) with a working dtrace-provider returns the same provider on repeated require",
+      "status": "passed"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) when dtrace-provider is unavailable falls back to a no-op provider",
+      "status": "passed"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) when dtrace-provider is unavailable fallback addProbe returns an object with a fire function",
+      "status": "passed"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) when dtrace-provider is unavailable populates _rstfy_probes with fireable probes",
+      "status": "passed"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) when dtrace-provider is unavailable still provides nextId",
+      "status": "passed"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) nextId returns sequential ids starting at 1",
+      "status": "passed"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) nextId shares the counter across calls on the singleton",
+      "status": "passed"
+    },
+    {
+      "title": "exportStaticProvider (lib/dtrace.js) nextId restarts the counter on a fresh module load",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

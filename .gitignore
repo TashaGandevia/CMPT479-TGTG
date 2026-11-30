@@ -16,3 +16,7 @@ pilot_check/
 runs/**/stryker_report.json
 runs/**/*.log
 runs/**/exec_raw.json
+
+runs_deep/**/stryker_report.json
+runs_deep/**/*.log
+runs_deep/**/exec_raw.json

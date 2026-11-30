@@ -1,0 +1,65 @@
+{
+  "id": "webpack-HL3",
+  "repo": "webpack",
+  "function": "traverseDestructuringAssignmentProperties",
+  "runner": "jest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 9,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "traverseDestructuringAssignmentProperties does nothing for an empty properties array",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties does not throw when no callbacks are provided",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties calls onLeftNode for leaf properties with the stack",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties calls enterNode and exitNode for each property in order",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties recurses into nested patterns and does not call onLeftNode for non-leaf",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties works with only enterNode / only exitNode",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties leaves the stack empty after traversal and uses the given stack",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties preserves existing stack contents beneath the traversal",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties treats an empty pattern array as a non-leaf (truthy) and does not call onLeftNode",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

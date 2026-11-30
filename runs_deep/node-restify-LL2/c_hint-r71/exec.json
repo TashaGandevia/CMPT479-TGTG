@@ -1,0 +1,68 @@
+{
+  "id": "node-restify-LL2",
+  "repo": "node-restify",
+  "function": "exportStaticProvider",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "some_fail",
+  "passed": 10,
+  "failed": 1,
+  "pending": 0,
+  "assertion_failures": 1,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "lib/dtrace exportStaticProvider when dtrace-provider is available creates a provider named restify and returns it",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace exportStaticProvider when dtrace-provider is available adds each probe, stores them and enables the provider",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace exportStaticProvider when dtrace-provider is available enables after all probes are added",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "The expression evaluated to a falsy value:\n\n  assert.ok(m.provider.enable.calledAfter(m.provider.addProbe.lastCall))\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "lib/dtrace exportStaticProvider when dtrace-provider is available adds a nextId function returning incrementing ids from 1",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace exportStaticProvider when dtrace-provider cannot be loaded falls back to a no-op provider",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace exportStaticProvider when dtrace-provider cannot be loaded fallback addProbe returns an object with a no-op fire",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace exportStaticProvider when dtrace-provider cannot be loaded populates _rstfy_probes with probes that can fire",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace exportStaticProvider when dtrace-provider cannot be loaded provides nextId producing sequential ids starting at 1",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace exportStaticProvider caching returns the same provider on repeated require",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace exportStaticProvider caching shares id counter between users of the same provider",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace exportStaticProvider caching a fresh load resets the id counter",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

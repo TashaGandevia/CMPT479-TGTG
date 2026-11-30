@@ -1,0 +1,65 @@
+{
+  "id": "webpack-HL3",
+  "repo": "webpack",
+  "function": "traverseDestructuringAssignmentProperties",
+  "runner": "jest",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "all_pass",
+  "passed": 9,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "traverseDestructuringAssignmentProperties does nothing for an empty properties set",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties calls onLeftNode for leaf properties with the stack",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties traverses nested patterns and maintains the stack",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties does not call onLeftNode for properties with a pattern",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties works when callbacks are omitted",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties only calls enter/exit when onLeftNode is missing",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties uses and restores a provided stack",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties passes the same stack array instance to all callbacks",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "traverseDestructuringAssignmentProperties treats an empty pattern array as a nested pattern (truthy)",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -1,0 +1,76 @@
+{
+  "id": "node-restify-LL2",
+  "repo": "node-restify",
+  "function": "exportStaticProvider",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "some_fail",
+  "passed": 12,
+  "failed": 1,
+  "pending": 0,
+  "assertion_failures": 1,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "lib/dtrace exportStaticProvider when dtrace-provider is available creates a provider named restify and returns it",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace exportStaticProvider when dtrace-provider is available registers every probe with name first followed by arg types",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace exportStaticProvider when dtrace-provider is available stores the probe returned by addProbe in _rstfy_probes",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace exportStaticProvider when dtrace-provider is available enables the provider exactly once",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace exportStaticProvider when dtrace-provider is available enables after all probes are added",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "The expression evaluated to a falsy value:\n\n  assert.ok(\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "lib/dtrace exportStaticProvider when dtrace-provider fails to load does not throw and returns a stub provider",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace exportStaticProvider when dtrace-provider fails to load stub addProbe returns an object with a fire function",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace exportStaticProvider when dtrace-provider fails to load populates _rstfy_probes with stub probes",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace exportStaticProvider when dtrace-provider fails to load stub enable/disable/removeProbe/fire return undefined",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace exportStaticProvider nextId is added to the provider and returns increasing ids from 1",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace exportStaticProvider nextId keeps incrementing monotonically",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace exportStaticProvider nextId keeps separate counters per fresh module load",
+      "status": "passed"
+    },
+    {
+      "title": "lib/dtrace exportStaticProvider caching returns the same provider on repeated require",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -25,7 +25,7 @@ from statistics import mean, median
 
 from scipy.stats import mannwhitneyu, norm, rankdata, wilcoxon
 
-from common import CELLS, CONDITIONS, REPEATS, load_sample, run_dir
+from common import CELLS, CONDITIONS, REPEATS, ROOT, RUNS, load_sample, run_dir
 
 ALPHA = 0.05
 EXEC_STATUSES = ["all_pass", "some_fail", "load_error", "no_tests",
@@ -430,6 +430,10 @@ def main():
     ap.add_argument("--demo", action="store_true", help="run on made-up results")
     ap.add_argument("--csv", help="also write the per-function table to this path")
     args = ap.parse_args()
+
+    # RQ1-RQ3 only make sense on the main study; the deep run has its own script
+    if not args.demo and RUNS != ROOT / "runs":
+        raise SystemExit("analyze.py is for the main study (runs/). For the deep run, use analyze_deep.py")
 
     rows = load_sample()
     records = fake_records(rows) if args.demo else load_records(rows)

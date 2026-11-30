@@ -1,0 +1,68 @@
+{
+  "id": "svelte-HH2",
+  "repo": "svelte",
+  "function": "is_ignored",
+  "runner": "vitest",
+  "exit_code": 1,
+  "runtime_s": 0.4,
+  "status": "some_fail",
+  "passed": 0,
+  "failed": 8,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 8,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "is_ignored returns true when the node has a matching code in dev mode",
+      "status": "failed",
+      "message": "TypeError: Cannot read properties of undefined (reading 'startsWith')\n    at Module.adjust (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/state.js:167:47)\n    at set_dev (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/tgtg-tests/svelte-HH2.test.js:5:2)\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/svelte/tgtg-tests/svelte-HH2.test.js:18:3\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:146:14\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:39:7)\n    at callSuiteHook (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:964:28)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1040:30)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "is_ignored returns false when the node is not in the map",
+      "status": "failed",
+      "message": "TypeError: Cannot read properties of undefined (reading 'startsWith')\n    at Module.adjust (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/state.js:167:47)\n    at set_dev (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/tgtg-tests/svelte-HH2.test.js:5:2)\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/svelte/tgtg-tests/svelte-HH2.test.js:18:3\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:146:14\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:39:7)\n    at callSuiteHook (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:964:28)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1040:30)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "is_ignored returns false when the code is not in any set for the node",
+      "status": "failed",
+      "message": "TypeError: Cannot read properties of undefined (reading 'startsWith')\n    at Module.adjust (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/state.js:167:47)\n    at set_dev (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/tgtg-tests/svelte-HH2.test.js:5:2)\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/svelte/tgtg-tests/svelte-HH2.test.js:18:3\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:146:14\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:39:7)\n    at callSuiteHook (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:964:28)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1040:30)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "is_ignored returns false when the node has an empty list of sets",
+      "status": "failed",
+      "message": "TypeError: Cannot read properties of undefined (reading 'startsWith')\n    at Module.adjust (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/state.js:167:47)\n    at set_dev (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/tgtg-tests/svelte-HH2.test.js:5:2)\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/svelte/tgtg-tests/svelte-HH2.test.js:18:3\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:146:14\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:39:7)\n    at callSuiteHook (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:964:28)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1040:30)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "is_ignored returns true if any of several sets contains the code",
+      "status": "failed",
+      "message": "TypeError: Cannot read properties of undefined (reading 'startsWith')\n    at Module.adjust (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/state.js:167:47)\n    at set_dev (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/tgtg-tests/svelte-HH2.test.js:5:2)\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/svelte/tgtg-tests/svelte-HH2.test.js:18:3\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:146:14\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:39:7)\n    at callSuiteHook (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:964:28)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1040:30)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "is_ignored distinguishes between different nodes",
+      "status": "failed",
+      "message": "TypeError: Cannot read properties of undefined (reading 'startsWith')\n    at Module.adjust (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/state.js:167:47)\n    at set_dev (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/tgtg-tests/svelte-HH2.test.js:5:2)\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/svelte/tgtg-tests/svelte-HH2.test.js:18:3\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:146:14\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:39:7)\n    at callSuiteHook (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:964:28)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1040:30)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "is_ignored returns a falsy value when not in dev mode, even if the code is ignored",
+      "status": "failed",
+      "message": "TypeError: Cannot read properties of undefined (reading 'startsWith')\n    at Module.adjust (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/state.js:167:47)\n    at set_dev (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/tgtg-tests/svelte-HH2.test.js:5:2)\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/svelte/tgtg-tests/svelte-HH2.test.js:18:3\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:146:14\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:39:7)\n    at callSuiteHook (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:964:28)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1040:30)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "is_ignored reflects dev mode changes",
+      "status": "failed",
+      "message": "TypeError: Cannot read properties of undefined (reading 'startsWith')\n    at Module.adjust (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/packages/svelte/src/compiler/state.js:167:47)\n    at set_dev (/Users/tasha/Personal/CMPT479/TGTG/repos/svelte/tgtg-tests/svelte-HH2.test.js:5:2)\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/svelte/tgtg-tests/svelte-HH2.test.js:18:3\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:146:14\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:39:7)\n    at callSuiteHook (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:964:28)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1040:30)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)",
+      "failure_kind": "runtime"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

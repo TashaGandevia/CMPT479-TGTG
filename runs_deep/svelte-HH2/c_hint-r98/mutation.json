@@ -1,0 +1,17 @@
+{
+  "id": "svelte-HH2",
+  "repo": "svelte",
+  "function": "is_ignored",
+  "group": "HH",
+  "exit_code": 0,
+  "runtime_s": 7.5,
+  "mutants": 9,
+  "killed": 9,
+  "timeout": 0,
+  "survived": 0,
+  "no_coverage": 0,
+  "errors": 0,
+  "mutation_score": 100.0,
+  "scope_ok": true,
+  "status": "scored"
+}

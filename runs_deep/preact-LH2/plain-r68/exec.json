@@ -1,0 +1,105 @@
+{
+  "id": "preact-LH2",
+  "repo": "preact",
+  "function": "cloneElement",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 17,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "cloneElement keeps the type and copies the props into a new object",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement works when props is null or undefined",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement overrides and adds props without mutating the original",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement preserves the original key when none is given",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement overrides the key and does not put it in props",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement falls back to the original key when the new key is falsy",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement has no key when neither vnode nor props provide one",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement preserves the original ref for DOM elements",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement overrides the ref for DOM elements and does not put it in props",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement treats ref as a normal prop for function components",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement keeps existing children when no children argument is passed",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement replaces children with a single child argument",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement uses an array of children when several are passed",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement uses an explicitly passed undefined children argument",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement lets the children argument win over props.children",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement uses props.children when no children argument is passed",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "cloneElement clones function component vnodes preserving type and props",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}
