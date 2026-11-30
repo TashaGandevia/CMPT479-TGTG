@@ -505,7 +505,7 @@ Each line only lists what the analyzer detects: parameters, globals, closure var
 | Name | Preference | Why |
 |---|---|---|
 | Colin | | |
-| Tasha | | |
+| Tasha | A, A, A, A (12 functions: the 4 deep-run ones plus 8 drawn with seed 479, at most 2 per repo) | One new condition changes only the wording, so the comparison with `co_hint` is clean. Patching the analyzer, with the scores-match check, ties every fact to the paper's rules. Stating facts for HH keeps hints honest and similar in length. The 4 deep-run functions already have 100 plain runs, so they're the strongest check that the model hasn't changed |
 | Gurleen | | |
 
 **Agreed choice:** —
@@ -539,7 +539,7 @@ Each line only lists what the analyzer detects: parameters, globals, closure var
 | Name | Preference | Why |
 |---|---|---|
 | Colin | | |
-| Tasha | | |
+| Tasha | B for pass rate and mutants reached; drop non-trivial assertions | The paired tests already exist in `analyze.py`, so B costs little and lets us say whether the pattern holds on TestPilot's measures. Matching their non-trivial assertion check needs CodeQL, and a homemade version would be easy to question. Mutation score already covers it better: a test can only catch a planted bug if its assertions depend on the code |
 | Gurleen | | |
 
 **Agreed choice:** —
@@ -560,7 +560,7 @@ Each line only lists what the analyzer detects: parameters, globals, closure var
 | Name | Preference | Why |
 |---|---|---|
 | Colin | | |
-| Tasha | | |
+| Tasha | All four checks; stricter cut-off without a significance test if fewer than 10 functions qualify; sliding scale within C-low only | Covers the feedback without new runs. A test on a handful of functions wouldn't mean anything, so small groups get numbers only. Across all 72 the sliding scale would just compare the two extremes again |
 | Gurleen | | |
 
 **Agreed choice:** —
@@ -586,3 +586,4 @@ Each line only lists what the analyzer detects: parameters, globals, closure var
 | November 26th | 16 | Deep-run generation: 1,600 suites, all `ok`, $19.96. 5 responses (webpack-HL3 plain r68, c_hint r25 and r88, o_hint r89; node-restify-LL2 c_hint r24) contain a test file, a self-correction note, then a second file; left as is under the frozen extraction rule (#2), same as `prettier-HL1` in the main run | Tasha |
 | November 27th | 16 | Deep-run stage 4: 994 `all_pass`, 597 `some_fail`, 9 `load_error` (5 two-file responses; 4 preact-LH2 tests import preact's default-exported `options` by name), all counted as failed per #2. Stryker: 994/994 scored, 0 outside the function | Tasha |
 | November 30th | 17, 18, 19 | Proposed after Dr. Alimadadi's feedback (Nov 27): function-specific hints as a round-2 condition with RQ4 (#17), TestPilot-aligned measures and why we don't use TestPilot directly (#18), cut-off robustness checks (#19). Numbered after the deep-repeat check (#16), which was decided first. Round 1 results had already been seen; round 1 prompts, tests, results and decisions are unchanged and tagged `round1-frozen` | Tasha |
+| November 30th | 14, 17 | RQs regrouped for presentation only: old RQ1 (mutation) and RQ2 (execution) become RQ1(a) and RQ1(b); old RQ3 becomes RQ2; the proposed RQ4 (#17) becomes RQ3. Every test and Holm group in #14 is unchanged | Tasha |
