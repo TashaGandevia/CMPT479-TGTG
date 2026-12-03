@@ -1,0 +1,68 @@
+You are writing unit tests for a JavaScript function in the parcel repository.
+
+## Test setup
+- Test runner: Mocha.
+- Module system: ES modules (`import`).
+- The test file is saved as `tgtg-tests/parcel-HL2.test.js` in the repository root, so paths to the source start with `../` (for example `../packages/core/core/src/SymbolPropagation.js`).
+- `describe` and `it` are globals. Use Node's `assert` module for assertions and `sinon` for mocks or stubs.
+- Only this one file is run. Don't change other files or add new dependencies.
+
+## Imports and exports of `packages/core/core/src/SymbolPropagation.js`
+```js
+import type {ContentKey, NodeId} from '@parcel/graph';
+import type {Meta, Symbol} from '@parcel/types';
+import type {Diagnostic} from '@parcel/diagnostic';
+import type {
+  AssetNode,
+  DependencyNode,
+  InternalSourceLocation,
+  ParcelOptions,
+} from './types';
+import {type default as AssetGraph} from './AssetGraph';
+import invariant from 'assert';
+import nullthrows from 'nullthrows';
+import {setEqual} from '@parcel/utils';
+import logger from '@parcel/logger';
+import {md, convertSourceLocationToHighlight} from '@parcel/diagnostic';
+import {BundleBehavior} from './types';
+import {fromProjectPathRelative, fromProjectPath} from './projectPath';
+export function propagateSymbols({ ... }
+```
+
+## Function under test
+`usedSymbolsUpAmbiguous` in `packages/core/core/src/SymbolPropagation.js` (lines 365-381):
+```js
+function usedSymbolsUpAmbiguous(old, current, s, value) {
+  if (old.has(s)) {
+    let valueOld = old.get(s);
+    if (
+      valueOld !== value &&
+      !(
+        valueOld?.asset === value.asset &&
+        valueOld?.symbol === value.symbol
+      )
+    ) {
+      // The dependency points to multiple assets (via an asset group).
+      current.set(s, undefined);
+      return;
+    }
+  }
+  current.set(s, value);
+}
+```
+
+## How to reach it
+`usedSymbolsUpAmbiguous` is not exported. Test it through `propagateSymbols`, which `packages/core/core/src/SymbolPropagation.js` exports.
+
+`propagateSymbols` in `packages/core/core/src/SymbolPropagation.js`:
+```js
+export function propagateSymbols({ ... }
+```
+
+## Testing notes
+What a static analysis found about this function:
+- Controllability: takes 4 parameters; uses no names from outside the function.
+- Observability: returns no value; changes its inputs or `this`: `current.set(…)`.
+
+## Task
+Write a test file for `usedSymbolsUpAmbiguous` that checks its behaviour. Reply with the complete test file in a single ```js code block and nothing else.

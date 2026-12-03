@@ -1,0 +1,73 @@
+id,project,function,group,params,globals,closures,imports,newables,has_return,logs,io_writes,hidden_writes,input_writes
+prettier-LL1,prettier,breakTies,LL,2,,,"addLeadingComment, addTrailingComment, assert",,False,0,,,tiesToBreak.length
+prettier-LL2,prettier,setContentEnd,LL,3,,,"commentsPropertyInOptions, locEndWithFullText, locStart, shouldAddContentEnd, stripComments",,False,0,,,node.__contentEnd
+prettier-LL3,prettier,assertRaw,LL,2,,isNodeWithRaw,"assert, getRaw, locEnd, locStart",,False,0,,,
+prettier-LL4,prettier,clearEditorconfigCache,LL,0,,editorconfigCache,clearFindProjectRootCache,,False,0,,,
+prettier-LH1,prettier,isTemplateOnItsOwnLine,LH,2,,,"hasNewline, locStart, templateLiteralHasNewLines",,True,0,,,
+prettier-LH2,prettier,printAngularControlFlowBlockParameters,LH,3,,,"indent, join, line, softline",,True,0,,,
+prettier-LH3,prettier,isConciselyPrintedArray,LH,2,,,"CommentCheckFlags, hasComment, hasNewline, isArrayExpression, isNumericLiteral, isSignedNumericLiteral, locStart",,True,0,,,
+prettier-HL1,prettier,defineShortcut,HL,3,,,,,False,0,,,
+prettier-HL2,prettier,iterateCallArgumentsPath,HL,2,,,,,False,0,,,
+prettier-HL3,prettier,validateImportExport,HL,2,,,,,False,0,,,
+prettier-HL4,prettier,addLeadingComment,HL,2,,addCommentHelper,,,False,0,,,"comment.leading, comment.trailing"
+prettier-HH1,prettier,printCommentsSeparately,HH,3,,"printLeadingComments, printTrailingComments",,,True,0,,,
+prettier-HH2,prettier,printFlowEnumBody,HH,3,,,printObject,,True,0,,,
+prettier-HH3,prettier,conditionalGroup,HH,2,,group,,,True,0,,,
+parcel-LL1,parcel,loadPluginConfig,LL,3,T,"Config, LoadedPlugin, ParcelOptions, PluginWithLoadConfig","PluginLogger, PluginOptions, PluginTracer, PublicConfig, ThrowableDiagnostic, errorToDiagnostic, optionsProxy","PluginLogger, PluginOptions, PluginTracer, PublicConfig, ThrowableDiagnostic",False,0,,,"config.invalidateOnOptionChange (add), config.result"
+parcel-LL2,parcel,registerCoreWithSerializer,LL,0,Class,coreRegistered,"AssetGraph, BundleGraph, Config, Graph, ParcelConfig, RequestGraph, packageJson, registerSerializableClass",,False,0,,coreRegistered,
+parcel-LL3,parcel,report,LL,1,,ReporterEvent,"INTERNAL_ORIGINAL_CONSOLE, PluginLogger, PluginTracer, anyToDiagnostic, tracer","PluginLogger, PluginTracer",False,0,,,this.errors (push)
+parcel-LH1,parcel,getConfigKeyContentHash,LH,3,,"Async, ParcelOptions, ProjectPath, configKeyCache","fromProjectPath, fromProjectPathRelative, hashObject, hashString, readConfig",,True,0,,,
+parcel-LH2,parcel,findGlobRoot,LH,1,,FilePath,"isGlob, path",,True,0,,,
+parcel-LH3,parcel,findAllFilesUp,LH,1,,"FileSystem, findAllFilesUp","path, relativePath",,True,0,"fs.readdir, fs.stat",,collected (push)
+parcel-LH4,parcel,createClientPipeTransport,LH,2,"Server, Socket, reader, writer","MessageReader, MessageWriter","SocketMessageReader, SocketMessageWriter, net","SocketMessageReader, SocketMessageWriter",True,0,,,
+parcel-HL1,parcel,traverseAll,HL,3,,"BabelTypes, Node, traverseAll",,,False,0,,,
+parcel-HL2,parcel,usedSymbolsUpAmbiguous,HL,4,,,,,False,0,,,current (set)
+parcel-HL3,parcel,validateConfig,HL,2,,CONFIG_SCHEMA,validateSchema,,False,0,,,
+parcel-HL4,parcel,mergeDependencies,HL,2,,Dependency,,,False,0,,,"a.isEntry, a.isOptional, a.needsStableName, a.symbols (set)"
+parcel-HH1,parcel,summarizeRequest,HH,2,,"Blob, FilePath, FileSystem, isFilePathSource, summarizeDiskRequest",,,True,0,,,
+parcel-HH2,parcel,createDependencyLocation,HH,5,,,,,True,0,,,
+parcel-HH3,parcel,getPackageRequestId,HH,1,,Bundle,,,True,0,,,
+svelte-LL1,svelte,remove_textarea_child,LL,1,,,"clear_text_content, get_first_child, hydrating",,False,0,,,
+svelte-LL2,svelte,bind_current_time,LL,3,"cancelAnimationFrame, isNaN, requestAnimationFrame",,"render_effect, teardown",,False,0,,,media.currentTime
+svelte-LL3,svelte,reconnect,LL,1,,reconnect,"CONNECTED, DERIVED, unfreeze_derived_effects",,False,0,,,derived.f
+svelte-LH1,svelte,init_array_prototype_warnings,LH,0,,,"get_proxied_value, w",,True,0,,,
+svelte-LH2,svelte,analyze_module,LH,2,,"RESERVED, visitors","ScopeRoot, create_scopes, e, is_rune, parse, state, walk",ScopeRoot,True,0,,,
+svelte-LH3,svelte,child,LH,2,,"create_text, get_first_child, merge_text_nodes","TEXT_NODE, hydrate_node, hydrating, set_hydrate_node",,True,0,hydrate_node.appendChild,,
+svelte-LH4,svelte,internal_set,LH,2,,"eager_effects, eager_effects_deferred, flush_eager_effects, mark_reactions, old_values","BRANCH_EFFECT, Batch, CLEAN, DERIVED, DEV, DIRTY, ROOT_EFFECT, active_effect, execute_derived, get_error, increment_write_version, is_destroying_effect, is_runes, set_untracked_writes, tracing_mode_flag, untracked_writes, update_derived_status",,True,0,,,"source.set_during_effect, source.updated, source.updated (set), source.v, source.wv"
+svelte-HL1,svelte,increment,HL,1,,set,,,False,0,,,
+svelte-HL2,svelte,ArrowFunctionExpression,HL,2,,,visit_function,,False,0,,,
+svelte-HL3,svelte,FunctionExpression,HL,2,,,visit_function,,False,0,,,
+svelte-HH1,svelte,update_store,HH,3,,,,,True,0,,,store (set)
+svelte-HH2,svelte,is_ignored,HH,2,,"dev, ignore_map",,,True,0,,,
+svelte-HH3,svelte,update_derived,HH,2,,,,,True,0,,,
+webpack-LL1,webpack,processBlock,LL,1,,"ADD_AND_ENTER_MODULE, PROCESS_BLOCK, blocksWithNestedBlocks, chunk, chunkGraph, chunkGroup, chunkGroupInfo, getBlockModules, getModuleOrdinal, isOrdinalSetInMask, iteratorBlock, module, queue, queueBuffer, skipBuffer, skipConnectionBuffer, statProcessedBlocks",,,False,0,,,
+webpack-LL2,webpack,processQueue,LL,0,,"ADD_AND_ENTER_ENTRY_MODULE, ADD_AND_ENTER_MODULE, ENTER_MODULE, LEAVE_MODULE, ONE_BIGINT, PROCESS_BLOCK, PROCESS_ENTRY_BLOCK, block, chunk, chunkGraph, chunkGroup, chunkGroupInfo, getModuleOrdinal, maskByChunk, module, moduleGraph, nextFreeModulePostOrderIndex, nextFreeModulePreOrderIndex, processBlock, processEntryBlock, queue, statProcessedQueueItems",,,False,0,,"block, chunk, chunkGroup, chunkGroupInfo, module",
+webpack-LL3,webpack,processQueue,LL,0,,"callback, concurrency, finished, processing, processor, processorCallback, push, queue",,,False,0,,"finished, processScheduled",
+webpack-LH1,webpack,create,LH,0,,"asArray, createCompiler, createMultiCompiler, getValidateSchema, options, util, webpackOptionsSchema, webpackOptionsSchemaCheck",,,True,0,,,
+webpack-HL1,webpack,processExportInfo,HL,6,,"UsageState, processExportInfo",,,False,0,,,"alreadyVisited (add), alreadyVisited (delete), referencedExports (push)"
+webpack-HL2,webpack,groupByFlag,HL,3,,"groupConfigs, moduleGroup",,,False,0,,,
+webpack-HL3,webpack,traverseDestructuringAssignmentProperties,HL,5,,traverseDestructuringAssignmentProperties,,,False,0,,,"stack (pop), stack (push)"
+webpack-HH1,webpack,propertyAccess,HH,2,,"RESERVED_IDENTIFIER, SAFE_IDENTIFIER",,,True,0,,,
+webpack-HH2,webpack,moduleGroup,HH,2,,,,,True,0,,,
+webpack-HH3,webpack,create,HH,4,WebAssembly,WasmHash,,,True,0,,,instancesPool (pop)
+node-restify-LL1,node-restify,updateReject,LL,0,"process, setTimeout","pidusage, plugin, updateReject",,,False,0,,,
+node-restify-LL2,node-restify,exportStaticProvider,LL,0,require,"ID, MAX_INT, PROBES, PROVIDER",,,True,0,,"ID, PROVIDER",
+node-restify-LH1,node-restify,serverMethodFactory,LH,1,arguments,"argumentsToChain, shallowCopy",,,True,0,,,
+node-restify-LH2,node-restify,requestExpiry,LH,1,"Infinity, isNaN, parseInt","GatewayTimeoutError, assert",,,True,0,,,
+node-restify-LH3,node-restify,xor,LH,0,arguments,,,,True,0,,,
+node-restify-HL1,node-restify,proxyEventWhenListenerAdded,HL,3,,,,,False,0,,,
+node-restify-HH1,node-restify,formatJSON,HH,3,Buffer,errors,,,True,0,res.setHeader,,
+node-restify-HH2,node-restify,formatText,HH,3,Buffer,,,,True,0,res.setHeader,,
+node-restify-HH3,node-restify,serveFileFromStats,HH,7,,"ResourceNotFoundError, fs, mime, opts",,,False,0,"fs.createReadStream, res.cache, res.getHeader, res.handledGzip, res.once, res.set, res.setHeader, res.writeHead",,res (set)
+preact-LL1,preact,initDevTools,LL,0,"globalThis, window",,"Component, Fragment, options",,False,0,,,
+preact-LL2,preact,render,LL,2,document,,"EMPTY_OBJ, Fragment, MODE_HYDRATE, NULL, commitRoot, createElement, diff, options, slice",,False,0,,,parentDom._children
+preact-LL3,preact,_catchError,LL,4,,,"COMPONENT_DIRTY, COMPONENT_FORCE, COMPONENT_PENDING_ERROR, COMPONENT_PROCESSING_EXCEPTION, NULL, resetRenderCount",,False,0,,,
+preact-LH1,preact,createEventProxy,LH,1,,eventClock,"NULL, options",,True,0,,,
+preact-LH2,preact,cloneElement,LH,3,arguments,,"NULL, assign, createVNode, slice",,True,0,,,
+preact-LH3,preact,createContext,LH,1,,i,"COMPONENT_FORCE, NULL, enqueueRender",,True,0,,,
+preact-HL1,preact,applyRef,HL,3,,,"NULL, options",,False,0,,,"ref._unmount, ref.current"
+preact-HL2,preact,setStyle,HL,3,,,NULL,,False,0,,,style[…]
+preact-HL3,preact,startTransition,HL,1,,,,,False,0,,,
+preact-HH1,preact,render,HH,3,,,preactRender,,True,0,parent.textContent,,parent.textContent
+preact-HH2,preact,invokeOrReturn,HH,2,,,,,True,0,,,
+preact-HH3,preact,updateHookState,HH,3,,"ObjectIs, hookState, prevScu",,,True,0,,,

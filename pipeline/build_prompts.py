@@ -22,10 +22,11 @@ import re
 from statistics import mean
 from textwrap import dedent
 
-from common import CONDITIONS, REPOS, ROOT, load_repo_config, load_sample
+from common import ALL_CONDITIONS, REPOS, ROOT, load_repo_config, load_sample
 
 OUT = ROOT / "prompts"
 HINTS = ROOT / "data" / "hints_co.csv"
+SPEC_HINTS = ROOT / "data" / "hints_spec.csv"   # round 2, DECISIONS.md #17
 # Only exported / entry_point / entry_file go into the prompt. The notes column
 # holds our hand-traced call chains and is deliberately NOT sent to the LLM
 # (it overlaps with the controllability hint; see DECISIONS.md #4).
@@ -199,6 +200,7 @@ def entry_source(lines, name):
 def build_all():
     """Return {(id, condition): prompt text}, the hints and a list of warnings."""
     cfgs, hints, entries = load_repo_config(), load_csv(HINTS), load_csv(ENTRY_POINTS)
+    spec = load_csv(SPEC_HINTS)
     files, prompts, warnings = {}, {}, []
 
     def read_lines(path):
@@ -238,8 +240,10 @@ def build_all():
                       source=source, reach=reach)
         # The only part that changes between conditions (#13)
         notes = {"plain": None, "c_hint": hints[fid]["c_hint"],
-                 "o_hint": hints[fid]["o_hint"], "co_hint": hints[fid]["co_hint"]}
-        for cond in CONDITIONS:
+                 "o_hint": hints[fid]["o_hint"], "co_hint": hints[fid]["co_hint"],
+                 # Round 2: same "Testing notes" slot, so spec_hint differs from the others only in the hint
+                 "spec_hint": spec[fid]["spec_hint"]}
+        for cond in ALL_CONDITIONS:
             block = f"\n## Testing notes\n{notes[cond]}\n" if notes[cond] else ""
             prompts[(fid, cond)] = TEMPLATE.format(notes=block, **shared)
     return prompts, hints, warnings
@@ -254,11 +258,11 @@ def main():
     prompts, hints, warnings = build_all()
 
     if args.show:
-        for cond in CONDITIONS:
+        for cond in ALL_CONDITIONS:
             print(f"\n{'=' * 30} {args.show} / {cond} {'=' * 30}\n{prompts[(args.show, cond)]}")
         return
 
-    for cond in CONDITIONS:
+    for cond in ALL_CONDITIONS:
         words = [len(p.split()) for (_, c), p in prompts.items() if c == cond]
         print(f"{cond:<9} {len(words)} prompts, mean {mean(words):.0f} words, max {max(words)}")
     print("warnings:", "\n  " + "\n  ".join(warnings) if warnings else "none")

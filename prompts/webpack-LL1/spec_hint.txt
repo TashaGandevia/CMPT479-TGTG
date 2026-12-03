@@ -1,0 +1,195 @@
+You are writing unit tests for a JavaScript function in the webpack repository.
+
+## Test setup
+- Test runner: Jest.
+- Module system: CommonJS (`require`).
+- The test file is saved as `tgtg-tests/webpack-LL1.test.js` in the repository root, so paths to the source start with `../` (for example `../lib/buildChunkGraph.js`).
+- `describe`, `it`, `expect` and `jest` are globals.
+- Only this one file is run. Don't change other files or add new dependencies.
+
+## Imports and exports of `lib/buildChunkGraph.js`
+```js
+const AsyncDependencyToInitialChunkError = require("./AsyncDependencyToInitialChunkError");
+const { connectChunkGroupParentAndChild } = require("./GraphHelpers");
+const ModuleGraphConnection = require("./ModuleGraphConnection");
+const { getEntryRuntime, mergeRuntime } = require("./util/runtime");
+module.exports = buildChunkGraph;
+```
+
+## Function under test
+`processBlock` in `lib/buildChunkGraph.js` (lines 705-791):
+```js
+const processBlock = (block) => {
+	statProcessedBlocks++;
+	// get prepared block info
+	const blockModules = getBlockModules(block, chunkGroupInfo.runtime);
+
+	if (blockModules !== undefined) {
+		const minAvailableModules =
+			/** @type {bigint} */
+			(chunkGroupInfo.minAvailableModules);
+		// Buffer items because order need to be reversed to get indices correct
+		// Traverse all referenced modules
+		for (let i = 0, len = blockModules.length; i < len; i += 3) {
+			const refModule = /** @type {Module} */ (blockModules[i]);
+			// For single comparisons this might be cheaper
+			const isModuleInChunk = chunkGraph.isModuleInChunk(refModule, chunk);
+
+			if (isModuleInChunk) {
+				// skip early if already connected
+				continue;
+			}
+
+			const refOrdinal = /** @type {number} */ getModuleOrdinal(refModule);
+			const activeState = /** @type {ConnectionState} */ (
+				blockModules[i + 1]
+			);
+			if (activeState !== true) {
+				const connections = /** @type {ModuleGraphConnection[]} */ (
+					blockModules[i + 2]
+				);
+				skipConnectionBuffer.push([refModule, connections]);
+				// We skip inactive connections
+				if (activeState === false) continue;
+			} else if (isOrdinalSetInMask(minAvailableModules, refOrdinal)) {
+				// already in parent chunks, skip it for now
+				skipBuffer.push(refModule);
+				continue;
+			}
+			// enqueue, then add and enter to be in the correct order
+			// this is relevant with circular dependencies
+			queueBuffer.push({
+				action: activeState === true ? ADD_AND_ENTER_MODULE : PROCESS_BLOCK,
+				block: refModule,
+				module: refModule,
+				chunk,
+				chunkGroup,
+				chunkGroupInfo
+			});
+		}
+		// Add buffered items in reverse order
+		if (skipConnectionBuffer.length > 0) {
+			let { skippedModuleConnections } = chunkGroupInfo;
+			if (skippedModuleConnections === undefined) {
+				chunkGroupInfo.skippedModuleConnections = skippedModuleConnections =
+					new Set();
+			}
+			for (let i = skipConnectionBuffer.length - 1; i >= 0; i--) {
+				skippedModuleConnections.add(skipConnectionBuffer[i]);
+			}
+			skipConnectionBuffer.length = 0;
+		}
+		if (skipBuffer.length > 0) {
+			let { skippedItems } = chunkGroupInfo;
+			if (skippedItems === undefined) {
+				chunkGroupInfo.skippedItems = skippedItems = new Set();
+			}
+			for (let i = skipBuffer.length - 1; i >= 0; i--) {
+				skippedItems.add(skipBuffer[i]);
+			}
+			skipBuffer.length = 0;
+		}
+		if (queueBuffer.length > 0) {
+			for (let i = queueBuffer.length - 1; i >= 0; i--) {
+				queue.push(queueBuffer[i]);
+			}
+			queueBuffer.length = 0;
+		}
+	}
+
+	// Traverse all Blocks
+	for (const b of block.blocks) {
+		iteratorBlock(b);
+	}
+
+	if (block.blocks.length > 0 && module !== block) {
+		blocksWithNestedBlocks.add(block);
+	}
+};
+```
+
+## How to reach it
+`processBlock` is not exported. Test it through `webpack`, which `lib/webpack.js` exports.
+
+`webpack` in `lib/webpack.js`:
+```js
+const webpack = (options, callback) => {
+	const create = () => {
+		if (
+			!asArray(/** @type {WebpackOptions} */ (options)).every(
+				webpackOptionsSchemaCheck
+			)
+		) {
+			getValidateSchema()(webpackOptionsSchema, options);
+			util.deprecate(
+				() => {},
+				"webpack bug: Pre-compiled schema reports error while real schema is happy. This has performance drawbacks.",
+				"DEP_WEBPACK_PRE_COMPILED_SCHEMA_INVALID"
+			)();
+		}
+		/** @type {MultiCompiler | Compiler} */
+		let compiler;
+		/** @type {boolean | undefined} */
+		let watch = false;
+		/** @type {WatchOptions | WatchOptions[]} */
+		let watchOptions;
+		if (Array.isArray(options)) {
+			/** @type {MultiCompiler} */
+			compiler = createMultiCompiler(
+				options,
+				/** @type {MultiCompilerOptions} */
+				(options)
+			);
+			watch = options.some((options) => options.watch);
+			watchOptions = options.map((options) => options.watchOptions || {});
+		} else {
+			const webpackOptions = /** @type {WebpackOptions} */ (options);
+			/** @type {Compiler} */
+			compiler = createCompiler(webpackOptions);
+			watch = webpackOptions.watch;
+			watchOptions = webpackOptions.watchOptions || {};
+		}
+		return { compiler, watch, watchOptions };
+	};
+	if (callback) {
+		try {
+			const { compiler, watch, watchOptions } = create();
+			if (watch) {
+				compiler.watch(watchOptions, callback);
+			} else {
+				compiler.run((err, stats) => {
+					compiler.close((err2) => {
+						callback(
+							err || err2,
+							/** @type {options extends WebpackOptions ? Stats : MultiStats} */
+							(stats)
+						);
+					});
+				});
+			}
+			return compiler;
+		} catch (err) {
+			process.nextTick(() => callback(/** @type {Error} */ (err)));
+			return null;
+		}
+	} else {
+		const { compiler, watch } = create();
+		if (watch) {
+			util.deprecate(
+				() => {},
+				"A 'callback' argument needs to be provided to the 'webpack(options, callback)' function when the 'watch' option is set. There is no way to handle the 'watch' option without a callback.",
+				"DEP_WEBPACK_WATCH_WITHOUT_CALLBACK"
+			)();
+		}
+		return compiler;
+	}
+};
+```
+
+## Testing notes
+What a static analysis found about this function:
+- Controllability: takes 1 parameter; uses names defined outside the function in its file: `ADD_AND_ENTER_MODULE`, `PROCESS_BLOCK`, `blocksWithNestedBlocks`, `chunk`, `chunkGraph`, `chunkGroup`, `chunkGroupInfo`, `getBlockModules`, `getModuleOrdinal`, `isOrdinalSetInMask`, `iteratorBlock`, `module`, `queue`, `queueBuffer`, `skipBuffer`, `skipConnectionBuffer`, `statProcessedBlocks`.
+- Observability: returns no value; no changes to its inputs, outer variables, I/O or DOM calls were found.
+
+## Task
+Write a test file for `processBlock` that checks its behaviour. Reply with the complete test file in a single ```js code block and nothing else.

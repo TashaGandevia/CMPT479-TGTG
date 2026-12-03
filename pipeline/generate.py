@@ -34,7 +34,7 @@ import anthropic
 from anthropic.types.message_create_params import MessageCreateParamsNonStreaming
 from anthropic.types.messages.batch_create_params import Request
 
-from common import CONDITIONS, REPEATS, ROOT, RUNS, load_sample
+from common import ALL_CONDITIONS, CONDITIONS, REPEATS, ROOT, RUNS, load_sample
 
 PROMPTS = ROOT / "prompts"
 MODEL = "claude-sonnet-5-5"   # DECISIONS #1
@@ -266,7 +266,8 @@ def main():
     s = sub.add_parser("submit", parents=[common], help="send prompts as a batch")
     s.add_argument("--reps", type=int, choices=range(1, REPEATS + 1), default=REPEATS)
     s.add_argument("--ids", nargs="+", help="only these function IDs")
-    s.add_argument("--conditions", nargs="+", choices=CONDITIONS, default=CONDITIONS)
+    # spec_hint (round 2) has to be asked for by name, so the default still means round 1's four
+    s.add_argument("--conditions", nargs="+", choices=ALL_CONDITIONS, default=CONDITIONS)
     s.add_argument("--dry-run", action="store_true", help="count the requests, send nothing")
     s.add_argument("--allow-uncommitted", action="store_true",
                    help="skip the freeze check (plumbing check only)")
