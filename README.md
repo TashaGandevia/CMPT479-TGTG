@@ -24,9 +24,9 @@ Mirzaei & Alimadadi, *Characterizing Structural Testability in JavaScript: An Em
 - The paper explicitly says CTS is not validated as a predictor of testing effectiveness, and names test generation as future work. **That gap is our project.**
 
 ## Research Questions
-1. **RQ1:** Does a C hint, an O hint, or both raise the **mutation score** of LLM-generated tests over a plain prompt, on functions with that barrier?
-2. **RQ2:** Does the same hint raise **execution success**: the share of runs where every generated test passes, without setup errors, unresolved dependencies or unexpected runtime exceptions?
-3. **RQ3:** Is a hint's gain over plain larger on functions with the matching barrier than on functions without it?
+1. **RQ1 (effect):** Does a controllability hint, an observability hint, or both improve LLM-generated tests over a plain prompt, on functions with that barrier? Measured by (a) **mutation score** and (b) **execution success**: the share of runs where every generated test passes, without setup errors, unresolved dependencies or unexpected runtime exceptions.
+2. **RQ2 (matching):** Is a hint's gain over plain larger on functions with the matching barrier than on functions without it? Same two measures.
+3. **RQ3 (specificity, round 2):** Does a hint that names the function's specific barriers (e.g. "reads outer variable `cache`") beat the generic hint? Same two measures.
 
 **Hypotheses, stated before generation:** C hints mainly help execution success (setup and mocking); O hints mainly help mutation score (what to assert on); C+O is at least as good as either hint alone on functions low in both.
 
