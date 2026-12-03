@@ -1,0 +1,217 @@
+id,project,function,group,spec_hint
+prettier-LL1,prettier,breakTies,LL,"What a static analysis found about this function:
+- Controllability: takes 2 parameters; uses imported names: `addLeadingComment`, `addTrailingComment`, `assert`.
+- Observability: returns no value; changes its inputs or `this`: `tiesToBreak.length`."
+prettier-LL2,prettier,setContentEnd,LL,"What a static analysis found about this function:
+- Controllability: takes 3 parameters; uses imported names: `commentsPropertyInOptions`, `locEndWithFullText`, `locStart`, `shouldAddContentEnd`, `stripComments`.
+- Observability: returns no value; changes its inputs or `this`: `node.__contentEnd`."
+prettier-LL3,prettier,assertRaw,LL,"What a static analysis found about this function:
+- Controllability: takes 2 parameters; uses imported names: `assert`, `getRaw`, `locEnd`, `locStart`; uses names defined outside the function in its file: `isNodeWithRaw`.
+- Observability: returns no value; no changes to its inputs, outer variables, I/O or DOM calls were found."
+prettier-LL4,prettier,clearEditorconfigCache,LL,"What a static analysis found about this function:
+- Controllability: takes no parameters; uses imported names: `clearFindProjectRootCache`; uses names defined outside the function in its file: `editorconfigCache`.
+- Observability: returns no value; no changes to its inputs, outer variables, I/O or DOM calls were found."
+prettier-LH1,prettier,isTemplateOnItsOwnLine,LH,"What a static analysis found about this function:
+- Controllability: takes 2 parameters; uses imported names: `hasNewline`, `locStart`, `templateLiteralHasNewLines`.
+- Observability: returns a value."
+prettier-LH2,prettier,printAngularControlFlowBlockParameters,LH,"What a static analysis found about this function:
+- Controllability: takes 3 parameters; uses imported names: `indent`, `join`, `line`, `softline`.
+- Observability: returns a value."
+prettier-LH3,prettier,isConciselyPrintedArray,LH,"What a static analysis found about this function:
+- Controllability: takes 2 parameters; uses imported names: `CommentCheckFlags`, `hasComment`, `hasNewline`, `isArrayExpression`, `isNumericLiteral`, `isSignedNumericLiteral`, `locStart`.
+- Observability: returns a value."
+prettier-HL1,prettier,defineShortcut,HL,"What a static analysis found about this function:
+- Controllability: takes 3 parameters; uses no names from outside the function.
+- Observability: returns no value; no changes to its inputs, outer variables, I/O or DOM calls were found."
+prettier-HL2,prettier,iterateCallArgumentsPath,HL,"What a static analysis found about this function:
+- Controllability: takes 2 parameters; uses no names from outside the function.
+- Observability: returns no value; no changes to its inputs, outer variables, I/O or DOM calls were found."
+prettier-HL3,prettier,validateImportExport,HL,"What a static analysis found about this function:
+- Controllability: takes 2 parameters; uses no names from outside the function.
+- Observability: returns no value; no changes to its inputs, outer variables, I/O or DOM calls were found."
+prettier-HL4,prettier,addLeadingComment,HL,"What a static analysis found about this function:
+- Controllability: takes 2 parameters; uses names defined outside the function in its file: `addCommentHelper`.
+- Observability: returns no value; changes its inputs or `this`: `comment.leading`, `comment.trailing`."
+prettier-HH1,prettier,printCommentsSeparately,HH,"What a static analysis found about this function:
+- Controllability: takes 3 parameters; uses names defined outside the function in its file: `printLeadingComments`, `printTrailingComments`.
+- Observability: returns a value."
+prettier-HH2,prettier,printFlowEnumBody,HH,"What a static analysis found about this function:
+- Controllability: takes 3 parameters; uses imported names: `printObject`.
+- Observability: returns a value."
+prettier-HH3,prettier,conditionalGroup,HH,"What a static analysis found about this function:
+- Controllability: takes 2 parameters; uses names defined outside the function in its file: `group`.
+- Observability: returns a value."
+parcel-LL1,parcel,loadPluginConfig,LL,"What a static analysis found about this function:
+- Controllability: takes 3 parameters; uses imported names: `PluginLogger`, `PluginOptions`, `PluginTracer`, `PublicConfig`, `ThrowableDiagnostic`, `errorToDiagnostic`, `optionsProxy`; uses names defined outside the function in its file: `Config`, `LoadedPlugin`, `ParcelOptions`, `PluginWithLoadConfig`; uses globals: `T`; creates its own instances with `new`: `PluginLogger`, `PluginOptions`, `PluginTracer`, `PublicConfig`, `ThrowableDiagnostic`.
+- Observability: returns no value; changes its inputs or `this`: `config.invalidateOnOptionChange.add(…)`, `config.result`."
+parcel-LL2,parcel,registerCoreWithSerializer,LL,"What a static analysis found about this function:
+- Controllability: takes no parameters; uses imported names: `AssetGraph`, `BundleGraph`, `Config`, `Graph`, `ParcelConfig`, `RequestGraph`, `packageJson`, `registerSerializableClass`; uses names defined outside the function in its file: `coreRegistered`; uses globals: `Class`.
+- Observability: returns no value; assigns to outer variables: `coreRegistered`."
+parcel-LL3,parcel,report,LL,"What a static analysis found about this function:
+- Controllability: takes 1 parameter; uses imported names: `INTERNAL_ORIGINAL_CONSOLE`, `PluginLogger`, `PluginTracer`, `anyToDiagnostic`, `tracer`; uses names defined outside the function in its file: `ReporterEvent`; creates its own instances with `new`: `PluginLogger`, `PluginTracer`.
+- Observability: returns no value; changes its inputs or `this`: `this.errors.push(…)`."
+parcel-LH1,parcel,getConfigKeyContentHash,LH,"What a static analysis found about this function:
+- Controllability: takes 3 parameters; uses imported names: `fromProjectPath`, `fromProjectPathRelative`, `hashObject`, `hashString`, `readConfig`; uses names defined outside the function in its file: `Async`, `ParcelOptions`, `ProjectPath`, `configKeyCache`.
+- Observability: returns a value."
+parcel-LH2,parcel,findGlobRoot,LH,"What a static analysis found about this function:
+- Controllability: takes 1 parameter; uses imported names: `isGlob`, `path`; uses names defined outside the function in its file: `FilePath`.
+- Observability: returns a value."
+parcel-LH3,parcel,findAllFilesUp,LH,"What a static analysis found about this function:
+- Controllability: takes 1 parameter; uses imported names: `path`, `relativePath`; uses names defined outside the function in its file: `FileSystem`, `findAllFilesUp`.
+- Observability: returns a value; uses I/O or DOM APIs: `fs.readdir`, `fs.stat`; changes its inputs or `this`: `collected.push(…)`."
+parcel-LH4,parcel,createClientPipeTransport,LH,"What a static analysis found about this function:
+- Controllability: takes 2 parameters; uses imported names: `SocketMessageReader`, `SocketMessageWriter`, `net`; uses names defined outside the function in its file: `MessageReader`, `MessageWriter`; uses globals: `Server`, `Socket`, `reader`, `writer`; creates its own instances with `new`: `SocketMessageReader`, `SocketMessageWriter`.
+- Observability: returns a value."
+parcel-HL1,parcel,traverseAll,HL,"What a static analysis found about this function:
+- Controllability: takes 3 parameters; uses names defined outside the function in its file: `BabelTypes`, `Node`, `traverseAll`.
+- Observability: returns no value; no changes to its inputs, outer variables, I/O or DOM calls were found."
+parcel-HL2,parcel,usedSymbolsUpAmbiguous,HL,"What a static analysis found about this function:
+- Controllability: takes 4 parameters; uses no names from outside the function.
+- Observability: returns no value; changes its inputs or `this`: `current.set(…)`."
+parcel-HL3,parcel,validateConfig,HL,"What a static analysis found about this function:
+- Controllability: takes 2 parameters; uses imported names: `validateSchema`; uses names defined outside the function in its file: `CONFIG_SCHEMA`.
+- Observability: returns no value; no changes to its inputs, outer variables, I/O or DOM calls were found."
+parcel-HL4,parcel,mergeDependencies,HL,"What a static analysis found about this function:
+- Controllability: takes 2 parameters; uses names defined outside the function in its file: `Dependency`.
+- Observability: returns no value; changes its inputs or `this`: `a.isEntry`, `a.isOptional`, `a.needsStableName`, `a.symbols.set(…)`."
+parcel-HH1,parcel,summarizeRequest,HH,"What a static analysis found about this function:
+- Controllability: takes 2 parameters; uses names defined outside the function in its file: `Blob`, `FilePath`, `FileSystem`, `isFilePathSource`, `summarizeDiskRequest`.
+- Observability: returns a value."
+parcel-HH2,parcel,createDependencyLocation,HH,"What a static analysis found about this function:
+- Controllability: takes 5 parameters; uses no names from outside the function.
+- Observability: returns a value."
+parcel-HH3,parcel,getPackageRequestId,HH,"What a static analysis found about this function:
+- Controllability: takes 1 parameter; uses names defined outside the function in its file: `Bundle`.
+- Observability: returns a value."
+svelte-LL1,svelte,remove_textarea_child,LL,"What a static analysis found about this function:
+- Controllability: takes 1 parameter; uses imported names: `clear_text_content`, `get_first_child`, `hydrating`.
+- Observability: returns no value; no changes to its inputs, outer variables, I/O or DOM calls were found."
+svelte-LL2,svelte,bind_current_time,LL,"What a static analysis found about this function:
+- Controllability: takes 3 parameters; uses imported names: `render_effect`, `teardown`; uses globals: `cancelAnimationFrame`, `isNaN`, `requestAnimationFrame`.
+- Observability: returns no value; changes its inputs or `this`: `media.currentTime`."
+svelte-LL3,svelte,reconnect,LL,"What a static analysis found about this function:
+- Controllability: takes 1 parameter; uses imported names: `CONNECTED`, `DERIVED`, `unfreeze_derived_effects`; uses names defined outside the function in its file: `reconnect`.
+- Observability: returns no value; changes its inputs or `this`: `derived.f`."
+svelte-LH1,svelte,init_array_prototype_warnings,LH,"What a static analysis found about this function:
+- Controllability: takes no parameters; uses imported names: `get_proxied_value`, `w`.
+- Observability: returns a value."
+svelte-LH2,svelte,analyze_module,LH,"What a static analysis found about this function:
+- Controllability: takes 2 parameters; uses imported names: `ScopeRoot`, `create_scopes`, `e`, `is_rune`, `parse`, `state`, `walk`; uses names defined outside the function in its file: `RESERVED`, `visitors`; creates its own instances with `new`: `ScopeRoot`.
+- Observability: returns a value."
+svelte-LH3,svelte,child,LH,"What a static analysis found about this function:
+- Controllability: takes 2 parameters; uses imported names: `TEXT_NODE`, `hydrate_node`, `hydrating`, `set_hydrate_node`; uses names defined outside the function in its file: `create_text`, `get_first_child`, `merge_text_nodes`.
+- Observability: returns a value; uses I/O or DOM APIs: `hydrate_node.appendChild`."
+svelte-LH4,svelte,internal_set,LH,"What a static analysis found about this function:
+- Controllability: takes 2 parameters; uses imported names: `BRANCH_EFFECT`, `Batch`, `CLEAN`, `DERIVED`, `DEV`, `DIRTY`, `ROOT_EFFECT`, `active_effect`, `execute_derived`, `get_error`, `increment_write_version`, `is_destroying_effect`, `is_runes`, `set_untracked_writes`, `tracing_mode_flag`, `untracked_writes`, `update_derived_status`; uses names defined outside the function in its file: `eager_effects`, `eager_effects_deferred`, `flush_eager_effects`, `mark_reactions`, `old_values`.
+- Observability: returns a value; changes its inputs or `this`: `source.set_during_effect`, `source.updated`, `source.updated.set(…)`, `source.v`, `source.wv`."
+svelte-HL1,svelte,increment,HL,"What a static analysis found about this function:
+- Controllability: takes 1 parameter; uses names defined outside the function in its file: `set`.
+- Observability: returns no value; no changes to its inputs, outer variables, I/O or DOM calls were found."
+svelte-HL2,svelte,ArrowFunctionExpression,HL,"What a static analysis found about this function:
+- Controllability: takes 2 parameters; uses imported names: `visit_function`.
+- Observability: returns no value; no changes to its inputs, outer variables, I/O or DOM calls were found."
+svelte-HL3,svelte,FunctionExpression,HL,"What a static analysis found about this function:
+- Controllability: takes 2 parameters; uses imported names: `visit_function`.
+- Observability: returns no value; no changes to its inputs, outer variables, I/O or DOM calls were found."
+svelte-HH1,svelte,update_store,HH,"What a static analysis found about this function:
+- Controllability: takes 3 parameters; uses no names from outside the function.
+- Observability: returns a value; changes its inputs or `this`: `store.set(…)`."
+svelte-HH2,svelte,is_ignored,HH,"What a static analysis found about this function:
+- Controllability: takes 2 parameters; uses names defined outside the function in its file: `dev`, `ignore_map`.
+- Observability: returns a value."
+svelte-HH3,svelte,update_derived,HH,"What a static analysis found about this function:
+- Controllability: takes 2 parameters; uses no names from outside the function.
+- Observability: returns a value."
+webpack-LL1,webpack,processBlock,LL,"What a static analysis found about this function:
+- Controllability: takes 1 parameter; uses names defined outside the function in its file: `ADD_AND_ENTER_MODULE`, `PROCESS_BLOCK`, `blocksWithNestedBlocks`, `chunk`, `chunkGraph`, `chunkGroup`, `chunkGroupInfo`, `getBlockModules`, `getModuleOrdinal`, `isOrdinalSetInMask`, `iteratorBlock`, `module`, `queue`, `queueBuffer`, `skipBuffer`, `skipConnectionBuffer`, `statProcessedBlocks`.
+- Observability: returns no value; no changes to its inputs, outer variables, I/O or DOM calls were found."
+webpack-LL2,webpack,processQueue,LL,"What a static analysis found about this function:
+- Controllability: takes no parameters; uses names defined outside the function in its file: `ADD_AND_ENTER_ENTRY_MODULE`, `ADD_AND_ENTER_MODULE`, `ENTER_MODULE`, `LEAVE_MODULE`, `ONE_BIGINT`, `PROCESS_BLOCK`, `PROCESS_ENTRY_BLOCK`, `block`, `chunk`, `chunkGraph`, `chunkGroup`, `chunkGroupInfo`, `getModuleOrdinal`, `maskByChunk`, `module`, `moduleGraph`, `nextFreeModulePostOrderIndex`, `nextFreeModulePreOrderIndex`, `processBlock`, `processEntryBlock`, `queue`, `statProcessedQueueItems`.
+- Observability: returns no value; assigns to outer variables: `block`, `chunk`, `chunkGroup`, `chunkGroupInfo`, `module`."
+webpack-LL3,webpack,processQueue,LL,"What a static analysis found about this function:
+- Controllability: takes no parameters; uses names defined outside the function in its file: `callback`, `concurrency`, `finished`, `processing`, `processor`, `processorCallback`, `push`, `queue`.
+- Observability: returns no value; assigns to outer variables: `finished`, `processScheduled`."
+webpack-LH1,webpack,create,LH,"What a static analysis found about this function:
+- Controllability: takes no parameters; uses names defined outside the function in its file: `asArray`, `createCompiler`, `createMultiCompiler`, `getValidateSchema`, `options`, `util`, `webpackOptionsSchema`, `webpackOptionsSchemaCheck`.
+- Observability: returns a value."
+webpack-HL1,webpack,processExportInfo,HL,"What a static analysis found about this function:
+- Controllability: takes 6 parameters; uses names defined outside the function in its file: `UsageState`, `processExportInfo`.
+- Observability: returns no value; changes its inputs or `this`: `alreadyVisited.add(…)`, `alreadyVisited.delete(…)`, `referencedExports.push(…)`."
+webpack-HL2,webpack,groupByFlag,HL,"What a static analysis found about this function:
+- Controllability: takes 3 parameters; uses names defined outside the function in its file: `groupConfigs`, `moduleGroup`.
+- Observability: returns no value; no changes to its inputs, outer variables, I/O or DOM calls were found."
+webpack-HL3,webpack,traverseDestructuringAssignmentProperties,HL,"What a static analysis found about this function:
+- Controllability: takes 5 parameters; uses names defined outside the function in its file: `traverseDestructuringAssignmentProperties`.
+- Observability: returns no value; changes its inputs or `this`: `stack.pop(…)`, `stack.push(…)`."
+webpack-HH1,webpack,propertyAccess,HH,"What a static analysis found about this function:
+- Controllability: takes 2 parameters; uses names defined outside the function in its file: `RESERVED_IDENTIFIER`, `SAFE_IDENTIFIER`.
+- Observability: returns a value."
+webpack-HH2,webpack,moduleGroup,HH,"What a static analysis found about this function:
+- Controllability: takes 2 parameters; uses no names from outside the function.
+- Observability: returns a value."
+webpack-HH3,webpack,create,HH,"What a static analysis found about this function:
+- Controllability: takes 4 parameters; uses names defined outside the function in its file: `WasmHash`; uses globals: `WebAssembly`.
+- Observability: returns a value; changes its inputs or `this`: `instancesPool.pop(…)`."
+node-restify-LL1,node-restify,updateReject,LL,"What a static analysis found about this function:
+- Controllability: takes no parameters; uses names defined outside the function in its file: `pidusage`, `plugin`, `updateReject`; uses globals: `process`, `setTimeout`.
+- Observability: returns no value; no changes to its inputs, outer variables, I/O or DOM calls were found."
+node-restify-LL2,node-restify,exportStaticProvider,LL,"What a static analysis found about this function:
+- Controllability: takes no parameters; uses names defined outside the function in its file: `ID`, `MAX_INT`, `PROBES`, `PROVIDER`; uses globals: `require`.
+- Observability: returns a value; assigns to outer variables: `ID`, `PROVIDER`."
+node-restify-LH1,node-restify,serverMethodFactory,LH,"What a static analysis found about this function:
+- Controllability: takes 1 parameter; reads its inputs through `arguments` instead of named parameters; uses names defined outside the function in its file: `argumentsToChain`, `shallowCopy`.
+- Observability: returns a value."
+node-restify-LH2,node-restify,requestExpiry,LH,"What a static analysis found about this function:
+- Controllability: takes 1 parameter; uses names defined outside the function in its file: `GatewayTimeoutError`, `assert`; uses globals: `Infinity`, `isNaN`, `parseInt`.
+- Observability: returns a value."
+node-restify-LH3,node-restify,xor,LH,"What a static analysis found about this function:
+- Controllability: takes no parameters; reads its inputs through `arguments` instead of named parameters; uses no names from outside the function.
+- Observability: returns a value."
+node-restify-HL1,node-restify,proxyEventWhenListenerAdded,HL,"What a static analysis found about this function:
+- Controllability: takes 3 parameters; uses no names from outside the function.
+- Observability: returns no value; no changes to its inputs, outer variables, I/O or DOM calls were found."
+node-restify-HH1,node-restify,formatJSON,HH,"What a static analysis found about this function:
+- Controllability: takes 3 parameters; uses names defined outside the function in its file: `errors`; uses globals: `Buffer`.
+- Observability: returns a value; uses I/O or DOM APIs: `res.setHeader`."
+node-restify-HH2,node-restify,formatText,HH,"What a static analysis found about this function:
+- Controllability: takes 3 parameters; uses globals: `Buffer`.
+- Observability: returns a value; uses I/O or DOM APIs: `res.setHeader`."
+node-restify-HH3,node-restify,serveFileFromStats,HH,"What a static analysis found about this function:
+- Controllability: takes 7 parameters; uses names defined outside the function in its file: `ResourceNotFoundError`, `fs`, `mime`, `opts`.
+- Observability: returns no value; uses I/O or DOM APIs: `fs.createReadStream`, `res.cache`, `res.getHeader`, `res.handledGzip`, `res.once`, `res.set`, `res.setHeader`, `res.writeHead`."
+preact-LL1,preact,initDevTools,LL,"What a static analysis found about this function:
+- Controllability: takes no parameters; uses imported names: `Component`, `Fragment`, `options`; uses globals: `globalThis`, `window`.
+- Observability: returns no value; no changes to its inputs, outer variables, I/O or DOM calls were found."
+preact-LL2,preact,render,LL,"What a static analysis found about this function:
+- Controllability: takes 2 parameters; uses imported names: `EMPTY_OBJ`, `Fragment`, `MODE_HYDRATE`, `NULL`, `commitRoot`, `createElement`, `diff`, `options`, `slice`; uses globals: `document`.
+- Observability: returns no value; changes its inputs or `this`: `parentDom._children`."
+preact-LL3,preact,_catchError,LL,"What a static analysis found about this function:
+- Controllability: takes 4 parameters; uses imported names: `COMPONENT_DIRTY`, `COMPONENT_FORCE`, `COMPONENT_PENDING_ERROR`, `COMPONENT_PROCESSING_EXCEPTION`, `NULL`, `resetRenderCount`.
+- Observability: returns no value; no changes to its inputs, outer variables, I/O or DOM calls were found."
+preact-LH1,preact,createEventProxy,LH,"What a static analysis found about this function:
+- Controllability: takes 1 parameter; uses imported names: `NULL`, `options`; uses names defined outside the function in its file: `eventClock`.
+- Observability: returns a value."
+preact-LH2,preact,cloneElement,LH,"What a static analysis found about this function:
+- Controllability: takes 3 parameters; reads its inputs through `arguments` instead of named parameters; uses imported names: `NULL`, `assign`, `createVNode`, `slice`.
+- Observability: returns a value."
+preact-LH3,preact,createContext,LH,"What a static analysis found about this function:
+- Controllability: takes 1 parameter; uses imported names: `COMPONENT_FORCE`, `NULL`, `enqueueRender`; uses names defined outside the function in its file: `i`.
+- Observability: returns a value."
+preact-HL1,preact,applyRef,HL,"What a static analysis found about this function:
+- Controllability: takes 3 parameters; uses imported names: `NULL`, `options`.
+- Observability: returns no value; changes its inputs or `this`: `ref._unmount`, `ref.current`."
+preact-HL2,preact,setStyle,HL,"What a static analysis found about this function:
+- Controllability: takes 3 parameters; uses imported names: `NULL`.
+- Observability: returns no value; changes its inputs or `this`: `style[…]`."
+preact-HL3,preact,startTransition,HL,"What a static analysis found about this function:
+- Controllability: takes 1 parameter; uses no names from outside the function.
+- Observability: returns no value; no changes to its inputs, outer variables, I/O or DOM calls were found."
+preact-HH1,preact,render,HH,"What a static analysis found about this function:
+- Controllability: takes 3 parameters; uses imported names: `preactRender`.
+- Observability: returns a value; uses I/O or DOM APIs: `parent.textContent`."
+preact-HH2,preact,invokeOrReturn,HH,"What a static analysis found about this function:
+- Controllability: takes 2 parameters; uses no names from outside the function.
+- Observability: returns a value."
+preact-HH3,preact,updateHookState,HH,"What a static analysis found about this function:
+- Controllability: takes 3 parameters; uses names defined outside the function in its file: `ObjectIs`, `hookState`, `prevScu`.
+- Observability: returns a value."

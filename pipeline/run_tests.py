@@ -18,7 +18,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from common import CONDITIONS, REPEATS, REPOS, RESULTS, ROOT, PILOT_SAMPLE, SAMPLE, load_repo_config, load_sample, run_dir
+from common import ALL_CONDITIONS, REPEATS, REPOS, RESULTS, ROOT, PILOT_SAMPLE, SAMPLE, load_repo_config, load_sample, run_dir
 
 TEST_DIR = "tgtg-tests"
 TIMEOUT_S = 180
@@ -184,7 +184,8 @@ def run_all(rows_by_id, configs):
     counts = {}
     for fid, row in rows_by_id.items():
         cfg = configs[row["project"]]
-        for cond in CONDITIONS:
+        # Round 1's four conditions plus spec_hint (DECISIONS.md #17); finished suites are skipped below
+        for cond in ALL_CONDITIONS:
             for rep in range(1, REPEATS + 1):
                 d = run_dir(fid, cond, rep)
                 test, out = d / "test.js", d / "exec.json"

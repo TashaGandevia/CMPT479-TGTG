@@ -17,7 +17,7 @@ import sys
 import time
 from pathlib import Path
 from run_tests import place_test, run_with_timeout
-from common import (CONDITIONS, PILOT_SAMPLE, REPEATS, REPOS, RESULTS, ROOT, SAMPLE,
+from common import (ALL_CONDITIONS, PILOT_SAMPLE, REPEATS, REPOS, RESULTS, ROOT, SAMPLE,
                     load_repo_config, load_sample, run_dir)
 
 # Reuse the pilot's counting so scores are worked out exactly as before
@@ -125,7 +125,8 @@ def run_one(fid, test_src, out_path, rows_by_id, configs):
 def run_all(rows_by_id, configs):
     """Mutation-test every generated suite that passed stage 4. Skips finished ones."""
     for fid in rows_by_id:
-        for cond in CONDITIONS:
+        # Round 1's four conditions plus spec_hint (DECISIONS.md #17); finished suites are skipped below
+        for cond in ALL_CONDITIONS:
             for rep in range(1, REPEATS + 1):
                 d = run_dir(fid, cond, rep)
                 exec_json, out = d / "exec.json", d / "mutation.json"

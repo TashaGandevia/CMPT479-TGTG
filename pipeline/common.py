@@ -18,6 +18,10 @@ CELLS = ("LL", "LH", "HL", "HH")                  # <C level><O level>, L = hard
 REPOS = ROOT / "repos"
 RESULTS = ROOT / "results"
 CONDITIONS = ["plain", "c_hint", "o_hint", "co_hint"]   # DECISIONS.md #13
+# Round 2 (DECISIONS.md #17): the function-specific hint. Kept out of CONDITIONS on purpose,
+# so the frozen round 1 analysis (#14) and the deep-repeat check (#16) never see it
+ROUND2_CONDITIONS = ["spec_hint"]
+ALL_CONDITIONS = CONDITIONS + ROUND2_CONDITIONS
 
 # Main study: runs/ with 3 repeats (DECISIONS.md #2). The deep-repeat check (#16)
 # points both somewhere else, one command at a time, e.g.
