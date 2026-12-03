@@ -20,3 +20,7 @@ runs/**/exec_raw.json
 runs_deep/**/stryker_report.json
 runs_deep/**/*.log
 runs_deep/**/exec_raw.json
+
+runs_timegap/**/stryker_report.json
+runs_timegap/**/*.log
+runs_timegap/**/exec_raw.json
