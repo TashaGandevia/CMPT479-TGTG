@@ -538,7 +538,12 @@ Each line only lists what the analyzer detects: parameters, globals, closure var
 
 **Agreed choice:** A, A, A, A (Colin and Tasha, Dec 2). The time-gap check uses 12 functions: the 4 deep-run functions (#16), which already have 100 `plain` runs each, plus 8 drawn with seed 479, at most 2 per repo. Gurleen was given until Dec 2 to give input; none received.
 
+**Time-gap functions** (`scripts/pick_timegap.py`, seed 479, drawn Dec 2 before any round 2 generation): the 4 deep-run functions (`node-restify-LL2`, `preact-LH2`, `svelte-HH2`, `webpack-HL3`) plus `node-restify-HH2`, `parcel-HH3`, `parcel-HL2`, `preact-HH1`, `prettier-HL2`, `prettier-HL4`, `svelte-HH3`, `webpack-HH3`. Exactly 2 per repo across all 12. By cell: 6 HH, 4 HL, 1 LH, 1 LL. The rule balances repos, not cells, and the draw is kept as is. Generated with the frozen `plain` prompts into `runs_timegap/`, so round 1's `runs/` is never touched.
+
+**Time-gap comparison** (fixed before generation): per-function pass share, round 1 `plain` vs time-gap `plain`, on all 12 functions, two-sided paired Wilcoxon (as in #14). For each deep-run function, the probability of the new pass count given its 100-run pass rate (binomial), flagged if below 0.05. Mutation scores are shown side by side without a test. If either check flags a change, RQ3 (`spec_hint` generated now vs `co_hint` generated in round 1) is reported as possibly affected by the time gap; nothing is re-generated.
+
 **Hint wording** (`pipeline/spec_hints.py`, written to `data/hints_spec.csv`). Intro line "What a static analysis found about this function:", then one Controllability and one Observability line built from `data/spec_facts_co.csv`. Categories with nothing in them are left out; lists are not capped.
+
 
 | Fact | Wording |
 |---|---|
@@ -642,3 +647,4 @@ Each line only lists what the analyzer detects: parameters, globals, closure var
 | December 2nd | 17, 18, 19 | Locked where Colin and Tasha agree: #17 A, A, A, A (time-gap: the 4 deep-run functions plus 8 drawn with seed 479); #18 B for pass rate and mutants reached, non-trivial assertions dropped (short on time, Colin's condition); #19 all four checks. #17's RQ4 relabelled RQ3 to match the regrouped RQs | Tasha |
 | December 2nd | 17 | Analyzer patch (keeps the names behind the C and O counts; saved as `data/analyzer_keep_names.patch`, local branch `tgtg/keep-names` in TS/) checked against the paper's released scores on the 6 repos with `scripts/check_names_run.py`: 0 changed C or O scores across all shared functions, and 72/72 sampled functions found and unchanged. parcel has 96 paper functions not found and 176 extra, and preact 1 extra, from the commit reconstruction (SETUP.md) | Tasha |
 | December 2nd | 17 | Hint-only O rule (amendment in #17) checked: the `names_v2` run still has 0 changed C or O scores and 72/72 sampled functions unchanged. O-low functions with at least one specific O fact went from 4 to 18 of 36 (LL 11/18, HL 7/18). The other 18 have their effects through calls to other functions, through properties of outer variables, or through local copies of their inputs, which a per-function rule doesn't follow. Rule frozen as is. Facts written to `data/spec_facts_co.csv` | Tasha |
+| December 2nd | 17 | Time-gap functions drawn with `scripts/pick_timegap.py` (seed 479, 2 per repo across all 12, deep-run functions included): node-restify-HH2, parcel-HH3, parcel-HL2, preact-HH1, prettier-HL2, prettier-HL4, svelte-HH3, webpack-HH3. Comparison rule fixed before generation | Tasha |
