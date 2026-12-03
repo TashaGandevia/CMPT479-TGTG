@@ -218,3 +218,6 @@ export default {
 	},
 };
 ```
+
+
+- **TS/ is the paper's repo, used read-only.** Our analyzer patch lives on a local branch (`tgtg/keep-names`). Block pushes with `git remote set-url --push origin NO_PUSH_tgtg_local_only`.
