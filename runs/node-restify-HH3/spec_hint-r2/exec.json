@@ -1,0 +1,76 @@
+{
+  "id": "node-restify-HH3",
+  "repo": "node-restify",
+  "function": "serveFileFromStats",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "all_pass",
+  "passed": 14,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "serveFileFromStats (via serveStatic) calls next(false) without touching res if connection is closed",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) passes a ResourceNotFoundError when the file does not exist",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) passes a ResourceNotFoundError when the path is a directory",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) serves an existing file with proper headers and status 200",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) uses default maxAge of 3600",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) uses custom maxAge, including 0",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) appends charset to Content-Type when charSet option is set",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) does not set charset when charSet option is absent",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) sets ETag header when etag option is provided",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) does not set ETag header when etag option is absent",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) serves the .gz file and calls handledGzip when gzip is accepted",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) does not call handledGzip when serving a non-gzip file",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) falls back to the normal file when gzip is enabled but no .gz exists",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) opens the file with fs.createReadStream",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

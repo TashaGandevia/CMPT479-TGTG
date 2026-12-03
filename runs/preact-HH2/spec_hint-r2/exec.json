@@ -1,0 +1,74 @@
+{
+  "id": "preact-HH2",
+  "repo": "preact",
+  "function": "invokeOrReturn",
+  "runner": "vitest",
+  "exit_code": 1,
+  "runtime_s": 0.5,
+  "status": "some_fail",
+  "passed": 0,
+  "failed": 9,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 9,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "invokeOrReturn (via useState) returns the initial non-function state unchanged",
+      "status": "failed",
+      "message": "ReferenceError: document is not defined\n    at render (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/render.js:14:19)\n    at mount (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:34:8)\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:44:10\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:155:11\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:752:26\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1897:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1863:10)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1574:12)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "invokeOrReturn (via useState) returns a non-function value passed to the setter as-is",
+      "status": "failed",
+      "message": "ReferenceError: document is not defined\n    at render (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/render.js:14:19)\n    at mount (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:34:8)\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:52:13\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:155:11\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:752:26\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1897:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1863:10)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1574:12)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "invokeOrReturn (via useState) returns the same object reference for object values",
+      "status": "failed",
+      "message": "ReferenceError: document is not defined\n    at render (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/render.js:14:19)\n    at mount (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:34:8)\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:59:13\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:155:11\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:752:26\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1897:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1863:10)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1574:12)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "invokeOrReturn (via useState) handles falsy non-function values",
+      "status": "failed",
+      "message": "ReferenceError: document is not defined\n    at render (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/render.js:14:19)\n    at mount (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:34:8)\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:67:13\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:155:11\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:752:26\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1897:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1863:10)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1574:12)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "invokeOrReturn (via useState) invokes a function argument with the previous state and returns its result",
+      "status": "failed",
+      "message": "ReferenceError: document is not defined\n    at render (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/render.js:14:19)\n    at mount (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:34:8)\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:86:13\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:155:11\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:752:26\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1897:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1863:10)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1574:12)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "invokeOrReturn (via useState) passes the latest state to successive functional updates",
+      "status": "failed",
+      "message": "ReferenceError: document is not defined\n    at render (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/render.js:14:19)\n    at mount (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:34:8)\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:95:13\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:155:11\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:752:26\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1897:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1863:10)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1574:12)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "invokeOrReturn (via useState) uses the function result even when it is an object",
+      "status": "failed",
+      "message": "ReferenceError: document is not defined\n    at render (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/render.js:14:19)\n    at mount (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:34:8)\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:104:13\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:155:11\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:752:26\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1897:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1863:10)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1574:12)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "invokeOrReturn (via useState) supports a function updater returning a falsy value",
+      "status": "failed",
+      "message": "ReferenceError: document is not defined\n    at render (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/render.js:14:19)\n    at mount (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:34:8)\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:111:13\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:155:11\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:752:26\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1897:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1863:10)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1574:12)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "invokeOrReturn (via useState) does not call the initial state if it is a function but is passed directly (non-lazy)",
+      "status": "failed",
+      "message": "ReferenceError: document is not defined\n    at render (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/render.js:14:19)\n    at mount (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:34:8)\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH2.test.js:120:13\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:155:11\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:752:26\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1897:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1863:10)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1574:12)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)",
+      "failure_kind": "runtime"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

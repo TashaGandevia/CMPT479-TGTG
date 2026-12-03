@@ -1,0 +1,64 @@
+{
+  "id": "parcel-LH3",
+  "repo": "parcel",
+  "function": "findAllFilesUp",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "all_pass",
+  "passed": 11,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) collects files from the package root and suggests close matches",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) recurses into subdirectories and collects nested files",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) includes directories by default",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) does not collect directories when includeDirectories is false",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) still recurses into directories when includeDirectories is false",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) skips items whose relative path is too long (no stat, no recursion)",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) respects leadingDotSlash = false for top-level entries",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) computes paths relative to the given dir",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) falls back to the project root when no package.json is found",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) propagates errors from fs.readdir",
+      "status": "passed"
+    },
+    {
+      "title": "findAllFilesUp (via findAlternativeFiles) returns at most two suggestions",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

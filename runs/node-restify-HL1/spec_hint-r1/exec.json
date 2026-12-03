@@ -1,0 +1,64 @@
+{
+  "id": "node-restify-HL1",
+  "repo": "node-restify",
+  "function": "proxyEventWhenListenerAdded",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "all_pass",
+  "passed": 11,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "proxyEventWhenListenerAdded direct behaviour does not subscribe to the wrapped emitter before a listener is added",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded direct behaviour subscribes to the wrapped emitter when a listener is added",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded direct behaviour forwards events and arguments from wrapped to wrapper",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded direct behaviour subscribes only once for multiple listeners",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded direct behaviour ignores listeners for other events",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded direct behaviour does not forward other events",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded direct behaviour emits with wrapper as `this`",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded direct behaviour supports independent proxies for different events",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded direct behaviour keeps forwarding after the first listener is removed (no re-subscribe)",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded through createServer lazily proxies at least one event from the underlying http server",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded through createServer forwards proxied events from the underlying server and subscribes only once",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

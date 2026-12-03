@@ -1,0 +1,60 @@
+{
+  "id": "webpack-LL2",
+  "repo": "webpack",
+  "function": "processQueue",
+  "runner": "jest",
+  "exit_code": 0,
+  "runtime_s": 0.5,
+  "status": "all_pass",
+  "passed": 8,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "buildChunkGraph processQueue (via webpack) connects the entry module to the entry chunk",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "buildChunkGraph processQueue (via webpack) adds all transitively required modules to the chunk",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "buildChunkGraph processQueue (via webpack) assigns pre order and post order indices",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "buildChunkGraph processQueue (via webpack) assigns chunk group level module indices on the entrypoint",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "buildChunkGraph processQueue (via webpack) does not duplicate a module reachable via several paths (diamond)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "buildChunkGraph processQueue (via webpack) puts async imported modules in a separate chunk",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "buildChunkGraph processQueue (via webpack) connects a shared module to the chunks of multiple entries",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "buildChunkGraph processQueue (via webpack) handles circular dependencies without looping",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

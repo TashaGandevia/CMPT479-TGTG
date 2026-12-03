@@ -1,0 +1,68 @@
+{
+  "id": "webpack-LL2",
+  "repo": "webpack",
+  "function": "processQueue",
+  "runner": "jest",
+  "exit_code": 1,
+  "runtime_s": 0.8,
+  "status": "some_fail",
+  "passed": 0,
+  "failed": 8,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 8,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "buildChunkGraph processQueue (through webpack) connects the entry module and its dependencies to the entry chunk",
+      "status": "failed",
+      "message": "Error: Module entry.js not found\n    at getModule (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-LL2.test.js:43:8)\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-LL2.test.js:65:17)",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "buildChunkGraph processQueue (through webpack) assigns pre-order and post-order indices in the module graph",
+      "status": "failed",
+      "message": "Error: Module entry.js not found\n    at getModule (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-LL2.test.js:43:8)\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-LL2.test.js:88:17)",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "buildChunkGraph processQueue (through webpack) assigns pre/post order indices within the chunk group",
+      "status": "failed",
+      "message": "Error: Module entry.js not found\n    at getModule (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-LL2.test.js:43:8)\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-LL2.test.js:121:17)",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "buildChunkGraph processQueue (through webpack) keeps the first indices when a module is reachable by several paths",
+      "status": "failed",
+      "message": "Error: Module entry.js not found\n    at getModule (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-LL2.test.js:43:8)\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-LL2.test.js:143:17)",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "buildChunkGraph processQueue (through webpack) handles multiple entries sharing a module",
+      "status": "failed",
+      "message": "Error: Module shared.js not found\n    at getModule (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-LL2.test.js:43:8)\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-LL2.test.js:172:18)",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "buildChunkGraph processQueue (through webpack) places async modules into a separate chunk",
+      "status": "failed",
+      "message": "Error: Module entry.js not found\n    at getModule (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-LL2.test.js:43:8)\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-LL2.test.js:201:17)",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "buildChunkGraph processQueue (through webpack) does not duplicate modules already available from the parent chunk",
+      "status": "failed",
+      "message": "Error: Module a.js not found\n    at getModule (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-LL2.test.js:43:8)\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-LL2.test.js:226:13)",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "buildChunkGraph processQueue (through webpack) processes entry modules with dependOn / runtime chunks",
+      "status": "failed",
+      "message": "Error: Module one.js not found\n    at getModule (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-LL2.test.js:43:8)\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-LL2.test.js:248:15)",
+      "failure_kind": "runtime"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

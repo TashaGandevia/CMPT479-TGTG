@@ -1,0 +1,25 @@
+{
+  "testRunner": "mocha",
+  "mutate": [
+    "packages/core/utils/src/dependency-location.js:3-34"
+  ],
+  "disableTypeChecks": false,
+  "coverageAnalysis": "perTest",
+  "reporters": [
+    "clear-text",
+    "json"
+  ],
+  "jsonReporter": {
+    "fileName": "reports/tgtg/parcel-HH2.json"
+  },
+  "tempDirName": ".stryker-tmp",
+  "mochaOptions": {
+    "spec": [
+      "tgtg-tests/parcel-HH2.test.js"
+    ],
+    "require": [
+      "@parcel/babel-register"
+    ],
+    "no-config": true
+  }
+}

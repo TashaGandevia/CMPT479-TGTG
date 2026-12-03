@@ -1,0 +1,90 @@
+{
+  "id": "preact-HH1",
+  "repo": "preact",
+  "function": "render",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.5,
+  "status": "all_pass",
+  "passed": 14,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "compat render clears parent.textContent when parent has no _children (first render)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "compat render clears parent.textContent when _children is undefined explicitly",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "compat render clears parent.textContent when _children is null",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "compat render does not clear parent.textContent on subsequent renders",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "compat render clears the content before calling preactRender",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "compat render calls preactRender with vnode and parent only",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "compat render invokes callback after preactRender",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "compat render ignores a non-function callback",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "compat render works without a callback",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "compat render returns vnode._component",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "compat render returns undefined when vnode has no _component",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "compat render returns null when vnode is falsy",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "compat render still renders and calls callback when vnode is null",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "compat render returns component read after preactRender runs",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

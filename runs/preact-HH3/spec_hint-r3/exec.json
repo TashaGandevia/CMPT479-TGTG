@@ -1,0 +1,73 @@
+{
+  "id": "preact-HH3",
+  "repo": "preact",
+  "function": "updateHookState",
+  "runner": "vitest",
+  "exit_code": 1,
+  "runtime_s": 0.5,
+  "status": "some_fail",
+  "passed": 1,
+  "failed": 8,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 8,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "updateHookState (via useReducer / useState) re-renders when a dispatched value differs from the current value",
+      "status": "failed",
+      "message": "ReferenceError: document is not defined\n    at render (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/render.js:14:19)\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH3.test.js:37:9\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:155:11\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:752:26\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1897:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1863:10)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1574:12)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1729:8)",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) does not re-render when the reducer returns an identical state",
+      "status": "failed",
+      "message": "ReferenceError: document is not defined\n    at render (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/render.js:14:19)\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH3.test.js:59:9\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:155:11\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:752:26\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1897:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1863:10)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1574:12)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1729:8)",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) skips the re-render when queued updates end up with the original value",
+      "status": "failed",
+      "message": "ReferenceError: document is not defined\n    at render (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/render.js:14:19)\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH3.test.js:79:9\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:155:11\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:752:26\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1897:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1863:10)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1574:12)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1729:8)",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) still commits the pending value when the render is skipped, so later updates start from it",
+      "status": "failed",
+      "message": "ReferenceError: document is not defined\n    at render (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/render.js:14:19)\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH3.test.js:102:9\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:155:11\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:752:26\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1897:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1863:10)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1574:12)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1729:8)",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) re-renders when at least one of several hooks has a changed value",
+      "status": "failed",
+      "message": "ReferenceError: document is not defined\n    at render (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/render.js:14:19)\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH3.test.js:133:9\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:155:11\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:752:26\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1897:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1863:10)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1574:12)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1729:8)",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) works through useState: different value re-renders, same value does not",
+      "status": "failed",
+      "message": "ReferenceError: document is not defined\n    at render (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/render.js:14:19)\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH3.test.js:158:9\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:155:11\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:752:26\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1897:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1863:10)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1574:12)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1729:8)",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) re-renders when the parent passes new props (props identity differs)",
+      "status": "failed",
+      "message": "ReferenceError: document is not defined\n    at render (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/render.js:14:19)\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH3.test.js:182:9\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:155:11\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:752:26\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1897:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1863:10)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1574:12)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1729:8)",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) treats NaN states as equal (Object.is semantics) when queued updates round-trip",
+      "status": "failed",
+      "message": "ReferenceError: document is not defined\n    at render (/Users/tasha/Personal/CMPT479/TGTG/repos/preact/src/render.js:14:19)\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/preact/tgtg-tests/preact-HH3.test.js:209:9\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:155:11\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:752:26\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1897:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1863:10)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1574:12)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/preact/node_modules/@vitest/runner/dist/chunk-hooks.js:1729:8)",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "updateHookState (via useReducer / useState) leaves options untouched as an object (sanity check for the test environment)",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

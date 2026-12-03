@@ -1,0 +1,17 @@
+{
+  "id": "svelte-LL2",
+  "repo": "svelte",
+  "function": "bind_current_time",
+  "group": "LL",
+  "exit_code": 0,
+  "runtime_s": 3.3,
+  "mutants": 21,
+  "killed": 20,
+  "timeout": 0,
+  "survived": 1,
+  "no_coverage": 0,
+  "errors": 0,
+  "mutation_score": 95.24,
+  "scope_ok": true,
+  "status": "scored"
+}

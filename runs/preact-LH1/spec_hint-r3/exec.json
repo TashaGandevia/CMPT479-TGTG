@@ -1,0 +1,80 @@
+{
+  "id": "preact-LH1",
+  "repo": "preact",
+  "function": "createEventProxy",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 12,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "createEventProxy (via setProperty) registers a proxy listener and invokes the handler with the event",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) sets a numeric _dispatched marker on the event on first dispatch",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) gives increasing _dispatched values to different events",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) returns undefined and does nothing when the element has no _listeners",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) passes the event through options.event when it is defined",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) passes the raw event when options.event is not defined",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) skips handlers attached after the event started dispatching (bubbling to new element)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) calls handlers attached before the event started dispatching when bubbling",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) uses the capture proxy and a separate listener key for Capture events",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) shares the same proxy function across different elements",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) invokes the latest handler after the prop is updated",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) dispatches to the handler matching the event type",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -1,0 +1,42 @@
+{
+  "id": "webpack-HL2",
+  "repo": "webpack",
+  "function": "groupByFlag",
+  "runner": "jest",
+  "exit_code": 1,
+  "runtime_s": 0.5,
+  "status": "some_fail",
+  "passed": 2,
+  "failed": 2,
+  "pending": 0,
+  "assertion_failures": 2,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "groupByFlag (via stats.toJson groupModulesByAttributes) groups modules having a truthy flag into a group with type, flag, children and size info",
+      "status": "failed",
+      "message": "Error: expect(received).toBeGreaterThan(expected)\n\nExpected: > 0\nReceived:   0\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-HL2.test.js:80:26)",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "groupByFlag (via stats.toJson groupModulesByAttributes) does not leave the flagged modules ungrouped at the top level",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "groupByFlag (via stats.toJson groupModulesByAttributes) does not create flag groups when groupModulesByAttributes is false",
+      "status": "failed",
+      "message": "Error: expect(received).toBeGreaterThanOrEqual(expected)\n\nExpected: >= 4\nReceived:    0\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-HL2.test.js:131:35)",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "groupByFlag (via stats.toJson groupModulesByAttributes) does not group modules lacking the flag",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

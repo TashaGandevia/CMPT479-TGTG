@@ -1,0 +1,17 @@
+{
+  "id": "svelte-LH4",
+  "repo": "svelte",
+  "function": "internal_set",
+  "group": "LH",
+  "exit_code": 0,
+  "runtime_s": 8.3,
+  "mutants": 87,
+  "killed": 16,
+  "timeout": 0,
+  "survived": 24,
+  "no_coverage": 47,
+  "errors": 0,
+  "mutation_score": 18.39,
+  "scope_ok": true,
+  "status": "scored"
+}

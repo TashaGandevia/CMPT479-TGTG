@@ -1,0 +1,66 @@
+{
+  "id": "svelte-LH4",
+  "repo": "svelte",
+  "function": "internal_set",
+  "runner": "vitest",
+  "exit_code": 1,
+  "runtime_s": 0.5,
+  "status": "some_fail",
+  "passed": 8,
+  "failed": 1,
+  "pending": 0,
+  "assertion_failures": 1,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "internal_set updates the value and returns it when the value differs",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set returns the value and leaves the source untouched when equal",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set records the previous value in old_values",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set increases the write version on change",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set treats NaN as equal to NaN for regular sources",
+      "status": "failed",
+      "message": "AssertionError: expected 6 to be +0 // Object.is equality\n    at /Users/tasha/Personal/CMPT479/TGTG/repos/svelte/tgtg-tests/svelte-LH4.test.js:49:16\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:146:14\n    at file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:533:11\n    at runWithTimeout (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:39:7)\n    at runTest (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1056:17)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)\n    at runSuite (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1205:15)\n    at runFiles (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1262:5)\n    at startTests (file:///Users/tasha/Personal/CMPT479/TGTG/repos/svelte/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js:1271:3)",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "internal_set always updates mutable sources when assigned an object (safe_equals)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set does not set set_during_effect when no effect is active",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set marks derived reactions as dirty",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set handles undefined and null transitions",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

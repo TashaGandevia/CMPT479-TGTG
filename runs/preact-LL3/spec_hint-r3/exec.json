@@ -1,0 +1,90 @@
+{
+  "id": "preact-LL3",
+  "repo": "preact",
+  "function": "_catchError",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 14,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "_catchError throws the original error and resets render count when there is no parent",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError throws when no ancestor has a component",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError handles the error with getDerivedStateFromError and marks pending error",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError does not look at the vnode itself, only its parents",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError throws if getDerivedStateFromError does not leave the component dirty",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError calls componentDidCatch with error and errorInfo",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError passes an empty object to componentDidCatch when errorInfo is missing",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError calls both getDerivedStateFromError and componentDidCatch when both exist",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError skips components that are already processing an exception",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError skips non-boundary components and finds a boundary further up",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError stops at the nearest boundary that handles the error",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError propagates a new error thrown by a boundary to the next boundary",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError throws the replacement error if no boundary handles an error thrown by a handler",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "_catchError ignores a constructor whose getDerivedStateFromError is undefined",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

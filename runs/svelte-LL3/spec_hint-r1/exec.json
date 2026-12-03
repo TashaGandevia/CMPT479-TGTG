@@ -1,0 +1,45 @@
+{
+  "id": "svelte-LL3",
+  "repo": "svelte",
+  "function": "reconnect",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 5,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "reconnect (via get) marks an unconnected derived as CONNECTED when read inside an effect",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "reconnect (via get) handles a derived without dependencies",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "reconnect (via get) recursively reconnects unconnected derived dependencies",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "reconnect (via get) does not mark derived as connected when read outside of a reaction",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "reconnect (via get) connected derived still updates the effect when its source changes",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

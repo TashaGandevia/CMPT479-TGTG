@@ -1,0 +1,50 @@
+{
+  "id": "preact-LL1",
+  "repo": "preact",
+  "function": "initDevTools",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.5,
+  "status": "all_pass",
+  "passed": 6,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "initDevTools calls attachPreact with version, options and Fragment/Component when the hook exists",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "initDevTools does nothing and does not throw when the hook is not defined",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "initDevTools does nothing when the hook is falsy",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "initDevTools does not call attachPreact on a previous hook after it is removed",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "initDevTools calls attachPreact each time it is invoked",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "initDevTools propagates errors thrown by attachPreact",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

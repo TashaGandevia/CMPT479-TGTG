@@ -1,0 +1,60 @@
+{
+  "id": "parcel-LH2",
+  "repo": "parcel",
+  "function": "findGlobRoot",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.2,
+  "status": "all_pass",
+  "passed": 10,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "findGlobRoot (via getRootDir) returns the directory unchanged when there is no glob",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) ignores globs in the file name, since only the dir is inspected",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) cuts the path at a glob in the last directory segment",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) cuts the path at a glob in a middle directory segment",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) cuts at the first glob segment when there are multiple globs",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) treats a globstar segment as a glob",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) treats brace patterns as globs",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) applies glob root detection before computing the common root of several files",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) computes the common root of several files after trimming globs",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) falls back to process.cwd() for an empty list",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

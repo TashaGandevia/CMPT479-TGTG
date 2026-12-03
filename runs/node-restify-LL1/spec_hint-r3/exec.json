@@ -1,0 +1,100 @@
+{
+  "id": "node-restify-LL1",
+  "repo": "node-restify",
+  "function": "updateReject",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "some_fail",
+  "passed": 8,
+  "failed": 6,
+  "pending": 0,
+  "assertion_failures": 6,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "cpuUsageThrottle updateReject should call pidusage with the current process pid on creation",
+      "status": "passed"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject should insert cpu/100 into the ewma and update _cpu",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "The expression evaluated to a falsy value:\n\n  assert.ok(ewma.insert.calledOnce)\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject should compute _reject from cpu, limit and max",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "The expression evaluated to a falsy value:\n\n  assert.ok(Math.abs(plugin._reject - expected) < 1e-9)\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject should produce a negative _reject when cpu is under the limit",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "The expression evaluated to a falsy value:\n\n  assert.ok(plugin._reject < 0)\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject should produce _reject of 1 when cpu equals max",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "The expression evaluated to a falsy value:\n\n  assert.ok(Math.abs(plugin._reject - 1) < 1e-9)\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject should schedule another pidusage call after the interval",
+      "status": "passed"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject should requeue even when pidusage returns an error",
+      "status": "passed"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject should not update state when stat is missing",
+      "status": "passed"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject should not update state when stat.cpu is not a number",
+      "status": "passed"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject should not update state when stat.cpu is NaN",
+      "status": "passed"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject should compute _timeoutDelta as elapsed time minus interval",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly equal:\n\nundefined !== 30\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject should reset the timeout start so subsequent deltas are relative",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly equal:\n\nundefined !== 30\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject should not change _timeoutDelta when stat is invalid",
+      "status": "passed"
+    },
+    {
+      "title": "cpuUsageThrottle updateReject should stop rescheduling after close()",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

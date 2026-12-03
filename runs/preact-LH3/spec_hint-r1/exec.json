@@ -1,0 +1,100 @@
+{
+  "id": "preact-LH3",
+  "repo": "preact",
+  "function": "createContext",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.5,
+  "status": "all_pass",
+  "passed": 16,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "createContext returns a function with the default value stored",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext stores undefined default value when none is given",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext generates unique, incrementing ids",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext wires Provider, _contextRef and Consumer.contextType to the context itself",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext Consumer calls children with the context value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext Provider returns props.children and sets up instance methods",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext getChildContext maps the context id to the provider instance",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext does not re-initialise when called again on the same instance",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext enqueues a forced render for subscribers when value changes",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext does not enqueue renders when value is unchanged",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext shouldComponentUpdate returns undefined (does not block updates)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext a subscribed component is removed from subs on its unmount and old handler is called",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext sub works when the component has no componentWillUnmount",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext subscribing the same component twice only enqueues it once",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext after provider unmount, subscriber unmount does not throw but still calls old handler",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createContext separate providers of the same context have independent subscribers",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

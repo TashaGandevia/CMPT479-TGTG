@@ -1,0 +1,65 @@
+{
+  "id": "svelte-HH3",
+  "repo": "svelte",
+  "function": "update_derived",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.5,
+  "status": "all_pass",
+  "passed": 9,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "update_derived returns the old value and increments by 1 by default",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived increments by a custom positive amount",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived decrements with negative d",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived handles d = 0",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived handles bigint values by converting d to BigInt",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived handles bigint values with custom d",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived calls derived once as getter and once as setter",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived handles floating point values",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived throws when mixing bigint value and non-integer d",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

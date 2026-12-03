@@ -1,0 +1,80 @@
+{
+  "id": "prettier-LH1",
+  "repo": "prettier",
+  "function": "isTemplateOnItsOwnLine",
+  "runner": "jest",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "all_pass",
+  "passed": 12,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "isTemplateOnItsOwnLine returns true for a multiline TemplateLiteral not preceded by a newline",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isTemplateOnItsOwnLine returns false for a multiline TemplateLiteral preceded by a newline",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isTemplateOnItsOwnLine returns false when only spaces separate the template from a previous newline",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isTemplateOnItsOwnLine returns true when the template is preceded by spaces on the same line",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isTemplateOnItsOwnLine returns false for a TemplateLiteral without newlines",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isTemplateOnItsOwnLine detects a newline in any of the quasis",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isTemplateOnItsOwnLine returns true for a multiline TaggedTemplateExpression not preceded by a newline",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isTemplateOnItsOwnLine returns false for a multiline TaggedTemplateExpression preceded by a newline",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isTemplateOnItsOwnLine returns false for a TaggedTemplateExpression without newlines",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isTemplateOnItsOwnLine returns false for other node types",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isTemplateOnItsOwnLine returns false for other node types even if they have a quasi with newlines",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "isTemplateOnItsOwnLine returns true for a multiline template at the very start of the text",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -1,0 +1,17 @@
+{
+  "id": "parcel-LL3",
+  "repo": "parcel",
+  "function": "report",
+  "group": "LL",
+  "exit_code": 0,
+  "runtime_s": 3.1,
+  "mutants": 27,
+  "killed": 24,
+  "timeout": 0,
+  "survived": 3,
+  "no_coverage": 0,
+  "errors": 0,
+  "mutation_score": 88.89,
+  "scope_ok": true,
+  "status": "scored"
+}

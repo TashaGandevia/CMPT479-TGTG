@@ -1,0 +1,52 @@
+{
+  "id": "parcel-HL2",
+  "repo": "parcel",
+  "function": "usedSymbolsUpAmbiguous",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "some_fail",
+  "passed": 0,
+  "failed": 4,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 4,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "usedSymbolsUpAmbiguous (via propagateSymbols) sets the resolved value when there is no previous entry",
+      "status": "failed",
+      "hook": false,
+      "errorName": "Error",
+      "message": "Graph already has content key @@root",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "usedSymbolsUpAmbiguous (via propagateSymbols) keeps the value when the previous entry points to the same asset and symbol",
+      "status": "failed",
+      "hook": false,
+      "errorName": "Error",
+      "message": "Graph already has content key @@root",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "usedSymbolsUpAmbiguous (via propagateSymbols) marks the symbol as ambiguous (undefined) when the previous entry points elsewhere",
+      "status": "failed",
+      "hook": false,
+      "errorName": "Error",
+      "message": "Graph already has content key @@root",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "usedSymbolsUpAmbiguous (via propagateSymbols) marks the symbol as ambiguous when the previous entry was already ambiguous",
+      "status": "failed",
+      "hook": false,
+      "errorName": "Error",
+      "message": "Graph already has content key @@root",
+      "failure_kind": "runtime"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

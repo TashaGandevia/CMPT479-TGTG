@@ -1,0 +1,76 @@
+{
+  "id": "node-restify-HL1",
+  "repo": "node-restify",
+  "function": "proxyEventWhenListenerAdded",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "all_pass",
+  "passed": 14,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "proxyEventWhenListenerAdded should not listen on the wrapped emitter before a listener is added",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded should proxy the event once a listener is added to the wrapper",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded should not proxy when a listener for a different event is added",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded should proxy only once for multiple listeners",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded should emit on the wrapper with the wrapper as this",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded should not forward other events from the wrapped emitter",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded should keep independent state per call",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded via createServer should proxy \"close\" at most once, lazily, if proxied by the server",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded via createServer should proxy \"connection\" at most once, lazily, if proxied by the server",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded via createServer should proxy \"clientError\" at most once, lazily, if proxied by the server",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded via createServer should proxy \"checkContinue\" at most once, lazily, if proxied by the server",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded via createServer should proxy \"checkExpectation\" at most once, lazily, if proxied by the server",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded via createServer should proxy \"upgrade\" at most once, lazily, if proxied by the server",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded via createServer should proxy \"connect\" at most once, lazily, if proxied by the server",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

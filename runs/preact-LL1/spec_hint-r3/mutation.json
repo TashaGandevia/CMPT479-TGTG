@@ -1,0 +1,17 @@
+{
+  "id": "preact-LL1",
+  "repo": "preact",
+  "function": "initDevTools",
+  "group": "LL",
+  "exit_code": 0,
+  "runtime_s": 4.1,
+  "mutants": 21,
+  "killed": 11,
+  "timeout": 0,
+  "survived": 6,
+  "no_coverage": 4,
+  "errors": 0,
+  "mutation_score": 52.38,
+  "scope_ok": true,
+  "status": "scored"
+}

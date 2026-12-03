@@ -1,0 +1,95 @@
+{
+  "id": "webpack-LH1",
+  "repo": "webpack",
+  "function": "create",
+  "runner": "jest",
+  "exit_code": 0,
+  "runtime_s": 0.8,
+  "status": "all_pass",
+  "passed": 15,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "webpack create (via webpack()) returns a Compiler for a single options object",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack create (via webpack()) returns a MultiCompiler for an array of options",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack create (via webpack()) throws a validation error for invalid options without callback",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack create (via webpack()) throws a validation error for invalid options inside an array",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack create (via webpack()) passes validation error to callback and returns null",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack create (via webpack()) does not warn about watch when watch is not set",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack create (via webpack()) emits deprecation when watch is set without callback (single)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack create (via webpack()) emits deprecation when any config in array has watch set without callback",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack create (via webpack()) calls compiler.watch with watchOptions when watch is true (single)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack create (via webpack()) defaults watchOptions to an empty object (single)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack create (via webpack()) calls compiler.run when watch is not set (single)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack create (via webpack()) calls MultiCompiler.watch with array of watchOptions when any watch is set",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack create (via webpack()) calls MultiCompiler.run when no config in array has watch",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack create (via webpack()) emits a deprecation when precompiled schema check fails but real schema passes",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "webpack create (via webpack()) does not emit the pre-compiled schema deprecation for valid options",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

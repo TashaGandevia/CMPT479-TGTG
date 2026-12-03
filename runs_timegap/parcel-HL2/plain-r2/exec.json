@@ -1,0 +1,36 @@
+{
+  "id": "parcel-HL2",
+  "repo": "parcel",
+  "function": "usedSymbolsUpAmbiguous",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 4,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "usedSymbolsUpAmbiguous (via propagateSymbols) records the resolved asset and symbol when a dependency resolves to a single asset",
+      "status": "passed"
+    },
+    {
+      "title": "usedSymbolsUpAmbiguous (via propagateSymbols) marks the symbol as ambiguous (undefined) when the dependency resolves to multiple assets exporting the same symbol",
+      "status": "passed"
+    },
+    {
+      "title": "usedSymbolsUpAmbiguous (via propagateSymbols) keeps the same resolved value when propagation is re-run and the value is unchanged",
+      "status": "passed"
+    },
+    {
+      "title": "usedSymbolsUpAmbiguous (via propagateSymbols) keeps the symbol ambiguous when propagation is re-run",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

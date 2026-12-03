@@ -1,0 +1,68 @@
+{
+  "id": "node-restify-HH2",
+  "repo": "node-restify",
+  "function": "formatText",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "all_pass",
+  "passed": 12,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "formatText should return a string body unchanged",
+      "status": "passed"
+    },
+    {
+      "title": "formatText should set Content-Length header to the byte length of a string",
+      "status": "passed"
+    },
+    {
+      "title": "formatText should use byte length rather than character length for multibyte strings",
+      "status": "passed"
+    },
+    {
+      "title": "formatText should handle an empty string",
+      "status": "passed"
+    },
+    {
+      "title": "formatText should convert numbers to strings",
+      "status": "passed"
+    },
+    {
+      "title": "formatText should convert objects using toString()",
+      "status": "passed"
+    },
+    {
+      "title": "formatText should convert a Buffer to a string",
+      "status": "passed"
+    },
+    {
+      "title": "formatText should convert an Error to its string form",
+      "status": "passed"
+    },
+    {
+      "title": "formatText should convert arrays using toString()",
+      "status": "passed"
+    },
+    {
+      "title": "formatText should throw when body is null",
+      "status": "passed"
+    },
+    {
+      "title": "formatText should throw when body is undefined",
+      "status": "passed"
+    },
+    {
+      "title": "formatText should not use the req object",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

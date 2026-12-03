@@ -1,0 +1,116 @@
+{
+  "id": "parcel-LH1",
+  "repo": "parcel",
+  "function": "getConfigKeyContentHash",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "some_fail",
+  "passed": 0,
+  "failed": 12,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 12,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "getConfigKeyContentHash returns hashObject of the value when the config key is an object",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "(0 , _projectPath.createProjectPath) is not a function",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "getConfigKeyContentHash returns hashString of the JSON for a primitive string value",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "(0 , _projectPath.createProjectPath) is not a function",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "getConfigKeyContentHash returns hashString of the JSON for a number value",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "(0 , _projectPath.createProjectPath) is not a function",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "getConfigKeyContentHash handles boolean false values (not null)",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "(0 , _projectPath.createProjectPath) is not a function",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "getConfigKeyContentHash returns an empty string when the key is missing",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "(0 , _projectPath.createProjectPath) is not a function",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "getConfigKeyContentHash returns an empty string when the key is null",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "(0 , _projectPath.createProjectPath) is not a function",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "getConfigKeyContentHash returns an empty string when the config file does not exist",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "(0 , _projectPath.createProjectPath) is not a function",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "getConfigKeyContentHash returns different hashes for different values",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "(0 , _projectPath.createProjectPath) is not a function",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "getConfigKeyContentHash hashes each key of the same file independently",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "(0 , _projectPath.createProjectPath) is not a function",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "getConfigKeyContentHash caches the result for the same file and key",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "(0 , _projectPath.createProjectPath) is not a function",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "getConfigKeyContentHash does not cache the empty result for a missing key",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "(0 , _projectPath.createProjectPath) is not a function",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "getConfigKeyContentHash does not read the file when a cached value exists",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "(0 , _projectPath.createProjectPath) is not a function",
+      "failure_kind": "runtime"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

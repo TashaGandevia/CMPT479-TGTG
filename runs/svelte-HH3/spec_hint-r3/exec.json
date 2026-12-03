@@ -1,0 +1,75 @@
+{
+  "id": "svelte-HH3",
+  "repo": "svelte",
+  "function": "update_derived",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.5,
+  "status": "all_pass",
+  "passed": 11,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "update_derived returns the old value and increments by 1 by default",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived increments by a custom positive delta",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived decrements with a negative delta",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived handles zero delta",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived handles bigint values by converting delta to bigint",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived handles bigint values with custom delta",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived handles floating point numbers",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived calls the derived getter once and setter once with the new value",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived throws when mixing bigint delta that cannot be converted",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived concatenates for string values (JS addition semantics)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "update_derived produces NaN for undefined values",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

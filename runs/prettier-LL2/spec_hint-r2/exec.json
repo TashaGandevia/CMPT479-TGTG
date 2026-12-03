@@ -1,0 +1,80 @@
+{
+  "id": "prettier-LL2",
+  "repo": "prettier",
+  "function": "setContentEnd",
+  "runner": "jest",
+  "exit_code": 0,
+  "runtime_s": 0.9,
+  "status": "all_pass",
+  "passed": 12,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "setContentEnd (via postprocess) sets __contentEnd correctly for expression statement",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) sets __contentEnd correctly for trailing whitespace before semicolon",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) sets __contentEnd correctly for block comment before semicolon",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) sets __contentEnd correctly for variable declaration",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) sets __contentEnd correctly for variable declaration with comment",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) sets __contentEnd correctly for import declaration",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) sets __contentEnd correctly for export named declaration",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) does not set __contentEnd when the node does not end with a semicolon",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) does not set __contentEnd for a declaration without a semicolon",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) handles multiple statements independently",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) ignores a semicolon inside a comment when computing content end",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "setContentEnd (via postprocess) works with the typescript parser",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

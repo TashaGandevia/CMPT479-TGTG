@@ -1,0 +1,32 @@
+{
+  "id": "webpack-HH2",
+  "repo": "webpack",
+  "function": "moduleGroup",
+  "runner": "jest",
+  "exit_code": 1,
+  "runtime_s": 0.5,
+  "status": "some_fail",
+  "passed": 0,
+  "failed": 2,
+  "pending": 0,
+  "assertion_failures": 2,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "moduleGroup (via stats.toJson groupModulesByAttributes) sums size and per-type sizes of the children into the group",
+      "status": "failed",
+      "message": "Error: expect(received).toBeGreaterThan(expected)\n\nExpected: > 0\nReceived:   0\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-HH2.test.js:85:25)",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "moduleGroup (via stats.toJson groupModulesByAttributes) produces a group with positive size covering several modules",
+      "status": "failed",
+      "message": "Error: expect(received).toBeGreaterThan(expected)\n\nExpected: > 0\nReceived:   0\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-HH2.test.js:115:24)",
+      "failure_kind": "assertion"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

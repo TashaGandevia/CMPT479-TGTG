@@ -1,0 +1,68 @@
+{
+  "id": "parcel-HL1",
+  "repo": "parcel",
+  "function": "traverseAll",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "all_pass",
+  "passed": 12,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "traverseAll (via remapAstLocations) visits the root program node",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) does nothing and does not throw when program is null/undefined",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) visits array children in order, pre-order (parent before children)",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) visits non-array children and follows keys in VISITOR_KEYS order",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) skips null/undefined children and array entries",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) visits a node of unknown type but does not traverse its children",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) only traverses keys listed in VISITOR_KEYS",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) still traverses children of a node without loc, without querying the map for it",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) passes start line and column to findClosestMapping",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) applies the visitor to every node: remaps locations when mapping has original",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) sets loc to null on nodes without a mapping, including nested ones",
+      "status": "passed"
+    },
+    {
+      "title": "traverseAll (via remapAstLocations) handles mapping without original by nulling loc",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

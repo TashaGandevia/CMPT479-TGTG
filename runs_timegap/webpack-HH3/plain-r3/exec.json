@@ -1,0 +1,60 @@
+{
+  "id": "webpack-HH3",
+  "repo": "webpack",
+  "function": "create",
+  "runner": "jest",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "all_pass",
+  "passed": 8,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "wasm-hash create creates a new instance when the pool is empty",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "wasm-hash create stores constructor parameters on the created hash",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "wasm-hash create does not modify the pool when creating a new instance",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "wasm-hash create reuses an instance from the pool instead of creating a new one",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "wasm-hash create resets a pooled instance when reusing it",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "wasm-hash create takes the last instance from the pool",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "wasm-hash create creates a new instance once the pool has been drained",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "wasm-hash create creates distinct instances for successive calls with an empty pool",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}
