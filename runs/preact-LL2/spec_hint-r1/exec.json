@@ -1,0 +1,85 @@
+{
+  "id": "preact-LL2",
+  "repo": "preact",
+  "function": "render",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.5,
+  "status": "all_pass",
+  "passed": 13,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "render stores a Fragment vnode wrapping the vnode on parentDom._children",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render calls diff with the expected arguments for a first render into an empty node",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render passes existing child nodes as excess DOM children on first render",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render uses the previous tree as old vnode on re-render",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render ignores the previous tree when hydrating",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render is not hydrating when vnode has no hydrate flag",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render handles a null vnode",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render replaces document with document.documentElement",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render calls options._root with vnode and parentDom when defined",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render calls options._root with documentElement when rendering into document",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render does not throw if options._root is not set",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render calls commitRoot with the same queues passed to diff",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "render calls commitRoot after diff",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

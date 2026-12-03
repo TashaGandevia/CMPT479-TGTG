@@ -1,0 +1,40 @@
+{
+  "id": "parcel-HL3",
+  "repo": "parcel",
+  "function": "validateConfig",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "all_pass",
+  "passed": 5,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "validateConfig does not throw for an empty config object",
+      "status": "passed"
+    },
+    {
+      "title": "validateConfig returns undefined for a valid config",
+      "status": "passed"
+    },
+    {
+      "title": "validateConfig throws for a config that is a string",
+      "status": "passed"
+    },
+    {
+      "title": "validateConfig throws for a config that is a number",
+      "status": "passed"
+    },
+    {
+      "title": "validateConfig throws a diagnostic with the expected message and origin",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

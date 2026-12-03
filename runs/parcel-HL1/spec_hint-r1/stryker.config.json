@@ -1,0 +1,25 @@
+{
+  "testRunner": "mocha",
+  "mutate": [
+    "packages/transformers/babel/src/remapAstLocations.js:48-70"
+  ],
+  "disableTypeChecks": false,
+  "coverageAnalysis": "perTest",
+  "reporters": [
+    "clear-text",
+    "json"
+  ],
+  "jsonReporter": {
+    "fileName": "reports/tgtg/parcel-HL1.json"
+  },
+  "tempDirName": ".stryker-tmp",
+  "mochaOptions": {
+    "spec": [
+      "tgtg-tests/parcel-HL1.test.js"
+    ],
+    "require": [
+      "@parcel/babel-register"
+    ],
+    "no-config": true
+  }
+}

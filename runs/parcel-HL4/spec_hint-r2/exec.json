@@ -1,0 +1,92 @@
+{
+  "id": "parcel-HL4",
+  "repo": "parcel",
+  "function": "mergeDependencies",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "all_pass",
+  "passed": 18,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "mergeDependencies returns undefined",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies copies other properties from b onto a",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies does not modify b",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies merges meta, with b overriding a on conflicts",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies keeps a.meta object identity",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies merges symbols from b into a.symbols",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies leaves a.symbols unchanged when b has no symbols",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies does not create symbols on a when a has none",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies sets needsStableName to true if b needs it",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies keeps needsStableName true on a if b does not need it",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies leaves needsStableName false if neither needs it",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies sets isEntry to true if b is entry",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies keeps isEntry true on a if b is not entry",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies leaves isEntry false if neither is entry",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies sets isOptional to false if b is not optional",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies treats undefined isOptional on b as not optional",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies keeps isOptional true only if both are optional",
+      "status": "passed"
+    },
+    {
+      "title": "mergeDependencies keeps isOptional false on a if b is optional",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

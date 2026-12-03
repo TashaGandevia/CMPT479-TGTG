@@ -1,0 +1,17 @@
+{
+  "id": "prettier-LH1",
+  "repo": "prettier",
+  "function": "isTemplateOnItsOwnLine",
+  "group": "LH",
+  "exit_code": 0,
+  "runtime_s": 4.3,
+  "mutants": 19,
+  "killed": 19,
+  "timeout": 0,
+  "survived": 0,
+  "no_coverage": 0,
+  "errors": 0,
+  "mutation_score": 100.0,
+  "scope_ok": true,
+  "status": "scored"
+}

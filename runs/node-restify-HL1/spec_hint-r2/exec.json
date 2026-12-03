@@ -1,0 +1,76 @@
+{
+  "id": "node-restify-HL1",
+  "repo": "node-restify",
+  "function": "proxyEventWhenListenerAdded",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "all_pass",
+  "passed": 14,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "proxyEventWhenListenerAdded should return undefined",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded should register a newListener handler on the wrapper only",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded should not subscribe to the wrapped emitter before a listener is added",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded should subscribe to the wrapped emitter when a listener is added",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded should forward events with arguments from wrapped to wrapper listeners",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded should invoke listeners with the wrapper as `this`",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded should work when the listener is added with once",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded should only subscribe once when multiple listeners are added",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded should not subscribe again after listeners are removed and re-added",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded should ignore listeners added for other events",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded should not forward other events emitted by the wrapped emitter",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded should not proxy wrapper emissions back to the wrapped emitter",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded should proxy independently for different instances",
+      "status": "passed"
+    },
+    {
+      "title": "proxyEventWhenListenerAdded should support proxying multiple different events on the same pair",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

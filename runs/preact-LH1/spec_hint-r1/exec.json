@@ -1,0 +1,65 @@
+{
+  "id": "preact-LH1",
+  "repo": "preact",
+  "function": "createEventProxy",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 9,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "createEventProxy (via setProperty) registers a proxy and invokes the handler with the event, returning its result",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) marks the event with a numeric _dispatched clock value on first dispatch",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) does nothing and returns undefined when the element has no _listeners",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) passes the event through options.event when defined",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) invokes handlers on every element the same event bubbles through if attached before dispatch",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) skips handlers attached after the event started dispatching",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) uses the capture-specific listener for Capture event props",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) calls the latest handler after the prop is updated, without re-adding the listener",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "createEventProxy (via setProperty) still invokes an updated handler for an event that was already dispatched elsewhere",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

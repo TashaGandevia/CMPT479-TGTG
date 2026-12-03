@@ -1,0 +1,95 @@
+{
+  "id": "svelte-LH1",
+  "repo": "svelte",
+  "function": "init_array_prototype_warnings",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 15,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "init_array_prototype_warnings returns undefined and patches the array prototype",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings cleanup restores the original methods",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings calling init twice does not stack patches",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings indexOf behaves normally when item is found",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings indexOf returns -1 without warning when item is absent",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings indexOf warns when a proxied value equals the item",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings indexOf respects from_index when checking for mismatches",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings lastIndexOf behaves normally when item is found",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings lastIndexOf returns -1 without warning when item is absent",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings lastIndexOf warns when a proxied value equals the item",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings lastIndexOf respects from_index when checking for mismatches",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings includes behaves normally when item is found",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings includes returns false without warning when item is absent",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings includes warns when a proxied value equals the item",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "init_array_prototype_warnings includes warns only once per call",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -1,0 +1,21 @@
+{
+  "testRunner": "mocha",
+  "mutate": [
+    "lib/formatters/text.js:17-27"
+  ],
+  "disableTypeChecks": false,
+  "coverageAnalysis": "perTest",
+  "reporters": [
+    "clear-text",
+    "json"
+  ],
+  "jsonReporter": {
+    "fileName": "reports/tgtg/node-restify-HH2.json"
+  },
+  "tempDirName": ".stryker-tmp",
+  "mochaOptions": {
+    "spec": [
+      "tgtg-tests/node-restify-HH2.test.js"
+    ]
+  }
+}

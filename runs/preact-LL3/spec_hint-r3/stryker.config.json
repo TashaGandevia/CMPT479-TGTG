@@ -1,0 +1,19 @@
+{
+  "testRunner": "vitest",
+  "mutate": [
+    "src/diff/catch-error.js:19-61"
+  ],
+  "disableTypeChecks": false,
+  "coverageAnalysis": "perTest",
+  "reporters": [
+    "clear-text",
+    "json"
+  ],
+  "jsonReporter": {
+    "fileName": "reports/tgtg/preact-LL3.json"
+  },
+  "tempDirName": ".stryker-tmp",
+  "vitest": {
+    "configFile": "vitest.tgtg.config.mjs"
+  }
+}

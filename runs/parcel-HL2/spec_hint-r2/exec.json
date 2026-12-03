@@ -1,0 +1,40 @@
+{
+  "id": "parcel-HL2",
+  "repo": "parcel",
+  "function": "usedSymbolsUpAmbiguous",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "all_pass",
+  "passed": 5,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "usedSymbolsUpAmbiguous (via propagateSymbols) sets the resolved symbol when there is no previous value",
+      "status": "passed"
+    },
+    {
+      "title": "usedSymbolsUpAmbiguous (via propagateSymbols) keeps the value when the previous value points to the same asset and symbol",
+      "status": "passed"
+    },
+    {
+      "title": "usedSymbolsUpAmbiguous (via propagateSymbols) marks the symbol as ambiguous (undefined) when the previous value points to a different asset",
+      "status": "passed"
+    },
+    {
+      "title": "usedSymbolsUpAmbiguous (via propagateSymbols) marks the symbol as ambiguous when the previous value points to a different symbol of the same asset",
+      "status": "passed"
+    },
+    {
+      "title": "usedSymbolsUpAmbiguous (via propagateSymbols) keeps the symbol ambiguous when it was previously ambiguous",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -1,0 +1,104 @@
+{
+  "id": "node-restify-HH3",
+  "repo": "node-restify",
+  "function": "serveFileFromStats",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "some_fail",
+  "passed": 3,
+  "failed": 9,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 9,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "serveFileFromStats (via serveStatic) calls next(false) when the connection is closed",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "stats.isDirectory is not a function",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) passes a ResourceNotFoundError when stat fails",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) passes a ResourceNotFoundError when path is not a file",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "stats.isDirectory is not a function",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) streams the file with default headers",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "stats.isDirectory is not a function",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) uses a custom maxAge, including 0",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "stats.isDirectory is not a function",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) appends charset to Content-Type when charSet is set",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "stats.isDirectory is not a function",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) sets ETag when an etag function is provided",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "stats.isDirectory is not a function",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) does not set ETag when no etag option is given",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "stats.isDirectory is not a function",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) serves the .gz file and calls handledGzip when gzip is used",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) does not fail on gzip when res.handledGzip is missing",
+      "status": "passed"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) closes the file stream when the response closes",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "stats.isDirectory is not a function",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "serveFileFromStats (via serveStatic) does not call handledGzip for non-gzip files",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "stats.isDirectory is not a function",
+      "failure_kind": "runtime"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

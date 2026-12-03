@@ -1,0 +1,17 @@
+{
+  "id": "parcel-HL2",
+  "repo": "parcel",
+  "function": "usedSymbolsUpAmbiguous",
+  "group": "HL",
+  "exit_code": 0,
+  "runtime_s": 4.0,
+  "mutants": 20,
+  "killed": 17,
+  "timeout": 0,
+  "survived": 3,
+  "no_coverage": 0,
+  "errors": 0,
+  "mutation_score": 85.0,
+  "scope_ok": true,
+  "status": "scored"
+}

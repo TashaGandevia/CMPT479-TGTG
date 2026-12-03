@@ -1,0 +1,52 @@
+{
+  "id": "parcel-LH1",
+  "repo": "parcel",
+  "function": "getConfigKeyContentHash",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "some_fail",
+  "passed": 6,
+  "failed": 1,
+  "pending": 0,
+  "assertion_failures": 1,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "getConfigKeyContentHash hashes object values using hashObject",
+      "status": "passed"
+    },
+    {
+      "title": "getConfigKeyContentHash hashes primitive values using hashString of the JSON string",
+      "status": "passed"
+    },
+    {
+      "title": "getConfigKeyContentHash returns an empty string when the key is missing",
+      "status": "passed"
+    },
+    {
+      "title": "getConfigKeyContentHash returns an empty string when the key value is null",
+      "status": "passed"
+    },
+    {
+      "title": "getConfigKeyContentHash caches the hash and does not re-read the file on subsequent calls",
+      "status": "passed"
+    },
+    {
+      "title": "getConfigKeyContentHash does not cache empty results for missing keys",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ ''\n- '67bc8986964092b9'\n",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "getConfigKeyContentHash caches separately per config key",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

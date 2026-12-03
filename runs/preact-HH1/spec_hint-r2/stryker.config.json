@@ -1,0 +1,19 @@
+{
+  "testRunner": "vitest",
+  "mutate": [
+    "compat/src/render.js:76-87"
+  ],
+  "disableTypeChecks": false,
+  "coverageAnalysis": "perTest",
+  "reporters": [
+    "clear-text",
+    "json"
+  ],
+  "jsonReporter": {
+    "fileName": "reports/tgtg/preact-HH1.json"
+  },
+  "tempDirName": ".stryker-tmp",
+  "vitest": {
+    "configFile": "vitest.tgtg.config.mjs"
+  }
+}

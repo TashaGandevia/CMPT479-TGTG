@@ -1,0 +1,75 @@
+{
+  "id": "svelte-LL2",
+  "repo": "svelte",
+  "function": "bind_current_time",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 11,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "bind_current_time schedules an animation frame and listens to timeupdate on setup",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time sets media.currentTime from the getter in the render effect",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time converts getter value to a number",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time does not set currentTime when the getter value is NaN",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time calls set with the media time on timeupdate when it changed",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time does not call set when the value was just written by the render effect",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time does not reschedule the raf loop while paused",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time keeps scheduling animation frames while playing",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time stops the raf loop once the media is paused",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time uses the getter as setter when set is omitted",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "bind_current_time cleans up on teardown",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

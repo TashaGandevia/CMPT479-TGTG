@@ -1,0 +1,65 @@
+{
+  "id": "svelte-LH4",
+  "repo": "svelte",
+  "function": "internal_set",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.5,
+  "status": "all_pass",
+  "passed": 9,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "internal_set returns the assigned value and updates source.v when the value differs",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set increments the write version when the value changes",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set does not change the source or its write version when the value is equal",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set records the previous value in old_values",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set treats a new object as changed for strict equality sources",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set treats the same object as unchanged for strict equality sources",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set treats the same object as changed for mutable (safe_equals) sources",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set does not mark set_during_effect when there is no active effect",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "internal_set handles setting to undefined and null",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

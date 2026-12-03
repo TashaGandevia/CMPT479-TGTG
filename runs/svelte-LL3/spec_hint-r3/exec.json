@@ -1,0 +1,45 @@
+{
+  "id": "svelte-LL3",
+  "repo": "svelte",
+  "function": "reconnect",
+  "runner": "vitest",
+  "exit_code": 0,
+  "runtime_s": 0.5,
+  "status": "all_pass",
+  "passed": 5,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "reconnect (via get) does not connect a derived read outside of any reaction",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "reconnect (via get) connects a previously computed, disconnected derived when read by a connected reaction",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "reconnect (via get) recursively reconnects disconnected derived dependencies",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "reconnect (via get) sets the CONNECTED flag on a derived with no dependencies",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "reconnect (via get) does not re-register reactions on already connected dependencies",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -1,0 +1,52 @@
+{
+  "id": "parcel-LH4",
+  "repo": "parcel",
+  "function": "createClientPipeTransport",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "all_pass",
+  "passed": 8,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "createClientPipeTransport (via createServer) resolves with an object that has a close function",
+      "status": "passed"
+    },
+    {
+      "title": "createClientPipeTransport (via createServer) rejects when the pipe cannot be listened on",
+      "status": "passed"
+    },
+    {
+      "title": "createClientPipeTransport (via createServer) rejects when the pipe is already in use by another server",
+      "status": "passed"
+    },
+    {
+      "title": "createClientPipeTransport (via createServer) calls setup with a connection when a client connects",
+      "status": "passed"
+    },
+    {
+      "title": "createClientPipeTransport (via createServer) serves requests on the connection passed to setup",
+      "status": "passed"
+    },
+    {
+      "title": "createClientPipeTransport (via createServer) invokes setup once per client connection",
+      "status": "passed"
+    },
+    {
+      "title": "createClientPipeTransport (via createServer) close() resolves and stops accepting connections",
+      "status": "passed"
+    },
+    {
+      "title": "createClientPipeTransport (via createServer) close() rejects when called on a server that is already closed",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

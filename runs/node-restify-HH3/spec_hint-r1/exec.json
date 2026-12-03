@@ -1,0 +1,56 @@
+{
+  "id": "node-restify-HH3",
+  "repo": "node-restify",
+  "function": "serveFileFromStats",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "all_pass",
+  "passed": 9,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "static plugin: serveFileFromStats (via serveStatic) calls next(false) when the connection is closed",
+      "status": "passed"
+    },
+    {
+      "title": "static plugin: serveFileFromStats (via serveStatic) returns a 404 error when the file does not exist",
+      "status": "passed"
+    },
+    {
+      "title": "static plugin: serveFileFromStats (via serveStatic) returns a 404 error when the path is not a file",
+      "status": "passed"
+    },
+    {
+      "title": "static plugin: serveFileFromStats (via serveStatic) serves a file with default headers and maxAge 3600",
+      "status": "passed"
+    },
+    {
+      "title": "static plugin: serveFileFromStats (via serveStatic) respects a custom maxAge, including 0",
+      "status": "passed"
+    },
+    {
+      "title": "static plugin: serveFileFromStats (via serveStatic) appends charset to Content-Type when charSet is set",
+      "status": "passed"
+    },
+    {
+      "title": "static plugin: serveFileFromStats (via serveStatic) sets the ETag header from opts.etag",
+      "status": "passed"
+    },
+    {
+      "title": "static plugin: serveFileFromStats (via serveStatic) serves the .gz file and calls handledGzip when gzip is used",
+      "status": "passed"
+    },
+    {
+      "title": "static plugin: serveFileFromStats (via serveStatic) serves the plain file when gzip enabled but no .gz exists",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

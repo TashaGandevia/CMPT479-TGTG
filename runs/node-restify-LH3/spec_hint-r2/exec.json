@@ -1,0 +1,68 @@
+{
+  "id": "node-restify-LH3",
+  "repo": "node-restify",
+  "function": "xor",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.1,
+  "status": "all_pass",
+  "passed": 12,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "xor (via throttle) no truthy arguments -> false throws when ip, xff and username are all omitted",
+      "status": "passed"
+    },
+    {
+      "title": "xor (via throttle) no truthy arguments -> false throws when ip, xff and username are all false",
+      "status": "passed"
+    },
+    {
+      "title": "xor (via throttle) no truthy arguments -> false throws when values are null/undefined",
+      "status": "passed"
+    },
+    {
+      "title": "xor (via throttle) exactly one truthy argument -> true accepts only ip",
+      "status": "passed"
+    },
+    {
+      "title": "xor (via throttle) exactly one truthy argument -> true accepts only xff",
+      "status": "passed"
+    },
+    {
+      "title": "xor (via throttle) exactly one truthy argument -> true accepts only username",
+      "status": "passed"
+    },
+    {
+      "title": "xor (via throttle) exactly one truthy argument -> true accepts one true with the others explicitly false",
+      "status": "passed"
+    },
+    {
+      "title": "xor (via throttle) more than one truthy argument -> false throws for ip and xff",
+      "status": "passed"
+    },
+    {
+      "title": "xor (via throttle) more than one truthy argument -> false throws for ip and username",
+      "status": "passed"
+    },
+    {
+      "title": "xor (via throttle) more than one truthy argument -> false throws for xff and username",
+      "status": "passed"
+    },
+    {
+      "title": "xor (via throttle) more than one truthy argument -> false throws for ip and username with xff false (gap between)",
+      "status": "passed"
+    },
+    {
+      "title": "xor (via throttle) more than one truthy argument -> false throws when all three are true",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

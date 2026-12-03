@@ -1,0 +1,144 @@
+{
+  "id": "node-restify-LH1",
+  "repo": "node-restify",
+  "function": "serverMethodFactory",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.2,
+  "status": "some_fail",
+  "passed": 27,
+  "failed": 2,
+  "pending": 0,
+  "assertion_failures": 2,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when called with no arguments",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when opts is a number",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when opts is a function",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when opts is undefined",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when no handler is given (string path)",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when no handler is given (object opts)",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws TypeError when no handler is given (RegExp path)",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) argument validation throws when a handler is not a function",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) return value returns a string route name for a string path",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) return value returns a string route name for a RegExp path",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "path (string) is required",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) return value returns the custom name when opts.name is provided",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) return value returns different names for different routes",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) return value returns different names for different methods on same path",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) opts handling accepts opts.url as an alias for opts.path",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) opts handling prefers opts.path over opts.url",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) opts handling does not mutate the caller's opts object",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) opts handling overrides any method specified in opts with the factory method",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) routing with different HTTP methods server.get mounts a GET route",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) routing with different HTTP methods server.post mounts a POST route",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) routing with different HTTP methods server.put mounts a PUT route",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) routing with different HTTP methods server.patch mounts a PATCH route",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) routing with different HTTP methods server.del mounts a DELETE route",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) routing with different HTTP methods server.head mounts a HEAD route",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) routing with different HTTP methods server.opts mounts an OPTIONS route",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) handler chain construction runs multiple handler arguments in order",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) handler chain construction accepts nested arrays of handlers mixed with plain handlers",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) handler chain construction works with object opts plus a handler array",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) path types routes requests matched by a RegExp path",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "path (string) is required",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "serverMethodFactory (via server route methods) path types routes string paths with params",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

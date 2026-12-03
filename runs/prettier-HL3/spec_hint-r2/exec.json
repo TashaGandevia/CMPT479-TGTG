@@ -1,0 +1,90 @@
+{
+  "id": "prettier-HL3",
+  "repo": "prettier",
+  "function": "validateImportExport",
+  "runner": "jest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 14,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "validateImportExport (via embed) node type import passes a hook and babel parser to textToDoc",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "validateImportExport (via embed) node type import does not throw for an empty body",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "validateImportExport (via embed) node type import does not throw for import/export declarations",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "validateImportExport (via embed) node type import throws for other node types with the node type in message",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "validateImportExport (via embed) node type import throws when ExportAllDeclaration is present",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "validateImportExport (via embed) node type import throws when ast has no program",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "validateImportExport (via embed) node type import returns undefined when valid",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "validateImportExport (via embed) node type export passes a hook and babel parser to textToDoc",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "validateImportExport (via embed) node type export does not throw for an empty body",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "validateImportExport (via embed) node type export does not throw for import/export declarations",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "validateImportExport (via embed) node type export throws for other node types with the node type in message",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "validateImportExport (via embed) node type export throws when ExportAllDeclaration is present",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "validateImportExport (via embed) node type export throws when ast has no program",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "validateImportExport (via embed) node type export returns undefined when valid",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

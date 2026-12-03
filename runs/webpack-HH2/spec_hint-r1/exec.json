@@ -1,0 +1,44 @@
+{
+  "id": "webpack-HH2",
+  "repo": "webpack",
+  "function": "moduleGroup",
+  "runner": "jest",
+  "exit_code": 1,
+  "runtime_s": 0.5,
+  "status": "some_fail",
+  "passed": 0,
+  "failed": 4,
+  "pending": 0,
+  "assertion_failures": 4,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "moduleGroup (via stats.toJson groupModulesByAttributes) produces groups with size and sizes",
+      "status": "failed",
+      "message": "Error: expect(received).toBeGreaterThan(expected)\n\nExpected: > 0\nReceived:   0\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-HH2.test.js:86:25)",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "moduleGroup (via stats.toJson groupModulesByAttributes) group size equals the sum of the children sizes",
+      "status": "failed",
+      "message": "Error: expect(received).toBeGreaterThan(expected)\n\nExpected: > 0\nReceived:   0\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-HH2.test.js:100:25)",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "moduleGroup (via stats.toJson groupModulesByAttributes) group sizes per source type equals the sum over children",
+      "status": "failed",
+      "message": "Error: expect(received).toBeGreaterThan(expected)\n\nExpected: > 0\nReceived:   0\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-HH2.test.js:112:25)",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "moduleGroup (via stats.toJson groupModulesByAttributes) merges size keys from different module types",
+      "status": "failed",
+      "message": "Error: expect(received).toBeGreaterThan(expected)\n\nExpected: > 0\nReceived:   0\n    at Object.<anonymous> (/Users/tasha/Personal/CMPT479/TGTG/repos/webpack/tgtg-tests/webpack-HH2.test.js:125:25)",
+      "failure_kind": "assertion"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

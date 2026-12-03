@@ -1,0 +1,60 @@
+{
+  "id": "prettier-HL4",
+  "repo": "prettier",
+  "function": "addLeadingComment",
+  "runner": "jest",
+  "exit_code": 0,
+  "runtime_s": 0.4,
+  "status": "all_pass",
+  "passed": 8,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "addLeadingComment marks the comment as leading and not trailing",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "addLeadingComment overrides a previous trailing flag",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "addLeadingComment creates the comments array on the node if missing",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "addLeadingComment appends to existing comments, preserving order",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "addLeadingComment sets printed to false",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "addLeadingComment sets a node description on the comment",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "addLeadingComment describes nodes without a name by type only",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "addLeadingComment returns undefined",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

@@ -1,0 +1,52 @@
+{
+  "id": "parcel-HH1",
+  "repo": "parcel",
+  "function": "summarizeRequest",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "all_pass",
+  "passed": 8,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "summarizeRequest returns the provided code as content",
+      "status": "passed"
+    },
+    {
+      "title": "summarizeRequest computes size as the byte length of the provided code",
+      "status": "passed"
+    },
+    {
+      "title": "summarizeRequest handles an empty string of code",
+      "status": "passed"
+    },
+    {
+      "title": "summarizeRequest does not read from the file system when code is provided",
+      "status": "passed"
+    },
+    {
+      "title": "summarizeRequest marks a file outside node_modules as source",
+      "status": "passed"
+    },
+    {
+      "title": "summarizeRequest marks a file inside node_modules as not source",
+      "status": "passed"
+    },
+    {
+      "title": "summarizeRequest returns exactly the content, size and isSource keys",
+      "status": "passed"
+    },
+    {
+      "title": "summarizeRequest returns a promise",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

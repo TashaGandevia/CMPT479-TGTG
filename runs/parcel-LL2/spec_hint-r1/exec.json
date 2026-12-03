@@ -1,0 +1,36 @@
+{
+  "id": "parcel-LL2",
+  "repo": "parcel",
+  "function": "registerCoreWithSerializer",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "all_pass",
+  "passed": 4,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "registerCoreWithSerializer does not throw when called for the first time",
+      "status": "passed"
+    },
+    {
+      "title": "registerCoreWithSerializer is idempotent and can be called repeatedly without throwing",
+      "status": "passed"
+    },
+    {
+      "title": "registerCoreWithSerializer registers the core classes so they cannot be registered again",
+      "status": "passed"
+    },
+    {
+      "title": "registerCoreWithSerializer allows a registered class (Graph) to round trip through the serializer",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

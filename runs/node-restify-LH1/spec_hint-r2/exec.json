@@ -1,0 +1,136 @@
+{
+  "id": "node-restify-LH1",
+  "repo": "node-restify",
+  "function": "serverMethodFactory",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.2,
+  "status": "some_fail",
+  "passed": 19,
+  "failed": 5,
+  "pending": 0,
+  "assertion_failures": 3,
+  "runtime_errors": 2,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "serverMethodFactory (via server.get/post/...) argument validation should throw TypeError when opts is undefined",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server.get/post/...) argument validation should throw TypeError with message when opts is a number",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server.get/post/...) argument validation should throw TypeError when opts is a function",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server.get/post/...) argument validation should throw TypeError when no handler given (string path)",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server.get/post/...) argument validation should throw TypeError when no handler given (object opts)",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server.get/post/...) argument validation should throw TypeError when no handler given (RegExp path)",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server.get/post/...) return value should return a route name string for a string path",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server.get/post/...) return value should return the explicit name given in opts",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server.get/post/...) return value should return different names for different routes",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server.get/post/...) return value should accept a RegExp path",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "path (string) is required",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "serverMethodFactory (via server.get/post/...) options passed to router.mount should convert string path into opts with path and method",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server.get/post/...) options passed to router.mount should convert RegExp into opts.path",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "path (string) is required",
+      "failure_kind": "assertion"
+    },
+    {
+      "title": "serverMethodFactory (via server.get/post/...) options passed to router.mount should use the proper HTTP method for each helper",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server.get/post/...) options passed to router.mount should fall back to opts.url when opts.path is missing",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server.get/post/...) options passed to router.mount should prefer opts.path over opts.url",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server.get/post/...) options passed to router.mount should not mutate the caller-supplied opts object",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server.get/post/...) options passed to router.mount should override a caller supplied method with the helper method",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server.get/post/...) options passed to router.mount should pass a chain as second argument to mount",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "chain.count is not a function",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "serverMethodFactory (via server.get/post/...) options passed to router.mount should flatten nested arrays of handlers",
+      "status": "failed",
+      "hook": false,
+      "errorName": "TypeError",
+      "message": "spy.firstCall.args[1].count is not a function",
+      "failure_kind": "runtime"
+    },
+    {
+      "title": "serverMethodFactory (via server.get/post/...) request handling should invoke handlers for the registered method and path",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server.get/post/...) request handling should run multiple handlers in order",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server.get/post/...) request handling should not match a different HTTP method",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server.get/post/...) request handling should route using opts.url when path is absent",
+      "status": "passed"
+    },
+    {
+      "title": "serverMethodFactory (via server.get/post/...) request handling should route RegExp paths",
+      "status": "failed",
+      "hook": false,
+      "errorName": "AssertionError",
+      "message": "path (string) is required",
+      "failure_kind": "assertion"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

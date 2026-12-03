@@ -1,0 +1,60 @@
+{
+  "id": "parcel-LH2",
+  "repo": "parcel",
+  "function": "findGlobRoot",
+  "runner": "mocha",
+  "exit_code": 0,
+  "runtime_s": 0.2,
+  "status": "all_pass",
+  "passed": 10,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "findGlobRoot (via getRootDir) leaves a directory without glob parts unchanged",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) strips everything from the first glob segment onwards",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) handles a globstar segment",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) uses the earliest glob segment when there are several",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) treats brace patterns as globs",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) does not consider a glob in the file name, only in the directory",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) works with relative paths containing a glob",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) returns an empty string when the first relative segment is a glob",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) applies glob root detection to each file before computing the common root",
+      "status": "passed"
+    },
+    {
+      "title": "findGlobRoot (via getRootDir) computes a shorter common root when a glob appears earlier in one file",
+      "status": "passed"
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}

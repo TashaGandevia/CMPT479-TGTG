@@ -1,0 +1,95 @@
+{
+  "id": "webpack-HL1",
+  "repo": "webpack",
+  "function": "processExportInfo",
+  "runner": "jest",
+  "exit_code": 0,
+  "runtime_s": 0.3,
+  "status": "all_pass",
+  "passed": 15,
+  "failed": 0,
+  "pending": 0,
+  "assertion_failures": 0,
+  "runtime_errors": 0,
+  "test_timeouts": 0,
+  "hook_failures": 0,
+  "tests": [
+    {
+      "title": "processExportInfo pushes prefix when exportInfo is falsy",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processExportInfo does nothing when export is unused",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processExportInfo pushes prefix when already visited",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processExportInfo pushes prefix when used is not OnlyPropertiesUsed",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processExportInfo pushes prefix when OnlyPropertiesUsed but no nested exportsInfo",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processExportInfo pushes prefix when other exports are used",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processExportInfo recurses into nested exports and skips unused ones",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processExportInfo recurses multiple levels",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processExportInfo handles empty nested exports by pushing nothing",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processExportInfo uses the prefix for default export when defaultPointsToSelf is true",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processExportInfo does not collapse default when defaultPointsToSelf is false",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processExportInfo only applies defaultPointsToSelf at the top level",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processExportInfo handles cycles by pushing the prefix on revisit",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processExportInfo does not mutate the prefix array",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "processExportInfo passes runtime to getUsed on nested infos",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "load_error": null,
+  "suite_error": null
+}
