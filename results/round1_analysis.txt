@@ -1,0 +1,151 @@
+== Data check ==
+  stage 4: {'some_fail': 199, 'all_pass': 631, 'crashed': 5, 'load_error': 14, 'truncated': 9, 'no_tests': 6}
+  Stryker on all_pass suites: {'scored': 630, 'dry_run_failed': 1}
+  scored, but mutants outside the function's lines: 0
+
+All tests two-sided, alpha=0.05. * = significant after Holm.
+
+== RQ1: mutation score (confirmatory, Holm across the 3 comparisons) ==
+
+[mutation score, passing runs only (main)]
+  C hint - plain  C-low (LL+LH)  n=26  zeros=18 median=  +0.00 mean=  -3.11  HL=  +0.00 [-0.78, +0.00]  r=-0.50  p=0.2076  Holm p=0.6227
+  O hint - plain  O-low (LL+HL)  n=29  zeros=22 median=  +0.00 mean=  +0.06  HL=  +0.00 [+0.00, +0.00]  r=+0.00  p=1.0000  Holm p=1.0000
+  C+O - plain     LL             n=13  zeros=9  median=  +0.00 mean=  -1.26  HL=  +0.00 [-3.92, +1.04]  r=-0.40  p=0.4652  Holm p=0.9304
+
+[mutation score, failed runs count as 0 (backup check)]
+  C hint - plain  C-low (LL+LH)  n=36  zeros=17 median=  +0.00 mean=  -0.41  HL=  +0.00 [-4.76, +3.33]  r=-0.07  p=0.7782  Holm p=1.0000
+  O hint - plain  O-low (LL+HL)  n=36  zeros=22 median=  +0.00 mean=  -2.49  HL=  +0.00 [-1.04, +0.00]  r=-0.10  p=0.7299  Holm p=1.0000
+  C+O - plain     LL             n=18  zeros=9  median=  +0.00 mean=  -0.62  HL=  +0.00 [-9.52, +13.06]  r=-0.07  p=0.8590  Holm p=1.0000
+
+== RQ2: execution success (confirmatory, Holm across the 3 comparisons) ==
+
+[share of the 3 runs that pass]
+  C hint - plain  C-low (LL+LH)  n=36  zeros=21 median=  +0.00 mean=  -0.01  HL=  +0.00 [-0.17, +0.00]  r=-0.12  p=0.6670  Holm p=1.0000
+  O hint - plain  O-low (LL+HL)  n=36  zeros=28 median=  +0.00 mean=  -0.02  HL=  +0.00 [+0.00, +0.00]  r=-0.03  p=0.9438  Holm p=1.0000
+  C+O - plain     LL             n=18  zeros=11 median=  +0.00 mean=  -0.02  HL=  +0.00 [-0.17, +0.17]  r=-0.04  p=0.9320  Holm p=1.0000
+
+== RQ3: specificity (confirmatory, Holm across the 4 tests) ==
+  Mann-Whitney on (hint - plain): functions with the barrier vs. without it
+  C hint, mutation score         n=26/29  median gain   +0.00 vs   +0.00  r=-0.13  p=0.2517  Holm p=1.0000
+  C hint, execution success      n=36/36  median gain   +0.00 vs   +0.00  r=+0.03  p=0.7985  Holm p=1.0000
+  O hint, mutation score         n=29/28  median gain   +0.00 vs   +0.00  r=+0.12  p=0.2874  Holm p=1.0000
+  O hint, execution success      n=36/36  median gain   +0.00 vs   +0.00  r=-0.02  p=0.8559  Holm p=1.0000
+
+------------------------------ exploratory and descriptive ------------------------------
+
+== Exploratory: C+O vs. each single hint, on LL (no correction) ==
+  co_hint - c_hint  mutation score     n=14  zeros=10 median=  +0.00 mean=  +3.88  HL=  +0.00 [+0.00, +3.65]  r=+0.40  p=0.4652
+  co_hint - o_hint  mutation score     n=11  zeros=7  median=  +0.00 mean=  -1.33  HL=  +0.00 [-7.85, +2.60]  r=+0.00  p=1.0000
+  co_hint - c_hint  execution success  n=18  zeros=14 median=  +0.00 mean=  -0.02  HL=  +0.00 [-0.17, +0.00]  r=-0.20  p=0.7127
+  co_hint - o_hint  execution success  n=18  zeros=11 median=  +0.00 mean=  -0.00  HL=  +0.00 [-0.17, +0.17]  r=-0.21  p=0.6089
+
+== Exploratory: HH no-barrier baseline (no correction) ==
+  c_hint  - plain  mutation score     n=13  zeros=12 median=  +0.00 mean=  -0.10  HL=  +0.00 [+0.00, +0.00]  r=-1.00  p=0.3173
+  o_hint  - plain  mutation score     n=16  zeros=16 median=  +0.00 mean=  +0.00  HL=  +0.00 [+0.00, +0.00]  r=+0.00  p=   -  
+  co_hint - plain  mutation score     n=15  zeros=15 median=  +0.00 mean=  +0.00  HL=  +0.00 [+0.00, +0.00]  r=+0.00  p=   -  
+  c_hint  - plain  execution success  n=18  zeros=13 median=  +0.00 mean=  -0.06  HL=  +0.00 [-0.17, +0.00]  r=-0.07  p=0.8918
+  o_hint  - plain  execution success  n=18  zeros=12 median=  +0.00 mean=  -0.00  HL=  +0.00 [-0.17, +0.17]  r=-0.29  p=0.5164
+  co_hint - plain  execution success  n=18  zeros=9  median=  +0.00 mean=  -0.02  HL=  +0.00 [-0.17, +0.17]  r=-0.09  p=0.8102
+
+== Exploratory: per repo, median (hint - plain) ==
+
+  [mutation score]
+  C hint - plain  node-restify: n=2 +0.00   parcel: n=5 +0.00   preact: n=5 +0.00   prettier: n=6 +0.00   svelte: n=6 +0.00   webpack: n=2 -2.60
+  O hint - plain  node-restify: n=1 +1.39   parcel: n=6 +0.00   preact: n=6 +0.00   prettier: n=6 +0.00   svelte: n=6 +0.00   webpack: n=4 -0.78
+  C+O - plain     node-restify: n=1 +0.00   parcel: n=2 +0.00   preact: n=3 +0.00   prettier: n=3 -7.84   svelte: n=3 +0.00   webpack: n=1 +2.74
+
+  [execution success]
+  C hint - plain  node-restify: n=5 +0.00   parcel: n=7 +0.00   preact: n=6 +0.00   prettier: n=7 +0.00   svelte: n=7 +0.00   webpack: n=4 -0.17
+  O hint - plain  node-restify: n=3 +0.00   parcel: n=7 +0.00   preact: n=6 +0.00   prettier: n=8 +0.00   svelte: n=6 +0.00   webpack: n=6 +0.00
+  C+O - plain     node-restify: n=2 -0.33   parcel: n=3 +0.00   preact: n=3 +0.00   prettier: n=4 +0.00   svelte: n=3 +0.00   webpack: n=3 -0.33
+
+== Exploratory: leave one repo out ==
+
+  [mutation score]
+  C hint - plain  without node-restify  n=24  zeros=16 median=  +0.00 mean=  -3.37  HL=  +0.00 [-1.81, +0.00]  r=-0.50  p=0.2076
+  C hint - plain  without parcel        n=21  zeros=14 median=  +0.00 mean=  -3.56  HL=  +0.00 [-0.97, +0.00]  r=-0.43  p=0.3105
+  C hint - plain  without preact        n=21  zeros=14 median=  +0.00 mean=  -3.95  HL=  +0.00 [-3.03, +0.00]  r=-0.64  p=0.1282
+  C hint - plain  without prettier      n=20  zeros=14 median=  +0.00 mean=  -0.84  HL=  +0.00 [-1.81, +0.00]  r=-0.71  p=0.1159
+  C hint - plain  without svelte        n=20  zeros=14 median=  +0.00 mean=  -3.65  HL=  +0.00 [-1.81, +0.00]  r=-0.33  p=0.4631
+  C hint - plain  without webpack       n=24  zeros=18 median=  +0.00 mean=  -3.15  HL=  +0.00 [-0.19, +0.00]  r=-0.43  p=0.3454
+  O hint - plain  without node-restify  n=28  zeros=22 median=  +0.00 mean=  +0.02  HL=  +0.00 [+0.00, +0.00]  r=+0.05  p=0.9165
+  O hint - plain  without parcel        n=23  zeros=17 median=  +0.00 mean=  +0.24  HL=  +0.00 [+0.00, +0.00]  r=+0.14  p=0.7532
+  O hint - plain  without preact        n=23  zeros=17 median=  +0.00 mean=  -0.19  HL=  +0.00 [-0.78, +0.00]  r=-0.33  p=0.4631
+  O hint - plain  without prettier      n=23  zeros=17 median=  +0.00 mean=  -0.21  HL=  +0.00 [-0.78, +0.00]  r=-0.33  p=0.4631
+  O hint - plain  without svelte        n=23  zeros=17 median=  +0.00 mean=  +0.31  HL=  +0.00 [+0.00, +0.00]  r=+0.14  p=0.7532
+  O hint - plain  without webpack       n=25  zeros=20 median=  +0.00 mean=  +0.22  HL=  +0.00 [+0.00, +0.00]  r=+0.33  p=0.5002
+  C+O - plain     without node-restify  n=12  zeros=8  median=  +0.00 mean=  -1.36  HL=  +0.00 [-3.92, +1.04]  r=-0.40  p=0.4652
+  C+O - plain     without parcel        n=11  zeros=7  median=  +0.00 mean=  -1.49  HL=  +0.00 [-6.67, +1.37]  r=-0.40  p=0.4652
+  C+O - plain     without preact        n=10  zeros=7  median=  +0.00 mean=  -1.84  HL=  +0.00 [-6.67, +1.37]  r=-0.67  p=0.2850
+  C+O - plain     without prettier      n=10  zeros=8  median=  +0.00 mean=  +0.48  HL=  +0.00 [+0.00, +1.37]  r=+1.00  p=0.1797
+  C+O - plain     without svelte        n=10  zeros=6  median=  +0.00 mean=  -1.64  HL=  +0.00 [-6.67, +1.37]  r=-0.40  p=0.4652
+  C+O - plain     without webpack       n=12  zeros=9  median=  +0.00 mean=  -1.59  HL=  +0.00 [-3.92, +0.00]  r=-0.67  p=0.2850
+
+  [execution success]
+  C hint - plain  without node-restify  n=31  zeros=18 median=  +0.00 mean=  -0.00  HL=  +0.00 [-0.17, +0.00]  r=-0.05  p=0.8599
+  C hint - plain  without parcel        n=29  zeros=18 median=  +0.00 mean=  -0.05  HL=  +0.00 [-0.17, +0.00]  r=-0.38  p=0.2621
+  C hint - plain  without preact        n=30  zeros=17 median=  +0.00 mean=  -0.03  HL=  +0.00 [-0.17, +0.00]  r=-0.22  p=0.4792
+  C hint - plain  without prettier      n=29  zeros=16 median=  +0.00 mean=  +0.02  HL=  +0.00 [-0.17, +0.17]  r=+0.05  p=0.8599
+  C hint - plain  without svelte        n=29  zeros=16 median=  +0.00 mean=  -0.01  HL=  +0.00 [-0.17, +0.17]  r=-0.13  p=0.6718
+  C hint - plain  without webpack       n=32  zeros=20 median=  +0.00 mean=  +0.01  HL=  +0.00 [+0.00, +0.00]  r=-0.03  p=0.9368
+  O hint - plain  without node-restify  n=33  zeros=26 median=  +0.00 mean=  +0.01  HL=  +0.00 [+0.00, +0.00]  r=+0.25  p=0.5498
+  O hint - plain  without parcel        n=29  zeros=23 median=  +0.00 mean=  -0.03  HL=  +0.00 [+0.00, +0.00]  r=-0.19  p=0.6733
+  O hint - plain  without preact        n=30  zeros=23 median=  +0.00 mean=  -0.03  HL=  +0.00 [+0.00, +0.00]  r=-0.18  p=0.6698
+  O hint - plain  without prettier      n=28  zeros=21 median=  +0.00 mean=  -0.01  HL=  +0.00 [+0.00, +0.00]  r=+0.00  p=1.0000
+  O hint - plain  without svelte        n=30  zeros=23 median=  +0.00 mean=  -0.03  HL=  +0.00 [+0.00, +0.00]  r=-0.18  p=0.6698
+  O hint - plain  without webpack       n=30  zeros=24 median=  +0.00 mean=  -0.01  HL=  +0.00 [+0.00, +0.00]  r=+0.14  p=0.7518
+  C+O - plain     without node-restify  n=16  zeros=10 median=  +0.00 mean=  +0.02  HL=  +0.00 [-0.17, +0.17]  r=+0.19  p=0.6733
+  C+O - plain     without parcel        n=15  zeros=10 median=  +0.00 mean=  -0.02  HL=  +0.00 [-0.17, +0.17]  r=-0.20  p=0.6831
+  C+O - plain     without preact        n=15  zeros=8  median=  +0.00 mean=  -0.02  HL=  +0.00 [-0.33, +0.17]  r=-0.04  p=0.9320
+  C+O - plain     without prettier      n=14  zeros=8  median=  +0.00 mean=  -0.07  HL=  +0.00 [-0.33, +0.17]  r=-0.33  p=0.4606
+  C+O - plain     without svelte        n=15  zeros=8  median=  +0.00 mean=  -0.02  HL=  +0.00 [-0.33, +0.17]  r=-0.04  p=0.9320
+  C+O - plain     without webpack       n=15  zeros=11 median=  +0.00 mean=  +0.00  HL=  +0.00 [-0.33, +0.33]  r=+0.20  p=0.7055
+
+== Exploratory: mutant-weighted check, mutation score (main measure) ==
+  C hint - plain  n=26  weighted mean diff= -2.49  p=0.0700 (sign-flip)
+  O hint - plain  n=29  weighted mean diff= -0.31  p=0.4905 (sign-flip)
+  C+O - plain     n=13  weighted mean diff= -0.00  p=1.0000 (sign-flip)
+
+== Descriptive: stage-4 status by cell and condition ==
+                   all_pass  some_fail load_error   no_tests    timeout    crashed  truncated    refused    no_code    missing
+  LL   plain             37         15          1          0          0          1          0          0          0          0
+  LL   c_hint            37         14          2          0          0          1          0          0          0          0
+  LL   o_hint            36         15          1          0          0          2          0          0          0          0
+  LL   co_hint           36         14          3          0          0          1          0          0          0          0
+  LH   plain             35         19          0          0          0          0          0          0          0          0
+  LH   c_hint            34         20          0          0          0          0          0          0          0          0
+  LH   o_hint            37         17          0          0          0          0          0          0          0          0
+  LH   co_hint           33         21          0          0          0          0          0          0          0          0
+  HL   plain             48          5          0          0          0          0          1          0          0          0
+  HL   c_hint            46          4          1          0          0          0          3          0          0          0
+  HL   o_hint            47          5          0          0          0          0          2          0          0          0
+  HL   co_hint           45          6          0          0          0          0          3          0          0          0
+  HH   plain             41         10          1          2          0          0          0          0          0          0
+  HH   c_hint            38         14          1          1          0          0          0          0          0          0
+  HH   o_hint            41         10          2          1          0          0          0          0          0          0
+  HH   co_hint           40         10          2          2          0          0          0          0          0          0
+
+  Failed tests by kind
+  LL   plain    assertion_failures=35   runtime_errors=62   test_timeouts=0    hook_failures=0    
+  LL   c_hint   assertion_failures=24   runtime_errors=54   test_timeouts=0    hook_failures=0    
+  LL   o_hint   assertion_failures=38   runtime_errors=41   test_timeouts=0    hook_failures=0    
+  LL   co_hint  assertion_failures=41   runtime_errors=40   test_timeouts=0    hook_failures=0    
+  LH   plain    assertion_failures=30   runtime_errors=16   test_timeouts=0    hook_failures=0    
+  LH   c_hint   assertion_failures=26   runtime_errors=14   test_timeouts=0    hook_failures=0    
+  LH   o_hint   assertion_failures=24   runtime_errors=21   test_timeouts=0    hook_failures=0    
+  LH   co_hint  assertion_failures=27   runtime_errors=38   test_timeouts=0    hook_failures=0    
+  HL   plain    assertion_failures=14   runtime_errors=0    test_timeouts=0    hook_failures=0    
+  HL   c_hint   assertion_failures=15   runtime_errors=0    test_timeouts=0    hook_failures=0    
+  HL   o_hint   assertion_failures=13   runtime_errors=3    test_timeouts=0    hook_failures=0    
+  HL   co_hint  assertion_failures=10   runtime_errors=1    test_timeouts=0    hook_failures=0    
+  HH   plain    assertion_failures=13   runtime_errors=53   test_timeouts=0    hook_failures=0    
+  HH   c_hint   assertion_failures=21   runtime_errors=62   test_timeouts=0    hook_failures=0    
+  HH   o_hint   assertion_failures=20   runtime_errors=13   test_timeouts=0    hook_failures=0    
+  HH   co_hint  assertion_failures=16   runtime_errors=26   test_timeouts=0    hook_failures=0    
+
+== Descriptive: mean normalized dimension scores per cell ==
+  cell      C      O     BC     AC     EC     EL    SEI
+  LL     0.32   0.00   0.60   0.89   0.96   0.41   0.94
+  LH     0.37   1.00   0.58   0.86   0.96   0.46   0.85
+  HL     0.93   0.00   0.79   1.00   0.94   0.88   1.00
+  HH     0.94   1.00   0.85   0.97   0.94   0.84   0.95
