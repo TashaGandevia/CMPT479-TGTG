@@ -1,0 +1,46 @@
+== #18 TestPilot-aligned measures (extra, no correction) ==
+
+  pass rate: mean per cell (functions with a value)
+  cell       plain     c_hint     o_hint    co_hint  spec_hint
+  LL          0.80       0.82       0.82       0.80       0.84
+  LH          0.94       0.94       0.93       0.92       0.92
+  HL          0.92       0.87       0.91       0.91       0.90
+  HH          0.81       0.79       0.84       0.79       0.77
+
+  mutants reached: mean per cell (functions with a value)
+  cell       plain     c_hint     o_hint    co_hint  spec_hint
+  LL          0.97       0.91       0.96       0.95       0.95
+  LH          0.95       0.96       0.96       0.96       0.96
+  HL          1.00       1.00       1.00       1.00       1.00
+  HH          1.00       1.00       1.00       1.00       1.00
+
+  paired Wilcoxon: the #14 comparisons (round 1) and the RQ3 comparisons (round 2)
+  pass rate        C hint - plain  C-low (LL+LH)  n=36  zeros=16 median=  +0.00 mean=  +0.01  HL=  +0.00 [-0.01, +0.02]  r=+0.08  p=0.7652
+  pass rate        O hint - plain  O-low (LL+HL)  n=36  zeros=23 median=  +0.00 mean=  +0.00  HL=  +0.00 [+0.00, +0.00]  r=+0.01  p=0.9721
+  pass rate        C+O - plain     LL             n=18  zeros=8  median=  +0.00 mean=  +0.01  HL=  +0.00 [-0.15, +0.12]  r=+0.02  p=0.9594
+  pass rate        spec - co_hint  LL+LH+HL       n=54  zeros=27 median=  +0.00 mean=  +0.01  HL=  +0.00 [+0.00, +0.01]  r=+0.11  p=0.6139
+  pass rate        spec - plain    LL+LH+HL       n=54  zeros=29 median=  +0.00 mean=  +0.00  HL=  +0.00 [-0.01, +0.00]  r=-0.11  p=0.6186
+  mutants reached  C hint - plain  C-low (LL+LH)  n=26  zeros=24 median=  +0.00 mean=  -0.03  HL=  +0.00 [+0.00, +0.00]  r=-1.00  p=0.1797
+  mutants reached  O hint - plain  O-low (LL+HL)  n=29  zeros=28 median=  +0.00 mean=  -0.00  HL=  +0.00 [+0.00, +0.00]  r=-1.00  p=0.3173
+  mutants reached  C+O - plain     LL             n=13  zeros=11 median=  +0.00 mean=  -0.02  HL=  +0.00 [-0.02, +0.00]  r=-1.00  p=0.1797
+  mutants reached  spec - co_hint  LL+LH+HL       n=43  zeros=40 median=  +0.00 mean=  +0.00  HL=  +0.00 [+0.00, +0.00]  r=+0.67  p=0.2850
+  mutants reached  spec - plain    LL+LH+HL       n=42  zeros=39 median=  +0.00 mean=  -0.00  HL=  +0.00 [+0.00, +0.00]  r=-0.67  p=0.2850
+
+== #19 cut-off robustness checks (no correction) ==
+  corpus: 336,994 functions with a C score | bottom 20% <= 0.5556 (#15) | bottom 10% <= 0.3333
+
+  stricter cut-off: 14 of 36 C-low functions qualify {'LL': 7, 'LH': 7}
+  C hint - plain  mutation score     bottom 20%  n=26  zeros=18 median=  +0.00 mean=  -3.11  HL=  +0.00 [-0.78, +0.00]  r=-0.50  p=0.2076
+  C hint - plain  mutation score     bottom 10%  n=9  mean=+0.19  median=+0.00  (under 10 functions: no test)
+  C+O - plain     mutation score     bottom 20%  n=13  zeros=9  median=  +0.00 mean=  -1.26  HL=  +0.00 [-3.92, +1.04]  r=-0.40  p=0.4652
+  C+O - plain     mutation score     bottom 10%  n=4  mean=+0.52  median=+0.00  (under 10 functions: no test)
+  C hint - plain  execution success  bottom 20%  n=36  zeros=21 median=  +0.00 mean=  -0.01  HL=  +0.00 [-0.17, +0.00]  r=-0.12  p=0.6670
+  C hint - plain  execution success  bottom 10%  n=14  zeros=8  median=  +0.00 mean=  +0.05  HL=  +0.00 [-0.17, +0.33]  r=+0.14  p=0.7518
+  C+O - plain     execution success  bottom 20%  n=18  zeros=11 median=  +0.00 mean=  -0.02  HL=  +0.00 [-0.17, +0.17]  r=-0.04  p=0.9320
+  C+O - plain     execution success  bottom 10%  n=7  mean=+0.05  median=+0.00  (under 10 functions: no test)
+
+  sliding scale: Spearman between (c_hint - plain) and C_norm, C-low functions
+  mutation score     n=26  rho=-0.06  p=0.7881
+  execution success  n=36  rho=-0.04  p=0.8093
+
+  O split: 46.1% of 336,994 corpus functions have O = 0, 50.4% have O = 1, 3.5% in between
